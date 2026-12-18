@@ -1,31 +1,31 @@
 {
-  "id": "8c5e195b1cdd4438bf7cf21057cac147",
+  "id": "a8f180e33acc41dab50590e9634a78fd",
   "cost": null,
   "calls": 2,
   "error": null,
-  "input": 1076,
+  "input": 1158,
   "spans": [
     {
       "ms": 0.004,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.458
+      "start_ms": 0.488
     },
     {
-      "ms": 0.238,
+      "ms": 0.247,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 0.549
+      "start_ms": 0.582
     },
     {
-      "ms": 4.139,
+      "ms": 4.198,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.789,
+      "start_ms": 0.831,
       "candidates": [
         {
-          "id": "4983850d-cfce-4325-ba31-6fbc03cad853",
+          "id": "832f8c82-e342-4877-ae48-a19476bd9d3e",
           "ok": true,
           "score": 0.7683034859065396,
           "version": 1
@@ -33,19 +33,19 @@
       ]
     },
     {
-      "ms": 425.306,
-      "name": "delivery",
+      "id": null,
+      "ms": 0.072,
+      "name": "draft_lookup",
       "state": "ok",
-      "chunks": 13,
-      "start_ms": 4.967
+      "start_ms": 5.031
     },
     {
-      "ms": 234.685,
+      "ms": 233.436,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 2708,
-      "input": 474,
+      "bytes": 3141,
+      "input": 538,
       "stage": "plan",
       "state": "ok",
       "output": 24,
@@ -59,20 +59,20 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "history": [],
         "question": "Какой у нас действующий тариф?"
       },
-      "first_ms": 46.777,
-      "start_ms": 5.161,
+      "first_ms": 44.904,
+      "start_ms": 5.325,
       "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": false, \"draft\": false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.013,
+      "ms": 0.063,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -82,7 +82,7 @@
         "account": true
       },
       "state": "ok",
-      "start_ms": 239.875,
+      "start_ms": 238.788,
       "effective": {
         "draft": false,
         "search": false,
@@ -92,7 +92,7 @@
       }
     },
     {
-      "ms": 1.511,
+      "ms": 1.329,
       "args": {},
       "name": "tool",
       "tool": "get_account",
@@ -105,27 +105,43 @@
         "storage_used_gib": 480,
         "storage_limit_gib": 500
       },
-      "start_ms": 239.912
+      "start_ms": 238.873
     },
     {
-      "ms": 1.474,
+      "ms": 1.298,
       "http": 200,
       "name": "http",
       "tool": "get_account",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 239.933
+      "start_ms": 238.892
     },
     {
-      "ms": 188.809,
+      "ms": 0.107,
+      "name": "context",
+      "chars": 276,
+      "state": "ok",
+      "dropped": {
+        "memory": 0,
+        "history": 0,
+        "documents": 0
+      },
+      "sources": [],
+      "start_ms": 240.204,
+      "memory_keys": [
+        "system"
+      ]
+    },
+    {
+      "ms": 143.497,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 3344,
-      "input": 602,
+      "bytes": 3378,
+      "input": 620,
       "stage": "answer",
       "state": "ok",
-      "output": 14,
+      "output": 8,
       "params": {
         "seed": 42,
         "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -136,7 +152,7 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "API": {
@@ -156,24 +172,32 @@
         ],
         "history": [],
         "question": "Какой у нас действующий тариф?",
-        "documents": []
+        "documents": [],
+        "calculations": {}
       },
-      "first_ms": 81.799,
-      "start_ms": 241.457,
-      "completion": "Действующий тариф — Team [get_account].",
+      "first_ms": 86.178,
+      "start_ms": 240.342,
+      "completion": "\"Team\" [get_account]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.827,
+      "ms": 57.357,
+      "name": "delivery",
+      "state": "ok",
+      "chunks": 4,
+      "start_ms": 326.525
+    },
+    {
+      "ms": 0.798,
       "name": "commit",
       "state": "ok",
-      "start_ms": 430.275
+      "start_ms": 383.888
     }
   ],
   "state": "completed",
   "config": "candidate",
-  "output": 38,
+  "output": 32,
   "params": {
     "seed": 42,
     "calls": 3,
@@ -196,19 +220,27 @@
     "answer_tokens": 240,
     "context_chars": 3400,
     "history_chars": 900,
-    "output_tokens": 384
+    "output_tokens": 384,
+    "retry_delay_llm": 0.1,
+    "retry_delay_http": 0.05,
+    "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T08:57:02.359955+00:00",
-  "ttft_ms": 323.259,
-  "total_ms": 431.133,
+  "started": "2026-12-18T09:36:37.630509+00:00",
+  "ttft_ms": 326.525,
+  "response": {
+    "text": "\"Team\" ",
+    "proposal": null
+  },
+  "total_ms": 384.717,
   "versions": {
-    "code": "74246f65f80e7b10",
+    "code": "d7bbe8c81f5fcada",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
-    "configs": "0e260c23b2bedeab",
-    "prompts": "05052eff5a6e78fa",
+    "configs": "7e21493ea9929359",
+    "prompts": "b05a9996bd1bffab",
+    "weights": "2b51c4c8785df183",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

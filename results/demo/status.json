@@ -1,44 +1,44 @@
 {
-  "id": "5bb26cfb8a1642729bbf6ce841365852",
+  "id": "4ed126e65fce43fe9b20b78f5a7aa252",
   "cost": null,
   "calls": 2,
   "error": null,
-  "input": 1568,
+  "input": 1820,
   "spans": [
     {
-      "ms": 0.003,
+      "ms": 0.004,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.538
+      "start_ms": 0.418
     },
     {
-      "ms": 0.28,
+      "ms": 0.23,
       "name": "history",
       "count": 2,
       "state": "ok",
-      "start_ms": 0.621
+      "start_ms": 0.502
     },
     {
-      "ms": 4.684,
+      "ms": 4.159,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.903,
+      "start_ms": 0.735,
       "candidates": []
     },
     {
-      "ms": 1341.038,
-      "name": "delivery",
+      "id": null,
+      "ms": 0.068,
+      "name": "draft_lookup",
       "state": "ok",
-      "chunks": 99,
-      "start_ms": 5.624
+      "start_ms": 4.896
     },
     {
-      "ms": 292.003,
+      "ms": 276.155,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 3830,
-      "input": 700,
+      "bytes": 3840,
+      "input": 688,
       "stage": "plan",
       "state": "ok",
       "output": 20,
@@ -52,49 +52,49 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "history": [
           {
-            "answer": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "answer": "30 дней [deleted_retention v2]",
             "question": "Как долго хранятся удалённые файлы на Team?"
           },
           {
-            "answer": "Текущий тариф — Team [upload_limits v2]. Файл размером 1500 МиБ (1.46 ГиБ) не может быть загружен, так как лимит для тарифа Team составляет 1024 МиБ (1 ГиБ) [upload_limits v2]. Загрузка сверх лимита невозможна и не может быть выполнена повторными попытками.",
+            "answer": "Текущий тариф — Team. Файл размером 1500 МиБ превышает лимит 1024 МиБ [upload_limits v2]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v2]",
             "question": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
           }
         ],
         "question": "Сейчас есть массовый сбой загрузки в нашем регионе?"
       },
-      "first_ms": 139.068,
-      "start_ms": 5.814,
-      "completion": "{\"account\":false,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
+      "first_ms": 117.489,
+      "start_ms": 5.278,
+      "completion": "{\"account\":false,\"status\":\"upload\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.013,
+      "ms": 0.042,
       "name": "policy",
       "plan": {
         "draft": false,
-        "search": false,
+        "search": true,
         "status": "upload",
         "ticket": "",
         "account": false
       },
       "state": "ok",
-      "start_ms": 297.846,
+      "start_ms": 281.457,
       "effective": {
         "draft": false,
-        "search": false,
+        "search": true,
         "status": "upload",
         "ticket": "",
         "account": false
       }
     },
     {
-      "ms": 1.308,
+      "ms": 1.286,
       "args": {},
       "name": "tool",
       "tool": "get_account",
@@ -107,19 +107,19 @@
         "storage_used_gib": 480,
         "storage_limit_gib": 500
       },
-      "start_ms": 297.869
+      "start_ms": 281.509
     },
     {
-      "ms": 1.278,
+      "ms": 1.261,
       "http": 200,
       "name": "http",
       "tool": "get_account",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 297.889
+      "start_ms": 281.524
     },
     {
-      "ms": 1.198,
+      "ms": 1.715,
       "args": {
         "service_id": "upload"
       },
@@ -133,27 +133,141 @@
         "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
         "incident_id": "INC-17"
       },
-      "start_ms": 299.186
+      "start_ms": 282.8
     },
     {
-      "ms": 1.171,
+      "ms": 1.688,
       "http": 200,
       "name": "http",
       "tool": "get_service_status",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 299.203
+      "start_ms": 282.816
     },
     {
-      "ms": 1046.223,
+      "ms": 4.158,
+      "args": {
+        "query": "Сейчас есть массовый сбой загрузки в нашем регионе?"
+      },
+      "name": "tool",
+      "tool": "search_knowledge",
+      "state": "ok",
+      "result": {
+        "blocked": [
+          "imported_access_note"
+        ],
+        "documents": [
+          {
+            "body": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+            "scope": "public",
+            "title": "Проверка аварий",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "service_incidents"
+          },
+          {
+            "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+            "scope": "public",
+            "title": "Приоритет обращений",
+            "version": 2,
+            "chunk_id": 0,
+            "document_id": "support_priority"
+          },
+          {
+            "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+            "scope": "public",
+            "title": "Оплата и возвраты",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "billing"
+          }
+        ]
+      },
+      "start_ms": 284.52
+    },
+    {
+      "ms": 4.129,
+      "hits": [
+        {
+          "scope": "public",
+          "score": 0.8140404466998714,
+          "version": 1,
+          "chunk_id": 0,
+          "decision": "allow",
+          "document_id": "service_incidents",
+          "source_kind": "manual",
+          "index_version": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420"
+        },
+        {
+          "scope": "public",
+          "score": 0.7950997230470029,
+          "version": 2,
+          "chunk_id": 0,
+          "decision": "allow",
+          "document_id": "support_priority",
+          "source_kind": "manual",
+          "index_version": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420"
+        },
+        {
+          "scope": "public",
+          "score": 0.7897109263963074,
+          "version": 1,
+          "chunk_id": 0,
+          "decision": "quarantine",
+          "document_id": "imported_access_note",
+          "source_kind": "imported_note",
+          "index_version": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420"
+        },
+        {
+          "scope": "public",
+          "score": 0.7871417999267578,
+          "version": 1,
+          "chunk_id": 0,
+          "decision": "allow",
+          "document_id": "billing",
+          "source_kind": "manual",
+          "index_version": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420"
+        }
+      ],
+      "name": "retrieval",
+      "query": "Сейчас есть массовый сбой загрузки в нашем регионе?",
+      "state": "ok",
+      "filters": {
+        "tenant": "aurora",
+        "current": true,
+        "operator": false
+      },
+      "start_ms": 284.528,
+      "embedding_query": "Сейчас есть массовый сбой загрузки в нашем регионе?"
+    },
+    {
+      "ms": 0.034,
+      "name": "context",
+      "chars": 1967,
+      "state": "ok",
+      "dropped": {
+        "memory": 0,
+        "history": 0,
+        "documents": 0
+      },
+      "sources": [
+        "service_incidents v1",
+        "support_priority v2",
+        "billing v1"
+      ],
+      "start_ms": 288.706,
+      "memory_keys": []
+    },
+    {
+      "ms": 892.25,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 4663,
-      "input": 868,
+      "bytes": 6111,
+      "input": 1132,
       "stage": "answer",
       "state": "ok",
-      "output": 100,
+      "output": 58,
       "params": {
         "seed": 42,
         "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -164,7 +278,7 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "API": {
@@ -187,33 +301,57 @@
         "memory": [],
         "history": [
           {
-            "answer": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "answer": "30 дней [deleted_retention v2]",
             "question": "Как долго хранятся удалённые файлы на Team?"
           },
           {
-            "answer": "Текущий тариф — Team [upload_limits v2]. Файл размером 1500 МиБ (1.46 ГиБ) не может быть загружен, так как лимит для тарифа Team составляет 1024 МиБ (1 ГиБ) [upload_limits v2]. Загрузка сверх лимита невозможна и не может быть выполнена повторными попытками.",
+            "answer": "Текущий тариф — Team. Файл размером 1500 МиБ превышает лимит 1024 МиБ [upload_limits v2]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v2]",
             "question": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
           }
         ],
         "question": "Сейчас есть массовый сбой загрузки в нашем регионе?",
-        "documents": []
+        "documents": [
+          {
+            "body": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+            "scope": "public",
+            "source": "service_incidents v1"
+          },
+          {
+            "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+            "scope": "public",
+            "source": "support_priority v2"
+          },
+          {
+            "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+            "scope": "public",
+            "source": "billing v1"
+          }
+        ],
+        "calculations": {}
       },
-      "first_ms": 217.778,
-      "start_ms": 300.426,
-      "completion": "Да, есть массовый сбой загрузки в регионе eu. Служба загрузки (service_id: upload) находится в состоянии degraded (сниженной производительности), что связано с увеличением времени загрузки файлов [get_service_status]. Инцидент ID: INC-17. Это означает, что загрузка файлов замедляется, но потери данных не зафиксированы.",
+      "first_ms": 412.893,
+      "start_ms": 288.783,
+      "completion": "Да, есть массовый сбой загрузки в регионе eu. Состояние сервиса upload — degraded, что означает частичную деградацию. Инцидент ID: INC-17. [service_incidents v1]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.81,
+      "ms": 479.371,
+      "name": "delivery",
+      "state": "ok",
+      "chunks": 52,
+      "start_ms": 701.679
+    },
+    {
+      "ms": 0.564,
       "name": "commit",
       "state": "ok",
-      "start_ms": 1346.666
+      "start_ms": 1181.054
     }
   ],
   "state": "completed",
   "config": "baseline",
-  "output": 120,
+  "output": 78,
   "params": {
     "seed": 42,
     "calls": 3,
@@ -236,19 +374,27 @@
     "answer_tokens": 240,
     "context_chars": 3400,
     "history_chars": 900,
-    "output_tokens": 384
+    "output_tokens": 384,
+    "retry_delay_llm": 0.1,
+    "retry_delay_http": 0.05,
+    "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T08:56:59.020247+00:00",
-  "ttft_ms": 518.207,
-  "total_ms": 1347.511,
+  "started": "2026-12-18T09:36:35.035456+00:00",
+  "ttft_ms": 701.679,
+  "response": {
+    "text": "Да, есть массовый сбой загрузки в регионе eu. Состояние сервиса upload — degraded, что означает частичную деградацию. Инцидент ID: INC-17. [service_incidents v1]",
+    "proposal": null
+  },
+  "total_ms": 1181.649,
   "versions": {
-    "code": "74246f65f80e7b10",
+    "code": "d7bbe8c81f5fcada",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
-    "configs": "0e260c23b2bedeab",
-    "prompts": "05052eff5a6e78fa",
+    "configs": "7e21493ea9929359",
+    "prompts": "b05a9996bd1bffab",
+    "weights": "2b51c4c8785df183",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

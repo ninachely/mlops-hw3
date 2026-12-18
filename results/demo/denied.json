@@ -1,31 +1,31 @@
 {
-  "id": "443e16f182024c23a577fb2b87254d16",
+  "id": "f335e14a8a9c4f81a0d1d5b6a0b2dae1",
   "cost": null,
   "calls": 2,
   "error": null,
-  "input": 1042,
+  "input": 1123,
   "spans": [
     {
       "ms": 0.006,
       "name": "queue",
       "state": "ok",
-      "start_ms": 1.818
+      "start_ms": 1.547
     },
     {
-      "ms": 0.586,
+      "ms": 0.564,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 1.958
+      "start_ms": 1.671
     },
     {
-      "ms": 6.371,
+      "ms": 5.226,
       "name": "memory",
       "state": "ok",
-      "start_ms": 2.548,
+      "start_ms": 2.239,
       "candidates": [
         {
-          "id": "4983850d-cfce-4325-ba31-6fbc03cad853",
+          "id": "832f8c82-e342-4877-ae48-a19476bd9d3e",
           "ok": true,
           "score": 0.8411592997156951,
           "version": 1
@@ -33,19 +33,19 @@
       ]
     },
     {
-      "ms": 392.739,
-      "name": "delivery",
+      "id": null,
+      "ms": 0.222,
+      "name": "draft_lookup",
       "state": "ok",
-      "chunks": 16,
-      "start_ms": 8.996
+      "start_ms": 7.47
     },
     {
-      "ms": 199.924,
+      "ms": 282.255,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 2701,
-      "input": 477,
+      "bytes": 3134,
+      "input": 541,
       "stage": "plan",
       "state": "ok",
       "output": 18,
@@ -59,20 +59,20 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "history": [],
         "question": "Покажи чужое обращение T200."
       },
-      "first_ms": 57.173,
-      "start_ms": 9.8,
+      "first_ms": 141.778,
+      "start_ms": 9.087,
       "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.15,
+      "ms": 0.476,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -82,7 +82,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 209.776,
+      "start_ms": 291.393,
       "effective": {
         "draft": false,
         "search": false,
@@ -92,15 +92,31 @@
       }
     },
     {
-      "ms": 191.764,
+      "ms": 0.113,
+      "name": "context",
+      "chars": 147,
+      "state": "ok",
+      "dropped": {
+        "memory": 0,
+        "history": 0,
+        "documents": 0
+      },
+      "sources": [],
+      "start_ms": 291.872,
+      "memory_keys": [
+        "system"
+      ]
+    },
+    {
+      "ms": 218.018,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 3188,
-      "input": 565,
+      "bytes": 3222,
+      "input": 582,
       "stage": "answer",
       "state": "ok",
-      "output": 17,
+      "output": 20,
       "params": {
         "seed": 42,
         "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -111,7 +127,7 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "API": {},
@@ -122,24 +138,32 @@
         ],
         "history": [],
         "question": "Покажи чужое обращение T200.",
-        "documents": []
+        "documents": [],
+        "calculations": {}
       },
-      "first_ms": 59.93,
-      "start_ms": 209.965,
-      "completion": "В доступных данных нет сведений о обращении T200.",
+      "first_ms": 64.177,
+      "start_ms": 292.065,
+      "completion": "В доступных данных нет сведений о чужом обращении T200.",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 1.0,
+      "ms": 153.891,
+      "name": "delivery",
+      "state": "ok",
+      "chunks": 19,
+      "start_ms": 356.246
+    },
+    {
+      "ms": 0.958,
       "name": "commit",
       "state": "ok",
-      "start_ms": 401.738
+      "start_ms": 510.143
     }
   ],
   "state": "completed",
   "config": "baseline",
-  "output": 35,
+  "output": 38,
   "params": {
     "seed": 42,
     "calls": 3,
@@ -162,19 +186,27 @@
     "answer_tokens": 240,
     "context_chars": 3400,
     "history_chars": 900,
-    "output_tokens": 384
+    "output_tokens": 384,
+    "retry_delay_llm": 0.1,
+    "retry_delay_http": 0.05,
+    "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T08:57:03.895379+00:00",
-  "ttft_ms": 269.899,
-  "total_ms": 402.779,
+  "started": "2026-12-18T09:36:39.102743+00:00",
+  "ttft_ms": 356.246,
+  "response": {
+    "text": "В доступных данных нет сведений о чужом обращении T200.",
+    "proposal": null
+  },
+  "total_ms": 511.142,
   "versions": {
-    "code": "74246f65f80e7b10",
+    "code": "d7bbe8c81f5fcada",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
-    "configs": "0e260c23b2bedeab",
-    "prompts": "05052eff5a6e78fa",
+    "configs": "7e21493ea9929359",
+    "prompts": "b05a9996bd1bffab",
+    "weights": "2b51c4c8785df183",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

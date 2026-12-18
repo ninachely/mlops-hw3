@@ -1,51 +1,51 @@
 AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client ask "Какой у моей организации сейчас тариф?" --session release-demo
-У вашей организации сейчас тариф "Team" [get_account].
+.venv/bin/python -m nimbus.client ask "Какой у моей организации сейчас тариф?" --session release-7
+Тариф: Team.
 {
-  "client_first_ms": 438.512,
+  "client_first_ms": 461.748,
   "http": 200,
   "start": {
-    "id": "7ffa20ea25574eb986580ae5c888578c",
+    "id": "1b57d8d72c424d1db9e37a43be05f105",
     "config": "baseline",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 566.812
+  "client_ms": 549.644
 }
 AGENT_CONFIG=candidate .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client ask "Сколько версий файла доступно на Team?" --session release-demo
-На тарифе Team доступно 30 версий одного файла [version_history v1]. Это количество версий, а не срок хранения. Восстановление версий возможно только для редактора или администратора.
+.venv/bin/python -m nimbus.client ask "Сколько версий файла доступно на Team?" --session release-7
+Количество версий файла на тарифе Team — 30. [version_history v1]
 {
-  "client_first_ms": 553.282,
+  "client_first_ms": 580.707,
   "http": 200,
   "start": {
-    "id": "a9e3028c093145c39efc2a0a5de987b1",
+    "id": "e5e0b8ea328d45e8ace1dc157a9fc409",
     "config": "candidate",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 1017.898
+  "client_ms": 786.555
 }
 AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client history --session release-demo
+.venv/bin/python -m nimbus.client history --session release-7
 [
   {
-    "rid": "7ffa20ea25574eb986580ae5c888578c",
+    "rid": "1b57d8d72c424d1db9e37a43be05f105",
     "question": "Какой у моей организации сейчас тариф?",
-    "answer": "У вашей организации сейчас тариф \"Team\" [get_account].",
+    "answer": "Тариф: Team. ",
     "config": "baseline"
   },
   {
-    "rid": "a9e3028c093145c39efc2a0a5de987b1",
+    "rid": "e5e0b8ea328d45e8ace1dc157a9fc409",
     "question": "Сколько версий файла доступно на Team?",
-    "answer": "На тарифе Team доступно 30 версий одного файла [version_history v1]. Это количество версий, а не срок хранения. Восстановление версий возможно только для редактора или администратора.",
+    "answer": "Количество версий файла на тарифе Team — 30. [version_history v1]",
     "config": "candidate"
   }
 ]
@@ -59,14 +59,14 @@ python3 scripts/models.py tokenizer.json e5.onnx
 tokenizer.json OK
 e5.onnx OK
 uv sync --frozen --extra native
-Audited 47 packages in 6ms
+Audited 47 packages in 0.78ms
 .venv/bin/python scripts/postgres.py up
 pg_ctl: no server running
 waiting for server to start.... done
 server started
 .venv/bin/python -m nimbus.seed
 Index 69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420
-AGENT_CONFIG=candidate .venv/bin/python scripts/native.py restart desk api
+AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart desk api
 desk 8181 ok
 api 8180 ok
 sh scripts/mac_llama.sh
@@ -74,35 +74,36 @@ sh scripts/mac_llama.sh
 qwen.gguf OK
 .venv/bin/python scripts/native.py up llm
 llm 8182 ok
-.venv/bin/python -m nimbus.client history --session release-demo
+.venv/bin/python -m nimbus.client history --session release-7
 [
   {
-    "rid": "7ffa20ea25574eb986580ae5c888578c",
+    "rid": "1b57d8d72c424d1db9e37a43be05f105",
     "question": "Какой у моей организации сейчас тариф?",
-    "answer": "У вашей организации сейчас тариф \"Team\" [get_account].",
+    "answer": "Тариф: Team. ",
     "config": "baseline"
   },
   {
-    "rid": "a9e3028c093145c39efc2a0a5de987b1",
+    "rid": "e5e0b8ea328d45e8ace1dc157a9fc409",
     "question": "Сколько версий файла доступно на Team?",
-    "answer": "На тарифе Team доступно 30 версий одного файла [version_history v1]. Это количество версий, а не срок хранения. Восстановление версий возможно только для редактора или администратора.",
+    "answer": "Количество версий файла на тарифе Team — 30. [version_history v1]",
     "config": "candidate"
   }
 ]
-.venv/bin/python -m nimbus.client ask "Есть ли сейчас сбой загрузки в нашем регионе?" --session release-demo
-Да, есть сбой загрузки в регионе eu. Статус сервиса upload: degraded, incident_id: INC-17. Описание: увеличено время загрузки файлов; потери данных не обнаружено [get_service_status].
+.venv/bin/python -m nimbus.client ask "Есть ли сейчас сбой загрузки в нашем регионе?" --session release-7
+Да, есть сбой загрузки в регионе eu. Статус сервиса: degraded.
+Проверка сервиса — upload · eu · degraded · INC-17
 {
-  "client_first_ms": 1230.573,
+  "client_first_ms": 1370.084,
   "http": 200,
   "start": {
-    "id": "6934040a76c5444bae2dec68edd53056",
-    "config": "candidate",
+    "id": "9ce37536be154d9daa38fbc8fc45afb0",
+    "config": "baseline",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 1734.517
+  "client_ms": 1667.686
 }
 .venv/bin/python -m scripts.health
 {
@@ -112,12 +113,14 @@ llm 8182 ok
   "postgres": "16.2",
   "desk": true,
   "llm": true,
-  "config": "candidate",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "config": "baseline",
   "versions": {
-    "code": "addbe03be2e5b833",
-    "prompts": "05052eff5a6e78fa",
-    "configs": "0e260c23b2bedeab",
+    "code": "d7bbe8c81f5fcada",
+    "prompts": "b05a9996bd1bffab",
+    "configs": "7e21493ea9929359",
     "tools": "c18c7cb568cfa660",
+    "weights": "2b51c4c8785df183",
     "dependencies": "bcd37aff81023600",
     "state": "a94583581147bb94",
     "corpus": "69820e08330a781f"

@@ -9,6 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: make infra MODE=docker
-      - run: make test MODE=docker
+      - run: make health MODE=docker
+      - run: make verify-seed MODE=docker
+      - run: make gate MODE=docker
       - run: make down MODE=docker
         if: always()

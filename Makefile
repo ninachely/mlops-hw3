@@ -77,3 +77,7 @@ judge:
 	$(RUN) -m scripts.second_opinion --root $(ROOT)
 gate: test
 	$(RUN) -m scripts.gate $(ROOT)
+
+.PHONY: verify-seed
+verify-seed:
+	$(RUN) -m scripts.persistence

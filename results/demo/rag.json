@@ -1,44 +1,44 @@
 {
-  "id": "8b3c5c633712464ea8c323ecdb309ad5",
+  "id": "fe576557db4a49c4a3c8b568f475e7e4",
   "cost": null,
   "calls": 2,
   "error": null,
-  "input": 1408,
+  "input": 1490,
   "spans": [
     {
       "ms": 0.005,
       "name": "queue",
       "state": "ok",
-      "start_ms": 1.621
+      "start_ms": 1.297
     },
     {
-      "ms": 0.576,
+      "ms": 0.544,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 1.773
+      "start_ms": 1.428
     },
     {
-      "ms": 6.495,
+      "ms": 6.126,
       "name": "memory",
       "state": "ok",
-      "start_ms": 2.352,
+      "start_ms": 1.975,
       "candidates": []
     },
     {
-      "ms": 1161.223,
-      "name": "delivery",
+      "id": null,
+      "ms": 0.263,
+      "name": "draft_lookup",
       "state": "ok",
-      "chunks": 67,
-      "start_ms": 8.903
+      "start_ms": 8.105
     },
     {
-      "ms": 315.579,
+      "ms": 320.176,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 2728,
-      "input": 476,
+      "bytes": 3161,
+      "input": 540,
       "stage": "plan",
       "state": "ok",
       "output": 18,
@@ -52,20 +52,20 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "history": [],
         "question": "Как долго хранятся удалённые файлы на Team?"
       },
-      "first_ms": 159.632,
-      "start_ms": 9.686,
+      "first_ms": 162.573,
+      "start_ms": 9.213,
       "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.166,
+      "ms": 0.553,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -75,7 +75,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 325.329,
+      "start_ms": 329.471,
       "effective": {
         "draft": false,
         "search": true,
@@ -85,7 +85,7 @@
       }
     },
     {
-      "ms": 4.595,
+      "ms": 5.16,
       "args": {
         "query": "Как долго хранятся удалённые файлы на Team?"
       },
@@ -129,10 +129,10 @@
           }
         ]
       },
-      "start_ms": 325.52
+      "start_ms": 330.046
     },
     {
-      "ms": 4.539,
+      "ms": 5.106,
       "hits": [
         {
           "scope": "public",
@@ -183,18 +183,38 @@
         "current": true,
         "operator": false
       },
-      "start_ms": 325.54
+      "start_ms": 330.069,
+      "embedding_query": "Как долго хранятся удалённые файлы на Team?"
     },
     {
-      "ms": 839.947,
+      "ms": 0.143,
+      "name": "context",
+      "chars": 1319,
+      "state": "ok",
+      "dropped": {
+        "memory": 0,
+        "history": 0,
+        "documents": 0
+      },
+      "sources": [
+        "deleted_retention v2",
+        "public_links v2",
+        "version_history v1",
+        "upload_limits v2"
+      ],
+      "start_ms": 335.213,
+      "memory_keys": []
+    },
+    {
+      "ms": 364.74,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 5093,
-      "input": 932,
+      "bytes": 5127,
+      "input": 950,
       "stage": "answer",
       "state": "ok",
-      "output": 68,
+      "output": 11,
       "params": {
         "seed": 42,
         "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -205,7 +225,7 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "API": {},
@@ -233,24 +253,32 @@
             "scope": "public",
             "source": "upload_limits v2"
           }
-        ]
+        ],
+        "calculations": {}
       },
-      "first_ms": 279.147,
-      "start_ms": 330.17,
-      "completion": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+      "first_ms": 280.962,
+      "start_ms": 335.4,
+      "completion": "30 дней [deleted_retention v2]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 1.626,
+      "ms": 83.818,
+      "name": "delivery",
+      "state": "ok",
+      "chunks": 5,
+      "start_ms": 616.366
+    },
+    {
+      "ms": 1.147,
       "name": "commit",
       "state": "ok",
-      "start_ms": 1170.13
+      "start_ms": 700.191
     }
   ],
   "state": "completed",
   "config": "baseline",
-  "output": 86,
+  "output": 29,
   "params": {
     "seed": 42,
     "calls": 3,
@@ -273,19 +301,27 @@
     "answer_tokens": 240,
     "context_chars": 3400,
     "history_chars": 900,
-    "output_tokens": 384
+    "output_tokens": 384,
+    "retry_delay_llm": 0.1,
+    "retry_delay_http": 0.05,
+    "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T08:56:56.317756+00:00",
-  "ttft_ms": 609.321,
-  "total_ms": 1171.838,
+  "started": "2026-12-18T09:36:34.041110+00:00",
+  "ttft_ms": 616.366,
+  "response": {
+    "text": "30 дней [deleted_retention v2]",
+    "proposal": null
+  },
+  "total_ms": 701.383,
   "versions": {
-    "code": "74246f65f80e7b10",
+    "code": "d7bbe8c81f5fcada",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
-    "configs": "0e260c23b2bedeab",
-    "prompts": "05052eff5a6e78fa",
+    "configs": "7e21493ea9929359",
+    "prompts": "b05a9996bd1bffab",
+    "weights": "2b51c4c8785df183",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

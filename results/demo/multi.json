@@ -1,44 +1,44 @@
 {
-  "id": "557caab89d414015936977d27ca6f70d",
+  "id": "27b37296a48447b9a18c421bf037ca3a",
   "cost": null,
-  "calls": 2,
+  "calls": 1,
   "error": null,
-  "input": 1667,
+  "input": 585,
   "spans": [
     {
-      "ms": 0.004,
+      "ms": 0.003,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.523
+      "start_ms": 0.521
     },
     {
-      "ms": 0.299,
+      "ms": 0.243,
       "name": "history",
       "count": 1,
       "state": "ok",
-      "start_ms": 0.624
+      "start_ms": 0.619
     },
     {
-      "ms": 5.808,
+      "ms": 5.922,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.925,
+      "start_ms": 0.864,
       "candidates": []
     },
     {
-      "ms": 1513.756,
-      "name": "delivery",
+      "id": null,
+      "ms": 0.066,
+      "name": "draft_lookup",
       "state": "ok",
-      "chunks": 99,
-      "start_ms": 6.771
+      "start_ms": 6.788
     },
     {
-      "ms": 281.713,
+      "ms": 269.232,
       "cost": null,
       "http": 200,
       "name": "llm",
-      "bytes": 3287,
-      "input": 578,
+      "bytes": 3363,
+      "input": 585,
       "stage": "plan",
       "state": "ok",
       "output": 24,
@@ -52,25 +52,25 @@
           "include_usage": true
         }
       },
-      "prompt": "05052eff5a6e78fa",
+      "prompt": "b05a9996bd1bffab",
       "attempt": 1,
       "context": {
         "history": [
           {
-            "answer": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "answer": "30 дней [deleted_retention v2]",
             "question": "Как долго хранятся удалённые файлы на Team?"
           }
         ],
         "question": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
       },
-      "first_ms": 92.441,
-      "start_ms": 6.968,
+      "first_ms": 79.977,
+      "start_ms": 7.099,
       "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.015,
+      "ms": 0.261,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -80,7 +80,7 @@
         "account": true
       },
       "state": "ok",
-      "start_ms": 288.713,
+      "start_ms": 276.359,
       "effective": {
         "draft": false,
         "search": true,
@@ -90,7 +90,7 @@
       }
     },
     {
-      "ms": 1.387,
+      "ms": 1.471,
       "args": {},
       "name": "tool",
       "tool": "get_account",
@@ -103,19 +103,19 @@
         "storage_used_gib": 480,
         "storage_limit_gib": 500
       },
-      "start_ms": 288.749
+      "start_ms": 276.637
     },
     {
-      "ms": 1.351,
+      "ms": 1.438,
       "http": 200,
       "name": "http",
       "tool": "get_account",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 288.769
+      "start_ms": 276.655
     },
     {
-      "ms": 5.697,
+      "ms": 5.746,
       "args": {
         "query": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
       },
@@ -159,10 +159,10 @@
           }
         ]
       },
-      "start_ms": 290.142
+      "start_ms": 278.114
     },
     {
-      "ms": 5.66,
+      "ms": 5.712,
       "hits": [
         {
           "scope": "public",
@@ -213,30 +213,33 @@
         "current": true,
         "operator": false
       },
-      "start_ms": 290.153
+      "start_ms": 278.124,
+      "embedding_query": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
     },
     {
-      "ms": 1224.618,
-      "cost": null,
-      "http": 200,
-      "name": "llm",
-      "bytes": 5848,
-      "input": 1089,
-      "stage": "answer",
+      "ms": 0.221,
+      "name": "context",
+      "chars": 1679,
       "state": "ok",
-      "output": 100,
-      "params": {
-        "seed": 42,
-        "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
-        "stream": true,
-        "max_tokens": 240,
-        "temperature": 0.0,
-        "stream_options": {
-          "include_usage": true
-        }
+      "dropped": {
+        "memory": 0,
+        "history": 0,
+        "documents": 0
       },
-      "prompt": "05052eff5a6e78fa",
-      "attempt": 1,
+      "sources": [
+        "upload_limits v2",
+        "plan_changes v1",
+        "version_history v1",
+        "export_data v1"
+      ],
+      "start_ms": 283.865,
+      "memory_keys": []
+    },
+    {
+      "ms": 0.031,
+      "mode": "comparison",
+      "name": "extract",
+      "state": "ok",
       "context": {
         "API": {
           "get_account": {
@@ -251,7 +254,7 @@
         "memory": [],
         "history": [
           {
-            "answer": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "answer": "30 дней [deleted_retention v2]",
             "question": "Как долго хранятся удалённые файлы на Team?"
           }
         ],
@@ -277,24 +280,36 @@
             "scope": "public",
             "source": "export_data v1"
           }
-        ]
+        ],
+        "calculations": {
+          "file_size": {
+            "mib": 1500.0,
+            "fits": false,
+            "plan": "Team",
+            "source": "upload_limits v2",
+            "limit_mib": 1024
+          }
+        }
       },
-      "first_ms": 392.518,
-      "start_ms": 295.898,
-      "completion": "Текущий тариф — Team [upload_limits v2]. Файл размером 1500 МиБ (1.46 ГиБ) не может быть загружен, так как лимит для тарифа Team составляет 1024 МиБ (1 ГиБ) [upload_limits v2]. Загрузка сверх лимита невозможна и не может быть выполнена повторными попытками.",
-      "cost_reason": "local model, no metered tariff",
-      "finish_reason": "stop"
+      "start_ms": 284.146
     },
     {
-      "ms": 0.598,
+      "ms": 0.033,
+      "name": "delivery",
+      "state": "ok",
+      "chunks": 2,
+      "start_ms": 284.148
+    },
+    {
+      "ms": 0.693,
       "name": "commit",
       "state": "ok",
-      "start_ms": 1520.531
+      "start_ms": 284.186
     }
   ],
   "state": "completed",
   "config": "baseline",
-  "output": 124,
+  "output": 24,
   "params": {
     "seed": 42,
     "calls": 3,
@@ -317,19 +332,27 @@
     "answer_tokens": 240,
     "context_chars": 3400,
     "history_chars": 900,
-    "output_tokens": 384
+    "output_tokens": 384,
+    "retry_delay_llm": 0.1,
+    "retry_delay_http": 0.05,
+    "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T08:56:57.493837+00:00",
-  "ttft_ms": 688.419,
-  "total_ms": 1521.171,
+  "started": "2026-12-18T09:36:34.746461+00:00",
+  "ttft_ms": 284.148,
+  "response": {
+    "text": "Текущий тариф — Team. Файл размером 1500 МиБ превышает лимит 1024 МиБ [upload_limits v2]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v2]",
+    "proposal": null
+  },
+  "total_ms": 284.911,
   "versions": {
-    "code": "74246f65f80e7b10",
+    "code": "d7bbe8c81f5fcada",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
-    "configs": "0e260c23b2bedeab",
-    "prompts": "05052eff5a6e78fa",
+    "configs": "7e21493ea9929359",
+    "prompts": "b05a9996bd1bffab",
+    "weights": "2b51c4c8785df183",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"
