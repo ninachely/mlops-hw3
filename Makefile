@@ -81,3 +81,7 @@ gate: test
 .PHONY: verify-seed
 verify-seed:
 	$(RUN) -m scripts.persistence
+
+.PHONY: challenge
+challenge:
+	$(RUN) -m scripts.challenge

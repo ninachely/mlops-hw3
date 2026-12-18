@@ -38,6 +38,9 @@ VERSIONS = {
     "prompts": checksum(*Path("configs").glob("*.txt")),
     "configs": checksum(*Path("configs").glob("*.toml")),
     "tools": checksum("nimbus/contracts.py"),
+    "protocol": checksum(
+        "scripts/bench.py", "scripts/gate.py", "scripts/rubric.py", "scripts/score.py"
+    ),
     "weights": checksum("scripts/models.py"),
     "dependencies": checksum("uv.lock"),
     "state": checksum("data/service_state.json"),

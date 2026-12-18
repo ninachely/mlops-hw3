@@ -11,7 +11,7 @@ from pydantic import ValidationError
 
 from .contracts import TOOLS, Command, Route
 from .index import search
-from .policy import calculations, constrain, proposal, supplements, exact_answer
+from .policy import calculations, constrain, proposal, supplements, exact_answer, simple_agreement
 from .settings import CONFIGS, DOMAIN, LLM, VERSIONS
 
 PROMPTS = {k: Path(f"configs/{k}.txt").read_text() for k in ("plan", "answer")}
@@ -256,6 +256,9 @@ class Agent:
             if route.ticket and route.ticket not in re.findall(r"\bT\d+\b", text.upper()):
                 raise Stop("ungrounded_ticket")
             decision["effective"] = route.model_dump()
+        if pending and simple_agreement(text):
+            yield "Черновик не отправлен. Подтвердите выбранное предложение по его идентификатору."
+            return
         if route.draft:
             draft = proposal(text, pending)
             self.proposal = dict(id=uuid4().hex, content=draft.model_dump())

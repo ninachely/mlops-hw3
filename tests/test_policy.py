@@ -102,3 +102,65 @@ def test_changed_file_limit_and_units():
         )
         assert mode == "comparison" and "1536 МиБ [new v8]" in reply[0]
     assert not calculations("Загрузить 1 ГиБ и 5 ГиБ", account, [doc])
+
+
+def test_revision_count_uses_document_not_calendar():
+    from nimbus.policy import exact_answer, file_history, revision_count
+
+    docs = [
+        dict(source="trash v9", body="Корзина. Lite — 60 дней."),
+        dict(
+            source="changes v16",
+            body="Количество версий файла: Lite — 13, Pro — 87. Это не срок в днях.",
+        ),
+    ]
+    for q in [
+        "В Lite файл помнит историю за две недели?",
+        "Сколько последних версий файла у тарифа Lite?",
+        "На Lite есть тринадцать дней истории правок файла?",
+    ]:
+        assert file_history(q)
+        count = revision_count(q, None, docs)
+        assert count == dict(source="changes v16", plan="Lite", count=13)
+        mode, parts = exact_answer(
+            dict(question=q, documents=docs, API={}, calculations={"history": count})
+        )
+        answer = "".join(parts)
+        assert (
+            mode == "unit" and "13" in answer and "[changes v16]" in answer and "60" not in answer
+        )
+    assert (
+        revision_count("Какова история файла на нашем тарифе?", {"plan": "Pro"}, docs)["count"]
+        == 87
+    )
+    assert not revision_count("Сравни количество версий Lite и Pro", None, docs)
+    assert not revision_count("Сколько версий файла на новом плане?", None, docs)
+    assert not revision_count("Сколько версий на Lite?", None, docs[:1])
+    assert not file_history("Как долго лежит удалённый файл в корзине?")
+    assert not file_history("Сколько дней хранится история обращений?")
+
+
+def test_refuse_ambiguous_consent_and_ground_ticket():
+    empty = Route(account=False, status="", ticket="", search=False, draft=True)
+    for yes in ("Да!", "Подтверждаю", "согласна"):
+        assert not constrain(empty.model_copy(), yes, {"service_id": "auth"}).draft
+    read = empty.model_copy(update={"draft": False, "ticket": "T222"})
+    assert constrain(read, "Открой обращение T512", None).ticket == "T512"
+
+
+def test_general_plan_and_changed_retry_policy():
+    from nimbus.policy import supplements
+
+    reading = Route(account=True, status="", ticket="", search=True, draft=False)
+    assert not constrain(reading, "Подойдёт файл 3 ГиБ на Lite?", None).account
+    evidence = {
+        "question": "Пришёл 429 на Lite",
+        "documents": [
+            {
+                "source": "limits v6",
+                "body": "Лимит запросов. Лимит запросов на команду Lite — 83 в минуту.",
+            }
+        ],
+    }
+    assert "83 в минуту. [limits v6]" in "".join(supplements(evidence, "Повторите позже"))
+    assert not list(supplements(evidence, "Лимит 83 в минуту."))

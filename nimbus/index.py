@@ -9,6 +9,7 @@ import onnxruntime as rt
 from fastapi import HTTPException
 from tokenizers import Tokenizer
 
+from .policy import file_history
 from .settings import COMMON, CONFIGS, one, rows
 
 
@@ -102,6 +103,8 @@ async def build(db, documents, version):
 async def search(db, a, query, span):
     cfg = CONFIGS[a.config]
     normalized = query
+    if file_history(query):
+        normalized = "Версии файлов. Количество последних версий одного файла. " + query
     if re.search(r"ссылк|расшар", query, re.I) and not re.search(r"экспорт", query, re.I):
         normalized += ". Публичные ссылки, правила организации " + a.tenant_id
     span["embedding_query"] = normalized

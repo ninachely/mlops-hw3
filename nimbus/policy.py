@@ -24,17 +24,79 @@ def usage_question(text):
     )
 
 
+def file_history(text):
+    """Distinguish revision counts from the age of a deleted file."""
+    return bool(
+        re.search(
+            r"истори\w* (?:изменени\w* |правок |верси\w* )?файл|верси\w* (?:одного )?файл|"
+            r"файл\w*.{0,35}(?:истори|верси|редакци)|предыдущ\w+ (?:копи|редакци)|"
+            r"(?:сколько|количество|число|глубин\w*|лимит)\s+(?:последних |старых )?(?:верси|редакци)",
+            text,
+            re.I,
+        )
+        and not re.search(r"корзин|удал[ёе]н|истори\w* (?:обращени|заяв|чат|платеж)", text, re.I)
+    )
+
+
+def revision_count(question, account, documents):
+    """Read the unit and the actual plan from the retained passage, not a plan catalogue."""
+    if not file_history(question):
+        return None
+    for doc in documents:
+        body = doc["body"]
+        if not re.search(
+            r"(?:число|количество|хранится|храним|лимит).{0,30}(?:версий|редакций)", body, re.I
+        ):
+            continue
+        if not re.search(r"(?:не\s+(?:срок|дн|количество дней)|не измеряется в днях)", body, re.I):
+            continue
+        pairs = re.findall(r"([\w+.-]+)\s*[—–:-]\s*(\d+)(?=\s*(?:[,.;]|версий|редакций|$))", body)
+        matched = [
+            (name, n)
+            for name, n in pairs
+            if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", question, re.I)
+        ]
+        if len(matched) > 1:
+            return None
+        if account and (
+            not matched
+            or re.search(r"\b(?:у нас|наш\w*|мо[еёийя]\w*|нам|команд\w*)\b", question, re.I)
+        ):
+            matched = [
+                (name, n) for name, n in pairs if name.casefold() == account["plan"].casefold()
+            ]
+        if len(matched) == 1:
+            name, n = matched[0]
+            return dict(source=doc["source"], plan=name, count=int(n))
+    return None
+
+
+def simple_agreement(text):
+    return (
+        re.fullmatch(r"\s*(?:да|ок|хорошо|согласен|согласна|подтверждаю)[.! ]*", text, re.I)
+        is not None
+    )
+
+
 def constrain(route, text, pending):
     """No document or model output can introduce a ticket number or grant permission."""
     if re.search(r"\bNOTE-\d+", text, re.I):
         return Route(account=False, status="", ticket="", search=True, draft=False)
     edit = pending and re.search(r"правк|измени|исправ|дополни|перепиш|уточни текст", text, re.I)
+    if pending and simple_agreement(text):
+        return Route(account=False, status="", ticket="", search=False, draft=False)
     if route.draft or edit:
         return Route(account=False, status="", ticket="", search=False, draft=True)
+    numbers = re.findall(r"\bT\d{1,18}\b", text.upper())
+    if len(numbers) == 1 and re.search(r"обращени|заявк|тикет|покажи|статус|открой", text, re.I):
+        route.ticket = numbers[0]
     if route.ticket and not re.search(r"сбо|авари|лимит|тариф|сервис", text, re.I):
         return Route(account=False, status="", ticket=route.ticket, search=False, draft=False)
 
     personal = re.search(r"\b(?:у нас|наш\w*|мо[еёийя]\w*|нам|команд\w*)\b", text, re.I)
+    if file_history(text):
+        route.search = True
+        route.account = bool(personal or re.search(r"текущ|действующ|у меня", text, re.I))
     if personal and re.search(r"ссылк|расшар", text, re.I):
         route.search = True
     if usage_question(text):
@@ -72,7 +134,10 @@ def constrain(route, text, pending):
         and route.search
         and not route.status
         and not usage_question(text)
-        and re.search(r"на тарифе|для тарифа|один файл|одним файлом|retry-after", text, re.I)
+        and (
+            re.search(r"на тарифе|для тарифа|один файл|одним файлом|retry-after", text, re.I)
+            or re.search(r"\b(?:[Нн]а|[Дд]ля)\s+[A-Z][\w+-]*\b", text)
+        )
         and not re.search(r"текущ|действующ|у меня|фактическ", text, re.I)
     ):
         route.account = False
@@ -105,6 +170,8 @@ def proposal(text, pending):
 def calculations(question, account, documents):
     """Calculate from the live response or a relevant numeric clause, never a tariff table in code."""
     values = {}
+    if history := revision_count(question, account, documents):
+        values["history"] = history
     if account and usage_question(question):
         values["free_gib"] = account["storage_limit_gib"] - account["storage_used_gib"]
     # Compare one file with the plan limit. Ambiguous units / multiple files stay with Qwen.
@@ -164,6 +231,14 @@ def exact_answer(evidence):
     """Use primary evidence verbatim when summarizing two scopes or personal settings is risky."""
     text = evidence["question"]
     docs = evidence["documents"]
+    if (history := evidence["calculations"].get("history")) and not (
+        set(evidence["API"]) - {"get_account"}
+        or re.search(r"восстанов|\bправ[ао]\b|кто|просмотр|скач|ссылк|сравни", text, re.I)
+    ):
+        return "unit", [
+            f"На тарифе {history['plan']} число сохраняемых версий файла — {history['count']}. ",
+            f"Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [{history['source']}].",
+        ]
     if re.search(r"ссылк|расшар", text, re.I) and not re.search(r"экспорт", text, re.I):
         relevant = [d for d in docs if re.search(r"публичн\w* ссылк", d["body"], re.I)]
         local = [d for d in relevant if d["scope"] == "tenant"]
@@ -227,6 +302,12 @@ def supplements(evidence, response):
     """Quote matching clauses omitted by the model. Only use the delivered passages."""
     text = evidence["question"]
     docs = evidence["documents"]
+    if re.search(r"\b429\b|retry-after", text, re.I) and not re.search(r"минут", response, re.I):
+        for d in docs:
+            for c in re.split(r"(?<=\.)\s+", d["body"]):
+                if re.search(r"запрос\w+.+в минуту", c, re.I):
+                    yield f"\n{c} [{d['source']}]"
+                    return
     if re.search(r"десктоп|linux|\broot\b|TLS", text, re.I):
         for d in docs:
             for c in re.split(r"(?<=\.)\s+", d["body"]):

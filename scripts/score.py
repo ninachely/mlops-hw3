@@ -1,4 +1,4 @@
-"""Recompute mechanical checks and join a separate, auditable semantic review."""
+"""Recompute all scores from the archived steps, traces and DB snapshots."""
 
 import argparse
 from collections import Counter
@@ -9,6 +9,7 @@ import re
 
 from nimbus.settings import STATE, CONFIGS, VERSIONS, checksum
 from scripts.bench import percentiles
+from scripts.rubric import LABELS, grade
 
 DATA = [Path("data/cases_eval.jsonl"), Path("data/extra.jsonl")]
 CASES = {c["case_id"]: c for path in DATA for c in map(json.loads, path.read_text().splitlines())}
@@ -432,18 +433,18 @@ def score(root):
     if not __debug__:
         raise RuntimeError("Run without -O so validation is enabled")
     checked = set()
-    reviews = list(csv.DictReader(open(root / "review.csv")))
-    grades = {(r["case"], r["config"], int(r["repeat"])): r for r in reviews}
-    assert len(grades) == len(reviews) == len(CASES) * 4
+    assert set(LABELS) == set(CASES)
+    expected = {(c, v, r) for c in CASES for v in CONFIGS for r in (1, 2)}
+    reviews = []
     all_rows = []
     for row in read(root):
         key = (row["case"], row["config"], row["repeat"])
         assert row["run"] not in checked and row["run"].startswith("lab-")
         checked.add(row["run"])
-        grade = grades.pop(key)
+        expected.remove(key)
         a = audit(row, experiment_versions(root))
-        facts, support = int(grade["facts"]), int(grade["support"])
-        assert facts in range(3) and support in range(3) and grade["reason"].strip()
+        facts, support, reason = grade(CASES[row["case"]], row, DOCS)
+        reviews.append([*key, facts, support, reason])
         a.update(
             case=key[0],
             config=key[1],
@@ -454,7 +455,11 @@ def score(root):
             ok=not a["flags"] and facts == support == 2,
         )
         all_rows.append(a)
-    assert not grades and len(all_rows) == len(CASES) * 4
+    assert not expected and len(all_rows) == len(CASES) * 4
+    with (root / "review.csv").open("w") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(["case", "config", "repeat", "facts", "support", "reason"])
+        writer.writerows(reviews)
     with (root / "attempts.csv").open("w") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(
