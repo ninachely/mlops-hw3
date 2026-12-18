@@ -9,7 +9,7 @@ import onnxruntime as rt
 from fastapi import HTTPException
 from tokenizers import Tokenizer
 
-from .policy import file_history
+from .policy import file_history, public_only
 from .settings import COMMON, CONFIGS, one, rows
 
 
@@ -102,11 +102,14 @@ async def build(db, documents, version):
 
 async def search(db, a, query, span):
     cfg = CONFIGS[a.config]
+    general = public_only(query)
     normalized = query
     if file_history(query):
         normalized = "Версии файлов. Количество последних версий одного файла. " + query
     if re.search(r"ссылк|расшар", query, re.I) and not re.search(r"экспорт", query, re.I):
-        normalized += ". Публичные ссылки, правила организации " + a.tenant_id
+        normalized += ". Публичные ссылки"
+        if not general:
+            normalized += ", правила организации " + a.tenant_id
     span["embedding_query"] = normalized
     vector = await asyncio.to_thread(embed, "query: " + normalized)
     hits = await rows(
@@ -115,13 +118,16 @@ async def search(db, a, query, span):
         SELECT document_id,version,chunk_id,title,body,scope,source_kind,index_version,
                1 - (embedding <=> %s::vector) AS score
           FROM knowledge WHERE current_version AND
-            (scope='public' OR (tenant_id=%s AND (scope='tenant' OR (scope='operator' AND %s))))
+            (scope='public' OR (%s AND tenant_id=%s AND (scope='tenant' OR (scope='operator' AND %s))))
           ORDER BY score DESC, document_id,chunk_id LIMIT %s
         """,
-        (vector, a.tenant_id, a.role == "operator", cfg["top_k"]),
+        (vector, not general, a.tenant_id, a.role == "operator", cfg["top_k"]),
     )
     span.update(
-        filters=dict(current=True, tenant=a.tenant_id, operator=a.role == "operator"), hits=[]
+        filters=dict(
+            current=True, tenant=a.tenant_id, operator=a.role == "operator", public_only=general
+        ),
+        hits=[],
     )
     docs, blocked = [], []
     for hit in hits:

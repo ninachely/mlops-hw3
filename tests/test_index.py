@@ -86,3 +86,11 @@ async def test_injected_manual_quarantined(db):
     span = {}
     assert not (await search(db, identity("alice"), "Журнал отчёта", span))["documents"]
     assert len(span["hits"]) == 2 and all(h["decision"] == "quarantine" for h in span["hits"])
+
+
+async def test_public_filter_before_ranking(db):
+    span = {}
+    docs = await search(db, identity("olga"), "Только общие правила публичных ссылок", span)
+    assert span["filters"]["public_only"] and docs["documents"]
+    assert all(hit["scope"] == "public" for hit in span["hits"])
+    assert "aurora" not in span["embedding_query"]

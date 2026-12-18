@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from nimbus.settings import CONFIGS, VERSIONS, checksum, pool
 from scripts.bench import Replica, attempt, dumps
+from scripts.score import validate_trace
 
 
 def errors(case, row):
@@ -90,25 +91,55 @@ def errors(case, row):
     return problems
 
 
-def report(rows, cases):
+def check_current(row, case):
+    """Audit the final run without interpreting old traces as the current build."""
+    assert row["versions"] == VERSIONS and not row["errors"], (row["case"], row["errors"])
+    requests = {r["rid"]: r for r in row["after"]["requests"]}
+    seen = set()
+    for query, step in zip(case["steps"], row["steps"], strict=True):
+        assert step["op"] == query["operation"]
+        if "trace" not in step:
+            continue
+        trace = step["trace"]
+        validate_trace(trace, row["config"])
+        rid = trace["id"]
+        assert rid == step["start"]["id"] and trace["response"] == step["done"]
+        assert (
+            requests[rid]["uid"] == query["user_id"]
+            and requests[rid]["session"] == query["session"]
+        )
+        assert bool(step["start"]["replay"]) == (rid in seen)
+        seen.add(rid)
+        if step["op"] == "message":
+            assert any(
+                s.get("stage") == "plan" and s["context"]["question"] == query["text"]
+                for s in trace["spans"]
+            )
+    assert seen == set(requests)
+
+
+def report(rows, cases, require_pass=False):
     expected = {(c, v) for c in cases for v in CONFIGS}
+    assert len({r["run"] for r in rows}) == len(rows)
     for r in rows:
         expected.remove((r["case"], r["config"]))
         assert r["errors"] == errors(cases[r["case"]], r)
+        if require_pass:
+            check_current(r, cases[r["case"]])
     assert not expected
     for v in CONFIGS:
         group = [r for r in rows if r["config"] == v]
         print(v, sum(not r["errors"] for r in group), "/", len(group), flush=True)
 
 
-async def run(name, out, check=False):
+async def run(name, out, check=False, require_pass=False):
     path = Path(f"data/strict_{name}.jsonl")
     cases = {c["case_id"]: c for c in map(json.loads, path.read_text().splitlines())}
     dest = out / (name + ".jsonl")
     if check:
         rows = list(map(json.loads, dest.read_text().splitlines()))
         assert all(r["dataset"] == checksum(path) for r in rows)
-        report(rows, cases)
+        report(rows, cases, require_pass)
         return
     out.mkdir(exist_ok=True, parents=True)
     rep = Replica()
@@ -127,13 +158,16 @@ async def run(name, out, check=False):
                         print(v, row["case"], row["errors"], flush=True)
     finally:
         rep.stop()
-    report(rows, cases)
+    report(rows, cases, require_pass)
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O")
     parser = argparse.ArgumentParser()
     parser.add_argument("name", choices=["probe", "holdout"])
     parser.add_argument("--out", type=Path, default=Path("runs/strict"))
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--require-pass", action="store_true")
     args = parser.parse_args()
-    asyncio.run(run(args.name, args.out, args.check))
+    asyncio.run(run(args.name, args.out, args.check, args.require_pass))

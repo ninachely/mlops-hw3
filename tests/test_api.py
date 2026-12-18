@@ -194,3 +194,21 @@ async def test_disconnect_after_commit_stays_complete(lab, monkeypatch):
     assert out["trace"]["late_event"] == "disconnect"
     assert (await send(c, a, "saved", "Привет", key="late"))["start"]["replay"]
     assert len((await c.get("/history/saved", headers=a.headers)).json()) == 1
+
+
+async def test_question_keeps_same_draft_and_scope(lab):
+    c, a = lab
+    draft = (await send(c, a, "one", "Черновик: поиск не работает"))["done"]["proposal"]
+    pid = draft["id"]
+    answer = await send(c, a, "one", "Как изменить тариф организации?")
+    assert not answer["done"]["proposal"]
+    assert (await send(c, a, "two", proposal=pid))["http"] == 409
+    assert (await send(c, identity("olga", a.run), "one", proposal=pid))["http"] == 409
+    sent = await send(c, a, "one", proposal=pid, key="confirmed")
+    assert sent["done"]["ticket_id"]
+    next_draft = (await send(c, a, "one", "Черновик: проблема со входом"))["done"]["proposal"]
+    assert (await send(c, a, "one", proposal=next_draft["id"], key="confirmed"))["http"] == 409
+    async with api.app.state.pool.connection() as db:
+        tickets = await rows(db, "SELECT data FROM desk.tickets WHERE run=%s", (a.run,))
+    assert len(tickets) == 1
+    assert tickets[0]["data"]["description"] == draft["content"]["description"]

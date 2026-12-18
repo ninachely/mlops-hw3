@@ -164,3 +164,76 @@ def test_general_plan_and_changed_retry_policy():
     }
     assert "83 в минуту. [limits v6]" in "".join(supplements(evidence, "Повторите позже"))
     assert not list(supplements(evidence, "Лимит 83 в минуту."))
+
+
+def test_joint_limits_and_outage_on_new_data():
+    from nimbus.policy import exact_answer
+
+    account = dict(plan="Pro", storage_limit_gib=177, storage_used_gib=152)
+    incident = dict(
+        service_id="upload",
+        region="west",
+        status="outage",
+        incident_id="S-42",
+        description="Ремонт",
+    )
+    docs = [dict(source="limits v9", body="Размер файла. Pro — 1280 МиБ. Граница включается.")]
+    q = "Сколько места свободно? Сравни два файла 1,25 ГиБ и 1280,1 МиБ. Сбой загрузки?"
+    api = dict(get_account=account, get_service_status=incident)
+    values = calculations(q, account, docs)
+    assert values["file_size"]["fits"] and not values["other_files"][0]["fits"]
+    answer = "".join(
+        exact_answer(dict(question=q, documents=docs, API=api, calculations=values))[1]
+    )
+    for term in ("25 ГиБ", "S-42", "west", "outage", "1280.1", "limits v9"):
+        assert term in answer
+    for q in ["Два файла 12 или 13 МиБ", "Сравни файлы 12 МиБ и 13 МиБ"]:
+        assert calculations(q, account, docs)["file_size"]["mib"] == 12
+    assert not calculations(
+        "На Pro и Plus можно загрузить файл на 27 МиБ?",
+        None,
+        [dict(source="new", body="Размер файла. Pro — 28 МиБ. Plus — 26 МиБ.")],
+    )
+
+
+def test_cleanup_needs_user_statement_and_current_rule():
+    doc = dict(source="bin v3", body="Корзина. Plus — 9 дней.")
+    rule = dict(doc, body=doc["body"] + " Очистка корзины исключает восстановление.")
+    day = "На Plus файл удалён 9 дней назад. "
+    q = day + "Вчера очистил корзину."
+    assert not calculations(q, None, [doc])["retention"]["cleared"]
+    calc = calculations(q, None, [rule])["retention"]
+    assert calc["cleared"] and calc["expired"] is None
+    for phrase in ("Корзину не очистил.", "А если бы я очистил корзину?"):
+        assert not calculations(day + phrase, None, [rule])["retention"]["cleared"]
+
+
+def test_access_depends_on_actual_plan_and_rule():
+    from nimbus.policy import exact_answer
+
+    doc = dict(source="identity v6", body="SAML SSO доступен только на Enterprise.")
+    for plan, word in [("Enterprise", " доступен."), ("Business", " недоступен.")]:
+        answer = exact_answer(
+            dict(
+                question="У нас есть SSO?",
+                API={"get_account": {"plan": plan}},
+                documents=[doc],
+                calculations={},
+            )
+        )
+        assert word in answer[1][0] and "[identity v6]" in answer[1][1]
+    assert not exact_answer(
+        dict(
+            question="У нас есть SSO?",
+            API={"get_account": {"plan": "Free"}},
+            documents=[dict(doc, body="SSO имеет ограничения.")],
+            calculations={},
+        )
+    )
+
+
+def test_wrong_suggestion_does_not_replace_draft():
+    wrong = Route(account=False, status="", ticket="", search=False, draft=True)
+    for q in ["Когда можно поменять тариф?", "Не оформляй заявку, какой срок у P1?"]:
+        route = constrain(wrong.model_copy(), q, {"service_id": "search"})
+        assert route.search and not route.draft

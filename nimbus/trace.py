@@ -38,8 +38,8 @@ def scrub(value):
                 v = v.replace(secret, "<hidden>")
         return re.sub(
             r"(?i)bearer\s+[\w.\-]+|sk-[\w-]{12,}|[\w.+-]+@[\w.-]+\.[a-z]+|"
-            r"(?:пароль|password|cvv|access_token|api[_-]?key|токен)\s*[:=]\s*"
-            r'(?:"[^"]*"|\S+)',
+            r"""["']?\b(?:пароль|password|cvv|access_token|api[_-]?key|токен|token)["']?\s*[:=]\s*"""
+            r"""(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\s,}]+)""",
             "<hidden>",
             v,
         )

@@ -127,3 +127,39 @@ def test_redaction_special_characters(monkeypatch):
     monkeypatch.setenv("LAB_KEY", 'a"b\\c')
     obj = scrub({"secret": 'a"b\\c', "token": "private", "text": 'CVV=555 password: "my phrase"'})
     assert obj == {"secret": "<hidden>", "token": "<hidden>", "text": "<hidden> <hidden>"}
+
+
+async def test_wrong_region_rejected_before_trace():
+    account = dict(
+        tenant_id="aurora",
+        name="a",
+        plan="New",
+        region="east",
+        storage_used_gib=2,
+        storage_limit_gib=12,
+    )
+    status = dict(
+        service_id="search",
+        region="west",
+        status="outage",
+        incident_id=None,
+        description="RESERVED",
+    )
+    g = agent(
+        lambda req: httpx.Response(
+            200, json=account if req.url.path.endswith("get_account") else status
+        )
+    )
+    await g.tool(Command(name="get_account", args={}))
+    with pytest.raises(Stop, match="bad_tool_result"):
+        await g.tool(Command(name="get_service_status", args={"service_id": "search"}))
+    assert "RESERVED" not in json.dumps(g.trace.spans)
+
+
+def test_redact_quoted_credentials():
+    for value in [
+        json.dumps({"api_key": 'two words "hidden-value"', "token": "hidden-value"}),
+        "'password': 'two words hidden-value'",
+        "TOKEN=hidden-value",
+    ]:
+        assert "hidden-value" not in scrub({"prompt": value})["prompt"]

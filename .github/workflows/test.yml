@@ -13,5 +13,6 @@ jobs:
       - run: make verify-seed MODE=docker
       - run: make gate MODE=docker
       - run: make negative MODE=docker
+      - run: make strict-check MODE=docker
       - run: make down MODE=docker
         if: always()

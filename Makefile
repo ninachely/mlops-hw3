@@ -93,3 +93,13 @@ regrade:
 .PHONY: negative
 negative:
 	$(RUN) -m scripts.negative $(ROOT)
+
+.PHONY: strict strict-check
+strict:
+	$(RUN) -m scripts.strict probe
+	$(RUN) -m scripts.strict holdout
+
+strict-check:
+	$(RUN) -m scripts.strict probe --out $(ROOT)/strict-before --check
+	$(RUN) -m scripts.strict probe --out $(ROOT)/strict --check --require-pass
+	$(RUN) -m scripts.strict holdout --out $(ROOT)/strict --check --require-pass

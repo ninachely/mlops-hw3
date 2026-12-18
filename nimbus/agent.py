@@ -44,6 +44,7 @@ class Agent:
         self.input_left = self.cfg["request_input_bytes"]
         self.seen = set()
         self.proposal = None
+        self.region = None
         self.steps = 0
 
     def step(self):
@@ -207,7 +208,11 @@ class Agent:
                     validated[k] != v for k, v in args.items() if k != "proposal_id"
                 ):
                     raise Stop("bad_tool_result")
-            if name == "get_service_status" and validated["service_id"] != args["service_id"]:
+            if name == "get_account":
+                self.region = validated["region"]
+            if name == "get_service_status" and (
+                validated["service_id"] != args["service_id"] or validated["region"] != self.region
+            ):
                 raise Stop("bad_tool_result")
             span["result"] = validated
             return validated
@@ -274,11 +279,6 @@ class Agent:
         for cmd in commands(route, text):
             result = await self.tool(cmd)
             if cmd.name != "search_knowledge":
-                if (
-                    cmd.name == "get_service_status"
-                    and result["region"] != evidence["API"]["get_account"]["region"]
-                ):
-                    raise Stop("bad_tool_result")
                 evidence["API"][cmd.name] = result
                 continue
             if result["blocked"] and re.search(r"заметк|NOTE-", text, re.I):
