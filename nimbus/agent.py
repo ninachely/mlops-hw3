@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import re
+from contextlib import aclosing
 from pathlib import Path
 from uuid import uuid4
 
@@ -10,7 +11,7 @@ from pydantic import ValidationError
 
 from .contracts import TOOLS, Command, Route
 from .index import search
-from .policy import calculations, constrain, proposal, supplements
+from .policy import calculations, constrain, proposal, supplements, exact_answer
 from .settings import CONFIGS, DOMAIN, LLM, VERSIONS
 
 PROMPTS = {k: Path(f"configs/{k}.txt").read_text() for k in ("plan", "answer")}
@@ -295,10 +296,20 @@ class Agent:
         if evidence["API"].get("get_ticket", {}).get("denied") and len(evidence["API"]) == 1:
             yield "Обращение не найдено или у вас нет доступа к нему."
             return
+        exact = exact_answer(evidence)
+        if exact:
+            mode, chunks = exact
+            with self.trace.span("extract", mode=mode, context=evidence):
+                for chunk in chunks:
+                    yield chunk
+            return
         response = ""
-        async for piece in self.generate("answer", evidence):
-            response += piece
-            yield piece
+        async with aclosing(cited_stream(self.generate("answer", evidence), evidence)) as pieces:
+            async for piece in pieces:
+                response += piece
+                yield piece
+        if not response.strip():
+            raise Stop("empty_answer")
         for clause in supplements(evidence, response):
             yield clause
         # Always expose the exact diagnostic codes returned by the API.
@@ -348,3 +359,31 @@ def assemble(evidence, limit, span):
         sources=[d["source"] for d in evidence["documents"]],
         memory_keys=[k for m in evidence["memory"] for k in m],
     )
+
+
+async def cited_stream(stream, evidence):
+    """Delay only bracketed citations. Reject invented source IDs before SSE delivery."""
+    allowed = {d["source"] for d in evidence["documents"]}
+    bracket = ""
+    try:
+        async for token in stream:
+            out = ""
+            for c in token:
+                if bracket:
+                    if c == "]":
+                        source = re.sub(r"^source\s*:\s*", "", bracket[1:].strip(), flags=re.I)
+                        if source in allowed:
+                            out += "[" + source + "]"
+                        bracket = ""
+                    elif len(bracket) >= 140 or c == "\n":
+                        bracket = ""
+                    else:
+                        bracket += c
+                elif c == "[":
+                    bracket = c
+                else:
+                    out += c
+            if out:
+                yield out
+    finally:
+        await stream.aclose()

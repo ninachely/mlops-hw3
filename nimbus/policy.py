@@ -67,6 +67,15 @@ def constrain(route, text, pending):
         route.status = related_service(text)
     elif not incident and re.search(r"миб|гиб|размер|лимит", text, re.I):
         route.status = ""
+    if (
+        not personal
+        and route.search
+        and not route.status
+        and not usage_question(text)
+        and re.search(r"на тарифе|для тарифа|один файл|одним файлом|retry-after", text, re.I)
+        and not re.search(r"текущ|действующ|у меня|фактическ", text, re.I)
+    ):
+        route.account = False
     if not route.account and re.search(
         r"я просил|моя заметка|предпочита|просил запомнить", text, re.I
     ):
@@ -124,28 +133,49 @@ def calculations(question, account, documents):
     return values
 
 
+def exact_answer(evidence):
+    """Use primary evidence verbatim when summarizing two scopes or personal settings is risky."""
+    text = evidence["question"]
+    docs = evidence["documents"]
+    if re.search(r"ссылк|расшар", text, re.I) and not re.search(r"экспорт", text, re.I):
+        relevant = [d for d in docs if re.search(r"публичн\w* ссылк", d["body"], re.I)]
+        local = [d for d in relevant if d["scope"] == "tenant"]
+        general = [d for d in relevant if d["scope"] == "public"]
+        if local and general:
+            return (
+                "scoped_policy",
+                [f"Правило организации [{d['source']}] — {d['body']}" for d in local]
+                + [f"\nОбщие условия [{d['source']}] — {d['body']}" for d in general],
+            )
+    if r := evidence["calculations"].get("retention"):
+        summary = "Срок хранения истёк" if r["expired"] else "Срок хранения ещё не истёк"
+        body = next(d["body"] for d in docs if d["source"] == r["source"])
+        return "comparison", [
+            f"{summary}. Прошло {r['age_days']} дн. при лимите {r['limit_days']} дн. на {r['plan']}. ",
+            f"{body} [{r['source']}]",
+        ]
+    if (
+        not docs
+        and not evidence["API"]
+        and re.search(r"я просил|я предпочита|мой формат|мои предпочтени", text, re.I)
+    ):
+        for fact in evidence["memory"]:
+            for key, value in fact.items():
+                if (
+                    re.search(r"формат|стил", text, re.I)
+                    and re.search(r"style|format|стил|формат", key, re.I)
+                ) or (
+                    re.search(r"\bос\b|систем", text, re.I)
+                    and re.search(r"(^|_)os\b|system|систем", key, re.I)
+                ):
+                    return "preference", [f"У вас сохранено предпочтение «{value}»."]
+    return None
+
+
 def supplements(evidence, response):
     """Quote matching clauses omitted by the model. Only use the delivered passages."""
     text = evidence["question"]
     docs = evidence["documents"]
-    if re.search(r"ссылк|расшар", text, re.I) and not re.search(r"экспорт", text, re.I):
-        for d in docs:
-            if not re.search(r"публичн\w* ссылк", d["body"], re.I):
-                continue
-            if d["scope"] == "tenant" and d["source"] not in response:
-                yield f"\nПравило организации [{d['source']}] — {d['body']}"
-            if d["scope"] == "public" and (
-                "администратор" not in response.lower()
-                or "парол" not in response.lower()
-                or d["source"] not in response
-            ):
-                clauses = [
-                    c.strip()
-                    for c in re.split(r"(?<=\.)\s+", d["body"])
-                    if re.search(r"обязател|создава|создать", c, re.I)
-                ]
-                if clauses:
-                    yield f"\nОбщие условия [{d['source']}] — {' '.join(clauses)}"
     if re.search(r"десктоп|linux|\broot\b|TLS", text, re.I):
         for d in docs:
             for c in re.split(r"(?<=\.)\s+", d["body"]):

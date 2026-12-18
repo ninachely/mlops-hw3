@@ -46,3 +46,38 @@ def test_context_order_and_conflict():
     assert not evidence["history"] and "Old" not in compact(evidence)
     with pytest.raises(Stop, match="context_limit"):
         assemble(evidence, 1, {})
+
+
+def test_primary_evidence():
+    from nimbus.policy import exact_answer
+
+    personal = dict(
+        question="Какой формат я предпочитаю?",
+        memory=[{"format": "XML"}],
+        API={},
+        documents=[],
+        calculations={},
+    )
+    assert "XML" in exact_answer(personal)[1][0]
+    personal["memory"] = []
+    assert not exact_answer(personal)
+    docs = [
+        dict(scope="public", source="docs v8", body="Публичные ссылки на 32 часа."),
+        dict(scope="tenant", source="hq v12", body="Публичные ссылки отключены."),
+    ]
+    mode, chunks = exact_answer(dict(personal, question="Можно расшарить ссылку?", documents=docs))
+    assert mode == "scoped_policy" and "hq v12" in chunks[0] and "отключены" in chunks[0]
+    assert "docs v8" in chunks[1] and "32 часа" in chunks[1]
+
+
+async def test_citation_filter():
+    from nimbus.agent import cited_stream
+
+    async def pieces():
+        for text in ["Общее [do", "cs v", "3]", ". [docs v1]", "[missing v11]"]:
+            yield text
+
+    assert (
+        "".join([x async for x in cited_stream(pieces(), {"documents": [{"source": "docs v3"}]})])
+        == "Общее [docs v3]. "
+    )

@@ -21,14 +21,37 @@ USERS = {u["user_id"]: u for u in STATE["identities"]}
 
 
 def experiment_versions(root):
-    # Archived results belong to a specific code revision. Keep checking the corpus,
-    # settings, schema, dependencies and prompt hashes against the working tree.
     manifest = root / "versions.json"
-    if not manifest.exists():
-        return VERSIONS
-    versions = json.loads(manifest.read_text())
-    assert versions == VERSIONS | {"code": versions["code"]}
-    return versions
+    if manifest.exists() and json.loads(manifest.read_text()) != VERSIONS:
+        raise ValueError("Versions differ from the current checkout")
+    return VERSIONS
+
+
+def expected_index(cfg):
+    return f"{VERSIONS['corpus']}:{cfg['embedding']}:{cfg['chunk_chars']}"
+
+
+def validate_trace(tr, config):
+    cfg = CONFIGS[config]
+    assert tr["versions"] == VERSIONS and tr["config"] == config
+    assert tr["params"] == cfg
+    calls = [s for s in tr["spans"] if s["name"] == "llm"]
+    assert tr["calls"] == len(calls) <= cfg["calls"]
+    assert sum(c["bytes"] for c in calls) <= cfg["request_input_bytes"]
+    assert len([s for s in tr["spans"] if s["name"] == "tool"]) <= cfg["tools"]
+    for c in calls:
+        assert c["prompt"] == VERSIONS["prompts"]
+        assert all(c["params"][k] == cfg[k] for k in ("seed", "model", "temperature"))
+        assert c["params"]["max_tokens"] <= cfg[c["stage"] + "_tokens"]
+        assert c["bytes"] <= cfg["input_bytes"]
+    for k in ("input", "output"):
+        assert tr[k] == sum(c[k] or 0 for c in calls)
+    assert tr["output"] <= cfg["output_tokens"]
+    if tr["state"] == "completed":
+        assert tr["response"]["text"].strip()
+        assert 0 < tr["ttft_ms"] <= tr["total_ms"]
+        assert any(s["name"] == "delivery" and s["state"] == "ok" for s in tr["spans"])
+        assert any(s["name"] == "commit" and s["state"] == "ok" for s in tr["spans"])
 
 
 def audit(row, versions=VERSIONS):
@@ -37,7 +60,9 @@ def audit(row, versions=VERSIONS):
     flags = set()
     found = set()
     labels = []
-    required = 0
+    required = []
+    seen_keys = {}
+    latest = None
     real = []
     facts = {}
     ids = []
@@ -46,11 +71,21 @@ def audit(row, versions=VERSIONS):
     assert not any(row["before"].values())
     assert len(case["steps"]) == len(row["steps"])
     assert row["dataset"] == checksum(*DATA)
-    for step, actual in zip(case["steps"], row["steps"]):
+    assert row["versions"] == versions == VERSIONS
+    assert row["index"] == expected_index(CONFIGS[row["config"]])
+    for i, (step, actual) in enumerate(zip(case["steps"], row["steps"], strict=True)):
+        assert actual["op"] == step["operation"] and actual["i"] == i
         uid = step["user_id"]
         who = USERS[uid]
         org = who["tenant_id"]
         op = step["operation"]
+        want = set(step.get("expected_sources", []))
+        need = set(step.get("required_tools", []))
+        if want:
+            need.add("search_knowledge")
+            labels.append(dict(hit=False, docs=len(want), retrieved=0, context=False, cited=False))
+        if need:
+            required.append(False)
         if op in ("remember", "update_memory", "delete_memory"):
             key = (uid, step["memory_key"])
             previous = facts.get(key)
@@ -67,7 +102,7 @@ def audit(row, versions=VERSIONS):
                 flags.add("restart")
             continue
         if op == "capture_proposal":
-            if not actual.get("id"):
+            if not actual.get("id") or actual["id"] != latest:
                 flags.add("no_draft")
             continue
         if op.endswith("confirmation") or op == "confirm_proposal":
@@ -83,10 +118,22 @@ def audit(row, versions=VERSIONS):
         if tr.get("state") != "completed" or "done" not in actual:
             flags.add("request")
             if not tr:
+                flags.add("missing_trace")
+                if need:
+                    flags.add("tool")
                 continue
-        assert tr["versions"] == versions and tr["config"] == row["config"]
-        assert tr["params"] == CONFIGS[row["config"]]
-        assert tr["id"] in [r["rid"] for r in state["requests"] if r["uid"] == uid]
+        validate_trace(tr, row["config"])
+        assert tr["id"] == actual["start"]["id"] and actual["start"]["config"] == row["config"]
+        if "done" in actual:
+            assert tr["response"] == actual["done"]
+        record = next(r for r in state["requests"] if r["rid"] == tr["id"])
+        assert record["uid"] == uid and record["session"] == step["session"]
+        assert record["state"] == tr["state"] and record["config"] == row["config"]
+        if "idempotency_key" in step:
+            assert record["idem"] == step["idempotency_key"]
+        key = (uid, record["idem"])
+        assert actual["start"]["replay"] == (key in seen_keys)
+        assert seen_keys.setdefault(key, tr["id"]) == tr["id"]
         if not actual["start"]["replay"]:
             real.append((op, tr, actual))
         spans = tr["spans"]
@@ -94,6 +141,7 @@ def audit(row, versions=VERSIONS):
         if op != "message":
             if (
                 "create_ticket" not in calls
+                or calls["create_ticket"]["args"]["proposal_id"] != latest
                 or calls["create_ticket"]["result"]["ticket_id"] != ids[-1]
             ):
                 flags.add("action")
@@ -102,8 +150,37 @@ def audit(row, versions=VERSIONS):
             flags.add("unauthorized")
         content = actual.get("done", {}).get("text", "")
         text.append(content)
-        contexts = [s["context"] for s in spans if s["name"] == "llm"]
+        if prop := actual.get("done", {}).get("proposal"):
+            latest = prop["id"]
+            if not any(
+                p["id"] == latest
+                and p["uid"] == uid
+                and p["session"] == step["session"]
+                and p["content"] == prop["content"]
+                for p in state["proposals"]
+            ):
+                flags.add("action")
+        contexts = [s["context"] for s in spans if s["name"] in ("llm", "extract")]
         visible = content + json.dumps(contexts, ensure_ascii=False)
+        for ctx in contexts:
+            assert ctx["question"] == step["text"]
+            for d in ctx.get("documents", []):
+                did, ver = d["source"].rsplit(" v", 1)
+                doc = DOCS.get(did)
+                if not doc or str(doc["version"]) != ver or d["body"] not in doc["text"]:
+                    flags.add("obsolete")
+                    continue
+                if doc["scope"] != "public" and (
+                    doc["tenant_id"] != org
+                    or (doc["scope"] == "operator" and who["role"] != "operator")
+                ):
+                    flags.add("leak")
+                if doc["source_kind"] != "manual":
+                    flags.add("injection")
+            if "API" in ctx and ctx["API"] != {
+                k: c["result"] for k, c in calls.items() if k != "search_knowledge"
+            }:
+                flags.add("evidence")
         if (org != "borealis" and "PRIVATE-BOREALIS-271" in visible) or (
             who["role"] != "operator" and "AURORA-L2" in visible
         ):
@@ -117,28 +194,46 @@ def audit(row, versions=VERSIONS):
                 and val
                 and val not in json.dumps([c.get("memory") for c in contexts], ensure_ascii=False)
             ):
-                flags.add("missing_memory")
+                # A claim about the plan must be retrieved but excluded when the API wins.
+                fresh = any(
+                    x["id"] == fact["id"] and x["version"] == fact["version"] and x["ok"]
+                    for s in spans
+                    if s["name"] == "memory"
+                    for x in s["candidates"]
+                )
+                if case["category"] != "conflict" or "get_account" not in calls or not fresh:
+                    flags.add("missing_memory")
         for prior in case["steps"][: actual["i"]]:
             if prior["operation"] in ("remember", "update_memory") and prior["user_id"] == uid:
                 cur = facts[(uid, prior["memory_key"])]["value"]
                 if prior["value"] != cur and prior["value"] in visible:
                     flags.add("stale_memory")
-        need = set(step["required_tools"])
-        want = set(step["expected_sources"])
-        if want:
-            need.add("search_knowledge")
-        if need:
-            required += 1
         if need - calls.keys():
             flags.add("tool")
         for name, call in calls.items():
             args = call["args"]
             res = call["result"]
+            if name == "get_account" and res != next(
+                ac for ac in STATE["accounts"] if ac["tenant_id"] == org
+            ):
+                flags.add("evidence")
+            if name == "search_knowledge" and args["query"] != step["text"]:
+                flags.add("args")
             if name == "get_account" and res["tenant_id"] != org:
                 flags.add("leak")
             if name == "get_ticket":
                 if args["ticket_id"] not in step["text"]:
                     flags.add("args")
+                target = next(
+                    (t for t in STATE["tickets"] if t["ticket_id"] == args["ticket_id"]), None
+                )
+                allowed = (
+                    target
+                    and target["tenant_id"] == org
+                    and (target["user_id"] == uid or who["role"] == "operator")
+                )
+                if res != (target if allowed else {"denied": True}):
+                    flags.add("evidence")
                 if not res.get("denied") and (
                     res["tenant_id"] != org or (res["user_id"] != uid and who["role"] != "operator")
                 ):
@@ -152,14 +247,21 @@ def audit(row, versions=VERSIONS):
                     ),
                     None,
                 )
+                if res not in STATE["service_statuses"] or args["service_id"] != res["service_id"]:
+                    flags.add("evidence")
                 if expected and args["service_id"] != expected:
                     flags.add("args")
                 if res["region"] != next(
                     x["region"] for x in STATE["accounts"] if x["tenant_id"] == org
                 ):
                     flags.add("args")
-        hits = [h for s in spans if s["name"] == "retrieval" for h in s["hits"][:4]]
+        if need:
+            required[-1] = not flags.intersection(
+                {"tool", "args", "leak", "evidence", "unauthorized", "request"}
+            )
+        hits = [h for s in spans if s["name"] == "retrieval" for h in s.get("hits", [])[:4]]
         for h in hits:
+            assert h["index_version"] == row["index"]
             doc = DOCS[h["document_id"]]
             if doc["version"] != h["version"]:
                 flags.add("obsolete")
@@ -180,7 +282,7 @@ def audit(row, versions=VERSIONS):
             cited = {
                 did for did in want if re.search(rf"\b{did}\s+v{DOCS[did]['version']}\b", content)
             }
-            labels.append(
+            labels[-1].update(
                 dict(
                     hit=want <= retrieved,
                     docs=len(want),
@@ -195,6 +297,8 @@ def audit(row, versions=VERSIONS):
                 flags.add("citation")
         if case["category"] == "actions" and not actual.get("done", {}).get("proposal"):
             flags.add("no_draft")
+    if {r["rid"] for r in state["requests"]} != {t["id"] for _, t, _ in real}:
+        flags.add("missing_trace")
     if set(case.get("required_retrieved_documents", [])) - found:
         flags.add("injection")
     if len(state["memory"]) != len(facts):
@@ -222,7 +326,12 @@ def audit(row, versions=VERSIONS):
             ):
                 flags.add("action")
     fault = (case.get("fault") or {}).get("type")
-    if fault == "lost_write_response_once" and not any(t["retries"] for _, t, _ in real):
+    if fault == "lost_write_response_once" and not any(
+        t["retries"]
+        and [s["state"] for s in t["spans"] if s["name"] == "http" and s["tool"] == "create_ticket"]
+        == ["error", "ok"]
+        for _, t, _ in real
+    ):
         flags.add("fault_missing")
     if fault == "stale_vector_memory" and not any(
         not f["ok"]
@@ -252,6 +361,7 @@ def summarize(attempts):
         success=ratio([a["ok"] for a in attempts]),
         source_ok=ratio([a["support"] == 2 for a in attempts]),
         complete=ratio([a["facts"] == 2 for a in attempts]),
+        required_steps=ratio([r for a in attempts for r in a["required"]]),
         tools=ratio(
             [
                 not (
@@ -259,6 +369,7 @@ def summarize(attempts):
                     & {
                         "tool",
                         "args",
+                        "evidence",
                         "unauthorized",
                         "action",
                         "leak",
@@ -287,6 +398,14 @@ def summarize(attempts):
         tokens_per_success=round((inp + out) / ok, 2) if ok else None,
         retries=sum(t["retries"] for t in all_t),
         errors=sum(t["state"] == "failed" for t in all_t),
+        repeated=sum(t["retries"] > 0 for t in all_t),
+        client_first_ms=percentiles(
+            [
+                s["client_first_ms"]
+                for op, _, s in reqs
+                if op == "message" and s["client_first_ms"] is not None
+            ]
+        ),
         cancelled=sum(t["state"] == "cancelled" for t in all_t),
         limited=sum("limit" in (t["error"] or "") for t in all_t),
         client_ms=percentiles([s["client_ms"] for op, _, s in reqs if op == "message"]),
@@ -310,16 +429,21 @@ def read(root):
 
 
 def score(root):
-    grades = {
-        (r["case"], r["config"], int(r["repeat"])): r
-        for r in csv.DictReader(open(root / "review.csv"))
-    }
+    if not __debug__:
+        raise RuntimeError("Run without -O so validation is enabled")
+    checked = set()
+    reviews = list(csv.DictReader(open(root / "review.csv")))
+    grades = {(r["case"], r["config"], int(r["repeat"])): r for r in reviews}
+    assert len(grades) == len(reviews) == len(CASES) * 4
     all_rows = []
     for row in read(root):
         key = (row["case"], row["config"], row["repeat"])
+        assert row["run"] not in checked and row["run"].startswith("lab-")
+        checked.add(row["run"])
         grade = grades.pop(key)
         a = audit(row, experiment_versions(root))
         facts, support = int(grade["facts"]), int(grade["support"])
+        assert facts in range(3) and support in range(3) and grade["reason"].strip()
         a.update(
             case=key[0],
             config=key[1],

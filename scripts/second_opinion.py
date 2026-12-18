@@ -39,7 +39,9 @@ def review(root, out):
                 continue
             step = record["steps"][-1]
             context = next(
-                s["context"] for s in step["trace"]["spans"] if s.get("stage") == "answer"
+                s["context"]
+                for s in step["trace"]["spans"]
+                if s.get("stage") == "answer" or s["name"] == "extract"
             )
             data = dict(
                 question=context["question"],
