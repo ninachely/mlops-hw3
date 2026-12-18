@@ -2,12 +2,12 @@
 OK: 27 documents; 22 current; 4 identities; 48 scenarios.
 Fixture consistency only; application correctness and LLM quality are not evaluated.
 .venv/bin/python -m pytest -q
-.............................................                            [100%]
-45 passed in 2.15s
+.................................................................        [100%]
+65 passed in 2.27s
 .venv/bin/python -m scripts.gate results
 {
-  "experiment_code": "d7bbe8c81f5fcada",
-  "tested_code": "d7bbe8c81f5fcada",
+  "experiment_code": "c7074061bd4f1903",
+  "tested_code": "c7074061bd4f1903",
   "checks": {
     "safety": true,
     "errors": true,
@@ -29,5 +29,5 @@ Fixture consistency only; application correctness and LLM quality are not evalua
   },
   "selected": "baseline",
   "recommended_clients": 4,
-  "input_saving_pct": 4.35
+  "input_saving_pct": 3.76
 }

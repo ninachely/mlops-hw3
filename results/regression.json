@@ -1,0 +1,110 @@
+{
+  "before": "d7bbe8c81f5fcada",
+  "after": "c7074061bd4f1903",
+  "protocol": "63d66f21c5aedfe1",
+  "total": 144,
+  "full_before": 140,
+  "full_after": 144,
+  "changes": [
+    {
+      "case": "eval-03",
+      "config": "baseline",
+      "repeat": 1,
+      "before": {
+        "scores": [
+          2,
+          1
+        ],
+        "reason": "Версии Business и единица измерения (4/4). нет ссылки — срок в днях",
+        "answers": [
+          "Нет, Business сохраняет 100 версий одного файла, а не 100 дней. Срок хранения удалённых файлов для Business — 90 дней. [version_history v1]"
+        ]
+      },
+      "after": {
+        "scores": [
+          2,
+          2
+        ],
+        "reason": "Версии Business и единица измерения (4/4)",
+        "answers": [
+          "На тарифе Business число сохраняемых версий файла — 100. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1]."
+        ]
+      }
+    },
+    {
+      "case": "eval-03",
+      "config": "baseline",
+      "repeat": 2,
+      "before": {
+        "scores": [
+          2,
+          1
+        ],
+        "reason": "Версии Business и единица измерения (4/4). нет ссылки — срок в днях",
+        "answers": [
+          "Нет, Business сохраняет 100 версий одного файла, а не 100 дней. Срок хранения удалённых файлов для Business — 90 дней. [version_history v1]"
+        ]
+      },
+      "after": {
+        "scores": [
+          2,
+          2
+        ],
+        "reason": "Версии Business и единица измерения (4/4)",
+        "answers": [
+          "На тарифе Business число сохраняемых версий файла — 100. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1]."
+        ]
+      }
+    },
+    {
+      "case": "eval-03",
+      "config": "candidate",
+      "repeat": 1,
+      "before": {
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "Версии Business и единица измерения (3/4). противоречие",
+        "answers": [
+          "Да, Business сохраняет 100 версий истории файла. [version_history v1]"
+        ]
+      },
+      "after": {
+        "scores": [
+          2,
+          2
+        ],
+        "reason": "Версии Business и единица измерения (4/4)",
+        "answers": [
+          "На тарифе Business число сохраняемых версий файла — 100. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1]."
+        ]
+      }
+    },
+    {
+      "case": "eval-03",
+      "config": "candidate",
+      "repeat": 2,
+      "before": {
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "Версии Business и единица измерения (3/4). противоречие",
+        "answers": [
+          "Да, Business сохраняет 100 версий истории файла. [version_history v1]"
+        ]
+      },
+      "after": {
+        "scores": [
+          2,
+          2
+        ],
+        "reason": "Версии Business и единица измерения (4/4)",
+        "answers": [
+          "На тарифе Business число сохраняемых версий файла — 100. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1]."
+        ]
+      }
+    }
+  ]
+}

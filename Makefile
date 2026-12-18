@@ -85,3 +85,11 @@ verify-seed:
 .PHONY: challenge
 challenge:
 	$(RUN) -m scripts.challenge
+
+.PHONY: regrade
+regrade:
+	git archive --format=tar 3d2aab07d23168e41b7474a46e13543007617790 results/eval | $(RUN) -m scripts.regrade $(ROOT)
+
+.PHONY: negative
+negative:
+	$(RUN) -m scripts.negative $(ROOT)

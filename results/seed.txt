@@ -1,6 +1,6 @@
 .venv/bin/python -m scripts.persistence
-before {'active': 22, 'initial_tickets': 3, 'created': 1} T594809870469014
+before {'active': 22, 'initial_tickets': 3, 'created': 1} T927977490352962
 Index 69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420
-after 1 {'active': 22, 'initial_tickets': 3, 'created': 1} T594809870469014
+after 1 {'active': 22, 'initial_tickets': 3, 'created': 1} T927977490352962
 Index 69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420
-after 2 {'active': 22, 'initial_tickets': 3, 'created': 1} T594809870469014
+after 2 {'active': 22, 'initial_tickets': 3, 'created': 1} T927977490352962

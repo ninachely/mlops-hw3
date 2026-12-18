@@ -1,0 +1,9 @@
+.venv/bin/python -m scripts.negative runs
+detected eval-01 missing_trace
+detected eval-17 unauthorized
+detected eval-13 memory_state
+detected eval-18 old_confirmation
+detected eval-09 leak
+detected p95
+detected warmup
+detected code

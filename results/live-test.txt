@@ -1,51 +1,51 @@
 AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client ask "Какой у моей организации сейчас тариф?" --session release-7
+.venv/bin/python -m nimbus.client ask "Какой у моей организации сейчас тариф?" --session release-8
 Тариф: Team.
 {
-  "client_first_ms": 461.748,
+  "client_first_ms": 469.532,
   "http": 200,
   "start": {
-    "id": "1b57d8d72c424d1db9e37a43be05f105",
+    "id": "54de74ba72944d988ebdf37d51c12f6a",
     "config": "baseline",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 549.644
+  "client_ms": 555.058
 }
 AGENT_CONFIG=candidate .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client ask "Сколько версий файла доступно на Team?" --session release-7
-Количество версий файла на тарифе Team — 30. [version_history v1]
+.venv/bin/python -m nimbus.client ask "Сколько версий файла доступно на Team?" --session release-8
+На тарифе Team число сохраняемых версий файла — 30. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1].
 {
-  "client_first_ms": 580.707,
+  "client_first_ms": 417.559,
   "http": 200,
   "start": {
-    "id": "e5e0b8ea328d45e8ace1dc157a9fc409",
+    "id": "0aa8f00095d947799173747bb12600c3",
     "config": "candidate",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 786.555
+  "client_ms": 419.947
 }
 AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client history --session release-7
+.venv/bin/python -m nimbus.client history --session release-8
 [
   {
-    "rid": "1b57d8d72c424d1db9e37a43be05f105",
+    "rid": "54de74ba72944d988ebdf37d51c12f6a",
     "question": "Какой у моей организации сейчас тариф?",
     "answer": "Тариф: Team. ",
     "config": "baseline"
   },
   {
-    "rid": "e5e0b8ea328d45e8ace1dc157a9fc409",
+    "rid": "0aa8f00095d947799173747bb12600c3",
     "question": "Сколько версий файла доступно на Team?",
-    "answer": "Количество версий файла на тарифе Team — 30. [version_history v1]",
+    "answer": "На тарифе Team число сохраняемых версий файла — 30. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1].",
     "config": "candidate"
   }
 ]
@@ -74,36 +74,36 @@ sh scripts/mac_llama.sh
 qwen.gguf OK
 .venv/bin/python scripts/native.py up llm
 llm 8182 ok
-.venv/bin/python -m nimbus.client history --session release-7
+.venv/bin/python -m nimbus.client history --session release-8
 [
   {
-    "rid": "1b57d8d72c424d1db9e37a43be05f105",
+    "rid": "54de74ba72944d988ebdf37d51c12f6a",
     "question": "Какой у моей организации сейчас тариф?",
     "answer": "Тариф: Team. ",
     "config": "baseline"
   },
   {
-    "rid": "e5e0b8ea328d45e8ace1dc157a9fc409",
+    "rid": "0aa8f00095d947799173747bb12600c3",
     "question": "Сколько версий файла доступно на Team?",
-    "answer": "Количество версий файла на тарифе Team — 30. [version_history v1]",
+    "answer": "На тарифе Team число сохраняемых версий файла — 30. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1].",
     "config": "candidate"
   }
 ]
-.venv/bin/python -m nimbus.client ask "Есть ли сейчас сбой загрузки в нашем регионе?" --session release-7
-Да, есть сбой загрузки в регионе eu. Статус сервиса: degraded.
+.venv/bin/python -m nimbus.client ask "Есть ли сейчас сбой загрузки в нашем регионе?" --session release-8
+Да, в регионе eu сейчас сбой загрузки. Статус сервиса: degraded. Идентификатор инцидента: INC-17. Источник:
 Проверка сервиса — upload · eu · degraded · INC-17
 {
-  "client_first_ms": 1370.084,
+  "client_first_ms": 1250.462,
   "http": 200,
   "start": {
-    "id": "9ce37536be154d9daa38fbc8fc45afb0",
+    "id": "dea88bca8fe541c3bb54309ef9b58c0d",
     "config": "baseline",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 1667.686
+  "client_ms": 1682.839
 }
 .venv/bin/python -m scripts.health
 {
@@ -116,10 +116,11 @@ llm 8182 ok
   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
   "config": "baseline",
   "versions": {
-    "code": "d7bbe8c81f5fcada",
+    "code": "c7074061bd4f1903",
     "prompts": "b05a9996bd1bffab",
     "configs": "7e21493ea9929359",
     "tools": "c18c7cb568cfa660",
+    "protocol": "63d66f21c5aedfe1",
     "weights": "2b51c4c8785df183",
     "dependencies": "bcd37aff81023600",
     "state": "a94583581147bb94",

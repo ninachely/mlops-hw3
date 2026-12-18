@@ -1,5 +1,5 @@
 {
-  "id": "fe576557db4a49c4a3c8b568f475e7e4",
+  "id": "1a4345d67c1f4c0e8751b087d518062b",
   "cost": null,
   "calls": 2,
   "error": null,
@@ -9,31 +9,31 @@
       "ms": 0.005,
       "name": "queue",
       "state": "ok",
-      "start_ms": 1.297
+      "start_ms": 1.257
     },
     {
-      "ms": 0.544,
+      "ms": 0.436,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 1.428
+      "start_ms": 1.392
     },
     {
-      "ms": 6.126,
+      "ms": 6.018,
       "name": "memory",
       "state": "ok",
-      "start_ms": 1.975,
+      "start_ms": 1.831,
       "candidates": []
     },
     {
       "id": null,
-      "ms": 0.263,
+      "ms": 0.25,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 8.105
+      "start_ms": 7.853
     },
     {
-      "ms": 320.176,
+      "ms": 325.402,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -58,14 +58,14 @@
         "history": [],
         "question": "Как долго хранятся удалённые файлы на Team?"
       },
-      "first_ms": 162.573,
-      "start_ms": 9.213,
+      "first_ms": 165.56,
+      "start_ms": 8.906,
       "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.553,
+      "ms": 0.733,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -75,7 +75,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 329.471,
+      "start_ms": 334.372,
       "effective": {
         "draft": false,
         "search": true,
@@ -85,7 +85,7 @@
       }
     },
     {
-      "ms": 5.16,
+      "ms": 4.791,
       "args": {
         "query": "Как долго хранятся удалённые файлы на Team?"
       },
@@ -129,10 +129,10 @@
           }
         ]
       },
-      "start_ms": 330.046
+      "start_ms": 335.122
     },
     {
-      "ms": 5.106,
+      "ms": 4.74,
       "hits": [
         {
           "scope": "public",
@@ -183,11 +183,11 @@
         "current": true,
         "operator": false
       },
-      "start_ms": 330.069,
+      "start_ms": 335.141,
       "embedding_query": "Как долго хранятся удалённые файлы на Team?"
     },
     {
-      "ms": 0.143,
+      "ms": 0.146,
       "name": "context",
       "chars": 1319,
       "state": "ok",
@@ -202,11 +202,11 @@
         "version_history v1",
         "upload_limits v2"
       ],
-      "start_ms": 335.213,
+      "start_ms": 339.92,
       "memory_keys": []
     },
     {
-      "ms": 364.74,
+      "ms": 364.67,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -256,24 +256,24 @@
         ],
         "calculations": {}
       },
-      "first_ms": 280.962,
-      "start_ms": 335.4,
+      "first_ms": 281.776,
+      "start_ms": 340.111,
       "completion": "30 дней [deleted_retention v2]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 83.818,
+      "ms": 82.951,
       "name": "delivery",
       "state": "ok",
       "chunks": 5,
-      "start_ms": 616.366
+      "start_ms": 621.893
     },
     {
-      "ms": 1.147,
+      "ms": 0.926,
       "name": "commit",
       "state": "ok",
-      "start_ms": 700.191
+      "start_ms": 704.85
     }
   ],
   "state": "completed",
@@ -307,21 +307,22 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:36:34.041110+00:00",
-  "ttft_ms": 616.366,
+  "started": "2026-12-18T09:50:20.403487+00:00",
+  "ttft_ms": 621.893,
   "response": {
     "text": "30 дней [deleted_retention v2]",
     "proposal": null
   },
-  "total_ms": 701.383,
+  "total_ms": 705.819,
   "versions": {
-    "code": "d7bbe8c81f5fcada",
+    "code": "c7074061bd4f1903",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
     "configs": "7e21493ea9929359",
     "prompts": "b05a9996bd1bffab",
     "weights": "2b51c4c8785df183",
+    "protocol": "63d66f21c5aedfe1",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

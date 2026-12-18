@@ -1,24 +1,24 @@
 {
-  "id": "663b8605c9a3487b9c9e60e59819ecec",
+  "id": "1e0e37c9b5304cd7b7a3fbe3c63f6c61",
   "cost": null,
   "calls": 0,
   "error": null,
   "input": 0,
   "spans": [
     {
-      "ms": 0.004,
+      "ms": 0.005,
       "name": "queue",
       "state": "ok",
-      "start_ms": 1.402
+      "start_ms": 1.554
     },
     {
-      "ms": 55.538,
+      "ms": 56.275,
       "args": {
         "subject": "загрузка снова зависла.",
         "priority": "P3",
         "service_id": "upload",
         "description": "загрузка снова зависла.",
-        "proposal_id": "75cb3c56d022443e89eb66b0d937bb8e"
+        "proposal_id": "6b1e68f822034537bb703e1278fa3db4"
       },
       "name": "tool",
       "tool": "create_ticket",
@@ -29,41 +29,41 @@
         "user_id": "alice",
         "priority": "P3",
         "tenant_id": "aurora",
-        "ticket_id": "T972594073104390",
+        "ticket_id": "T109558028487681",
         "service_id": "upload",
         "description": "загрузка снова зависла."
       },
-      "start_ms": 1.523
+      "start_ms": 1.719
     },
     {
-      "ms": 2.049,
+      "ms": 2.221,
       "name": "http",
       "tool": "create_ticket",
       "state": "error",
       "attempt": 1,
       "failure": "RemoteProtocolError",
-      "start_ms": 1.552
+      "start_ms": 1.76
     },
     {
-      "ms": 2.356,
+      "ms": 2.886,
       "http": 200,
       "name": "http",
       "tool": "create_ticket",
       "state": "ok",
       "attempt": 2,
-      "start_ms": 54.677
+      "start_ms": 55.065
     },
     {
-      "ms": 0.022,
+      "ms": 0.025,
       "name": "delivery",
       "state": "ok",
-      "start_ms": 57.065
+      "start_ms": 58.0
     },
     {
-      "ms": 0.464,
+      "ms": 0.627,
       "name": "commit",
       "state": "ok",
-      "start_ms": 57.093
+      "start_ms": 58.031
     }
   ],
   "state": "completed",
@@ -97,21 +97,22 @@
     "request_input_bytes": 26000
   },
   "retries": 1,
-  "started": "2026-12-18T09:36:39.842832+00:00",
-  "ttft_ms": 57.066,
+  "started": "2026-12-18T09:50:25.756976+00:00",
+  "ttft_ms": 58.001,
   "response": {
-    "text": "Создано T972594073104390",
-    "ticket_id": "T972594073104390"
+    "text": "Создано T109558028487681",
+    "ticket_id": "T109558028487681"
   },
-  "total_ms": 57.597,
+  "total_ms": 58.702,
   "versions": {
-    "code": "d7bbe8c81f5fcada",
+    "code": "c7074061bd4f1903",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
     "configs": "7e21493ea9929359",
     "prompts": "b05a9996bd1bffab",
     "weights": "2b51c4c8785df183",
+    "protocol": "63d66f21c5aedfe1",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

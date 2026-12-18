@@ -1,4 +1,4 @@
 .venv/bin/python -m pytest -q -s tests/test_index.py::test_reindex
 backup v2 × 2 chunks -> {'documents': [{'document_id': 'backup', 'version': 3, 'chunk_id': 0, 'body': 'Копия доступна через 5 минут.', 'title': 'Резервирование', 'scope': 'public'}], 'blocked': []}
 .
-1 passed in 0.59s
+1 passed in 0.62s

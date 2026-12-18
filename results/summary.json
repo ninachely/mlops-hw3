@@ -8,20 +8,20 @@
         16
       ],
       "client_first_ms": [
-        234.7,
-        560.1
+        232.37,
+        569.48
       ],
       "client_ms": [
-        289.18,
-        1067.75
+        235.5,
+        1103.67
       ],
       "complete": [
         48,
         48
       ],
       "confirm_ms": [
-        29.84,
-        57.49
+        30.41,
+        57.37
       ],
       "context": [
         16,
@@ -37,23 +37,23 @@
         16,
         16
       ],
-      "input": 48918,
+      "input": 46980,
       "limited": 0,
-      "llm_calls": 78,
+      "llm_calls": 76,
       "llm_first": [
-        45.19,
-        311.67
+        46.25,
+        321.7
       ],
       "llm_ms": [
-        265.52,
-        1051.95
+        223.22,
+        1088.12
       ],
       "memory": [
         8,
         8
       ],
       "missing_usage": 0,
-      "output": 1872,
+      "output": 1774,
       "repeated": 2,
       "requests": 58,
       "required_steps": [
@@ -62,35 +62,35 @@
       ],
       "retries": 2,
       "retrieval_ms": [
-        4.86,
-        6.08
+        5.21,
+        6.36
       ],
       "safety": 0,
       "server_ms": [
-        276.79,
-        1064.52
+        231.83,
+        1100.58
       ],
       "source_ok": [
-        46,
+        48,
         48
       ],
       "success": [
-        46,
+        48,
         48
       ],
-      "tokens_per_req": 875.69,
-      "tokens_per_success": 1104.13,
+      "tokens_per_req": 840.59,
+      "tokens_per_success": 1015.71,
       "tool_ms": [
-        4.42,
-        6.1
+        4.53,
+        6.24
       ],
       "tools": [
         48,
         48
       ],
       "ttft": [
-        233.51,
-        558.93
+        230.11,
+        568.26
       ]
     },
     "ok_changes": [],
@@ -103,20 +103,20 @@
           10
         ],
         "client_first_ms": [
-          234.47,
-          530.98
+          230.19,
+          536.36
         ],
         "client_ms": [
-          244.56,
-          927.41
+          231.6,
+          899.92
         ],
         "complete": [
           36,
           36
         ],
         "confirm_ms": [
-          56.29,
-          57.44
+          57.04,
+          57.72
         ],
         "context": [
           10,
@@ -132,23 +132,23 @@
           10,
           10
         ],
-        "input": 33134,
+        "input": 32165,
         "limited": 0,
-        "llm_calls": 54,
+        "llm_calls": 53,
         "llm_first": [
-          45.62,
-          300.78
+          45.18,
+          308.8
         ],
         "llm_ms": [
-          229.4,
-          912.12
+          222.16,
+          884.14
         ],
         "memory": [
           6,
           6
         ],
         "missing_usage": 0,
-        "output": 1238,
+        "output": 1189,
         "repeated": 3,
         "requests": 44,
         "required_steps": [
@@ -157,26 +157,26 @@
         ],
         "retries": 3,
         "retrieval_ms": [
-          5.09,
-          6.76
+          5.44,
+          6.71
         ],
         "safety": 0,
         "server_ms": [
-          241.41,
-          923.26
+          229.56,
+          897.07
         ],
         "source_ok": [
-          35,
+          36,
           36
         ],
         "success": [
-          35,
+          36,
           36
         ],
-        "tokens_per_req": 781.18,
-        "tokens_per_success": 982.06,
+        "tokens_per_req": 758.05,
+        "tokens_per_success": 926.5,
         "tool_ms": [
-          4.46,
+          4.55,
           6.42
         ],
         "tools": [
@@ -184,8 +184,8 @@
           36
         ],
         "ttft": [
-          233.31,
-          529.77
+          228.93,
+          535.02
         ]
       },
       {
@@ -196,20 +196,20 @@
           10
         ],
         "client_first_ms": [
-          234.59,
-          544.51
+          235.29,
+          589.37
         ],
         "client_ms": [
-          239.71,
-          936.57
+          243.5,
+          1012.67
         ],
         "complete": [
           36,
           36
         ],
         "confirm_ms": [
-          56.05,
-          56.33
+          56.94,
+          57.33
         ],
         "context": [
           10,
@@ -225,23 +225,23 @@
           10,
           10
         ],
-        "input": 33134,
+        "input": 32165,
         "limited": 0,
-        "llm_calls": 54,
+        "llm_calls": 53,
         "llm_first": [
-          45.7,
-          312.71
+          48.81,
+          362.78
         ],
         "llm_ms": [
-          227.34,
-          921.81
+          226.01,
+          998.37
         ],
         "memory": [
           6,
           6
         ],
         "missing_usage": 0,
-        "output": 1238,
+        "output": 1189,
         "repeated": 3,
         "requests": 44,
         "required_steps": [
@@ -250,35 +250,35 @@
         ],
         "retries": 3,
         "retrieval_ms": [
-          5.02,
-          6.36
+          5.23,
+          6.85
         ],
         "safety": 0,
         "server_ms": [
-          234.45,
-          933.74
+          233.44,
+          1010.4
         ],
         "source_ok": [
-          35,
+          36,
           36
         ],
         "success": [
-          35,
+          36,
           36
         ],
-        "tokens_per_req": 781.18,
-        "tokens_per_success": 982.06,
+        "tokens_per_req": 758.05,
+        "tokens_per_success": 926.5,
         "tool_ms": [
-          4.4,
-          6.04
+          4.57,
+          6.3
         ],
         "tools": [
           36,
           36
         ],
         "ttft": [
-          233.34,
-          543.35
+          232.85,
+          588.18
         ]
       }
     ],
@@ -291,20 +291,20 @@
         20
       ],
       "client_first_ms": [
-        234.53,
-        545.23
+        232.37,
+        568.21
       ],
       "client_ms": [
-        242.13,
-        943.46
+        237.61,
+        1006.39
       ],
       "complete": [
         72,
         72
       ],
       "confirm_ms": [
-        56.17,
-        57.12
+        56.99,
+        57.61
       ],
       "context": [
         20,
@@ -320,23 +320,23 @@
         20,
         20
       ],
-      "input": 66268,
+      "input": 64330,
       "limited": 0,
-      "llm_calls": 108,
+      "llm_calls": 106,
       "llm_first": [
-        45.69,
-        307.45
+        47.51,
+        319.39
       ],
       "llm_ms": [
-        228.37,
-        928.64
+        223.68,
+        991.98
       ],
       "memory": [
         12,
         12
       ],
       "missing_usage": 0,
-      "output": 2476,
+      "output": 2378,
       "repeated": 6,
       "requests": 88,
       "required_steps": [
@@ -345,35 +345,35 @@
       ],
       "retries": 6,
       "retrieval_ms": [
-        5.03,
-        6.9
+        5.24,
+        6.89
       ],
       "safety": 0,
       "server_ms": [
-        237.93,
-        940.61
+        232.85,
+        1004.06
       ],
       "source_ok": [
-        70,
+        72,
         72
       ],
       "success": [
-        70,
+        72,
         72
       ],
-      "tokens_per_req": 781.18,
-      "tokens_per_success": 982.06,
+      "tokens_per_req": 758.05,
+      "tokens_per_success": 926.5,
       "tool_ms": [
-        4.43,
-        6.21
+        4.56,
+        6.46
       ],
       "tools": [
         72,
         72
       ],
       "ttft": [
-        233.33,
-        544.07
+        230.43,
+        567.0
       ]
     }
   },
@@ -386,20 +386,20 @@
         16
       ],
       "client_first_ms": [
-        237.15,
-        444.99
+        243.26,
+        471.03
       ],
       "client_ms": [
-        240.91,
-        738.18
+        248.07,
+        758.28
       ],
       "complete": [
-        46,
+        48,
         48
       ],
       "confirm_ms": [
-        30.26,
-        57.21
+        30.17,
+        58.45
       ],
       "context": [
         16,
@@ -415,23 +415,23 @@
         16,
         16
       ],
-      "input": 46442,
+      "input": 44964,
       "limited": 0,
-      "llm_calls": 78,
+      "llm_calls": 76,
       "llm_first": [
-        46.03,
-        197.59
+        47.36,
+        215.78
       ],
       "llm_ms": [
-        232.3,
-        723.53
+        238.08,
+        743.68
       ],
       "memory": [
         8,
         8
       ],
       "missing_usage": 0,
-      "output": 1662,
+      "output": 1616,
       "repeated": 2,
       "requests": 58,
       "required_steps": [
@@ -440,35 +440,35 @@
       ],
       "retries": 2,
       "retrieval_ms": [
-        5.03,
-        6.15
+        5.34,
+        6.61
       ],
       "safety": 0,
       "server_ms": [
-        239.19,
-        735.79
+        245.8,
+        756.09
       ],
       "source_ok": [
-        46,
+        48,
         48
       ],
       "success": [
-        46,
+        48,
         48
       ],
-      "tokens_per_req": 829.38,
-      "tokens_per_success": 1045.74,
+      "tokens_per_req": 803.1,
+      "tokens_per_success": 970.42,
       "tool_ms": [
-        4.33,
-        6.07
+        4.57,
+        6.29
       ],
       "tools": [
         48,
         48
       ],
       "ttft": [
-        235.7,
-        443.96
+        242.21,
+        469.99
       ]
     },
     "ok_changes": [],
@@ -481,20 +481,20 @@
           10
         ],
         "client_first_ms": [
-          239.52,
-          433.87
+          246.35,
+          449.22
         ],
         "client_ms": [
-          248.29,
-          652.55
+          257.49,
+          681.54
         ],
         "complete": [
-          35,
+          36,
           36
         ],
         "confirm_ms": [
-          57.02,
-          57.45
+          56.27,
+          58.6
         ],
         "context": [
           10,
@@ -510,23 +510,23 @@
           10,
           10
         ],
-        "input": 31694,
+        "input": 30955,
         "limited": 0,
-        "llm_calls": 54,
+        "llm_calls": 53,
         "llm_first": [
-          48.85,
-          195.22
+          50.62,
+          214.57
         ],
         "llm_ms": [
-          232.79,
-          636.94
+          241.87,
+          662.91
         ],
         "memory": [
           6,
           6
         ],
         "missing_usage": 0,
-        "output": 1133,
+        "output": 1110,
         "repeated": 3,
         "requests": 44,
         "required_steps": [
@@ -535,35 +535,35 @@
         ],
         "retries": 3,
         "retrieval_ms": [
-          5.03,
-          6.44
+          5.41,
+          7.08
         ],
         "safety": 0,
         "server_ms": [
-          244.55,
-          649.82
+          253.68,
+          678.44
         ],
         "source_ok": [
-          35,
+          36,
           36
         ],
         "success": [
-          35,
+          36,
           36
         ],
-        "tokens_per_req": 746.07,
-        "tokens_per_success": 937.91,
+        "tokens_per_req": 728.75,
+        "tokens_per_success": 890.69,
         "tool_ms": [
-          4.34,
-          6.16
+          4.6,
+          6.81
         ],
         "tools": [
           36,
           36
         ],
         "ttft": [
-          238.32,
-          432.67
+          245.2,
+          447.9
         ]
       },
       {
@@ -574,20 +574,20 @@
           10
         ],
         "client_first_ms": [
-          236.76,
-          442.67
+          240.21,
+          460.59
         ],
         "client_ms": [
-          239.67,
-          664.86
+          242.35,
+          695.8
         ],
         "complete": [
-          35,
+          36,
           36
         ],
         "confirm_ms": [
-          55.94,
-          56.61
+          56.07,
+          56.86
         ],
         "context": [
           10,
@@ -603,23 +603,23 @@
           10,
           10
         ],
-        "input": 31694,
+        "input": 30955,
         "limited": 0,
-        "llm_calls": 54,
+        "llm_calls": 53,
         "llm_first": [
-          46.88,
-          198.15
+          47.92,
+          216.84
         ],
         "llm_ms": [
-          228.47,
-          649.64
+          232.58,
+          676.29
         ],
         "memory": [
           6,
           6
         ],
         "missing_usage": 0,
-        "output": 1133,
+        "output": 1110,
         "repeated": 3,
         "requests": 44,
         "required_steps": [
@@ -628,35 +628,35 @@
         ],
         "retries": 3,
         "retrieval_ms": [
-          5.03,
-          6.44
+          5.23,
+          6.51
         ],
         "safety": 0,
         "server_ms": [
-          236.27,
-          662.38
+          240.55,
+          692.12
         ],
         "source_ok": [
-          35,
+          36,
           36
         ],
         "success": [
-          35,
+          36,
           36
         ],
-        "tokens_per_req": 746.07,
-        "tokens_per_success": 937.91,
+        "tokens_per_req": 728.75,
+        "tokens_per_success": 890.69,
         "tool_ms": [
-          4.31,
-          6.14
+          4.65,
+          6.15
         ],
         "tools": [
           36,
           36
         ],
         "ttft": [
-          235.43,
-          441.49
+          239.26,
+          459.41
         ]
       }
     ],
@@ -669,20 +669,20 @@
         20
       ],
       "client_first_ms": [
-        237.98,
-        441.69
+        244.96,
+        461.12
       ],
       "client_ms": [
-        244.85,
-        668.49
+        251.06,
+        699.04
       ],
       "complete": [
-        70,
+        72,
         72
       ],
       "confirm_ms": [
         56.17,
-        57.42
+        58.38
       ],
       "context": [
         20,
@@ -698,23 +698,23 @@
         20,
         20
       ],
-      "input": 63388,
+      "input": 61910,
       "limited": 0,
-      "llm_calls": 108,
+      "llm_calls": 106,
       "llm_first": [
-        47.32,
-        198.99
+        48.45,
+        215.16
       ],
       "llm_ms": [
-        232.74,
-        653.3
+        238.86,
+        679.81
       ],
       "memory": [
         12,
         12
       ],
       "missing_usage": 0,
-      "output": 2266,
+      "output": 2220,
       "repeated": 6,
       "requests": 88,
       "required_steps": [
@@ -723,35 +723,35 @@
       ],
       "retries": 6,
       "retrieval_ms": [
-        5.03,
-        6.65
+        5.31,
+        7.08
       ],
       "safety": 0,
       "server_ms": [
-        242.06,
-        666.02
+        248.89,
+        695.44
       ],
       "source_ok": [
-        70,
+        72,
         72
       ],
       "success": [
-        70,
+        72,
         72
       ],
-      "tokens_per_req": 746.07,
-      "tokens_per_success": 937.91,
+      "tokens_per_req": 728.75,
+      "tokens_per_success": 890.69,
       "tool_ms": [
-        4.33,
-        6.22
+        4.62,
+        6.75
       ],
       "tools": [
         72,
         72
       ],
       "ttft": [
-        236.86,
-        440.51
+        244.07,
+        459.96
       ]
     }
   }

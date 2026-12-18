@@ -1,5 +1,5 @@
 {
-  "id": "a8f180e33acc41dab50590e9634a78fd",
+  "id": "e923d1325e864423ac902dbd38c1e34d",
   "cost": null,
   "calls": 2,
   "error": null,
@@ -9,23 +9,23 @@
       "ms": 0.004,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.488
+      "start_ms": 0.458
     },
     {
-      "ms": 0.247,
+      "ms": 0.23,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 0.582
+      "start_ms": 0.546
     },
     {
-      "ms": 4.198,
+      "ms": 3.605,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.831,
+      "start_ms": 0.778,
       "candidates": [
         {
-          "id": "832f8c82-e342-4877-ae48-a19476bd9d3e",
+          "id": "f638b871-6f94-4d7c-86cc-ae27fd1f99ec",
           "ok": true,
           "score": 0.7683034859065396,
           "version": 1
@@ -37,10 +37,10 @@
       "ms": 0.072,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 5.031
+      "start_ms": 4.385
     },
     {
-      "ms": 233.436,
+      "ms": 240.166,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -65,14 +65,14 @@
         "history": [],
         "question": "Какой у нас действующий тариф?"
       },
-      "first_ms": 44.904,
-      "start_ms": 5.325,
+      "first_ms": 44.995,
+      "start_ms": 4.662,
       "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": false, \"draft\": false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.063,
+      "ms": 0.062,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -82,7 +82,7 @@
         "account": true
       },
       "state": "ok",
-      "start_ms": 238.788,
+      "start_ms": 244.854,
       "effective": {
         "draft": false,
         "search": false,
@@ -92,7 +92,7 @@
       }
     },
     {
-      "ms": 1.329,
+      "ms": 1.288,
       "args": {},
       "name": "tool",
       "tool": "get_account",
@@ -105,19 +105,19 @@
         "storage_used_gib": 480,
         "storage_limit_gib": 500
       },
-      "start_ms": 238.873
+      "start_ms": 244.936
     },
     {
-      "ms": 1.298,
+      "ms": 1.251,
       "http": 200,
       "name": "http",
       "tool": "get_account",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 238.892
+      "start_ms": 244.954
     },
     {
-      "ms": 0.107,
+      "ms": 0.106,
       "name": "context",
       "chars": 276,
       "state": "ok",
@@ -127,13 +127,13 @@
         "documents": 0
       },
       "sources": [],
-      "start_ms": 240.204,
+      "start_ms": 246.228,
       "memory_keys": [
         "system"
       ]
     },
     {
-      "ms": 143.497,
+      "ms": 143.684,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -175,24 +175,24 @@
         "documents": [],
         "calculations": {}
       },
-      "first_ms": 86.178,
-      "start_ms": 240.342,
+      "first_ms": 86.329,
+      "start_ms": 246.36,
       "completion": "\"Team\" [get_account]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 57.357,
+      "ms": 57.414,
       "name": "delivery",
       "state": "ok",
       "chunks": 4,
-      "start_ms": 326.525
+      "start_ms": 332.694
     },
     {
-      "ms": 0.798,
+      "ms": 0.815,
       "name": "commit",
       "state": "ok",
-      "start_ms": 383.888
+      "start_ms": 390.113
     }
   ],
   "state": "completed",
@@ -226,21 +226,22 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:36:37.630509+00:00",
-  "ttft_ms": 326.525,
+  "started": "2026-12-18T09:50:23.890990+00:00",
+  "ttft_ms": 332.694,
   "response": {
     "text": "\"Team\" ",
     "proposal": null
   },
-  "total_ms": 384.717,
+  "total_ms": 390.958,
   "versions": {
-    "code": "d7bbe8c81f5fcada",
+    "code": "c7074061bd4f1903",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
     "configs": "7e21493ea9929359",
     "prompts": "b05a9996bd1bffab",
     "weights": "2b51c4c8785df183",
+    "protocol": "63d66f21c5aedfe1",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

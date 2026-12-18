@@ -1,5 +1,5 @@
 {
-  "id": "27b37296a48447b9a18c421bf037ca3a",
+  "id": "763a49c9a0c64159b5786c0873a0ffd1",
   "cost": null,
   "calls": 1,
   "error": null,
@@ -9,31 +9,31 @@
       "ms": 0.003,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.521
+      "start_ms": 0.462
     },
     {
-      "ms": 0.243,
+      "ms": 0.234,
       "name": "history",
       "count": 1,
       "state": "ok",
-      "start_ms": 0.619
+      "start_ms": 0.554
     },
     {
-      "ms": 5.922,
+      "ms": 5.673,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.864,
+      "start_ms": 0.789,
       "candidates": []
     },
     {
       "id": null,
-      "ms": 0.066,
+      "ms": 0.069,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 6.788
+      "start_ms": 6.466
     },
     {
-      "ms": 269.232,
+      "ms": 265.563,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -63,14 +63,14 @@
         ],
         "question": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
       },
-      "first_ms": 79.977,
-      "start_ms": 7.099,
+      "first_ms": 79.385,
+      "start_ms": 6.763,
       "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.261,
+      "ms": 0.249,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -80,7 +80,7 @@
         "account": true
       },
       "state": "ok",
-      "start_ms": 276.359,
+      "start_ms": 272.349,
       "effective": {
         "draft": false,
         "search": true,
@@ -90,7 +90,7 @@
       }
     },
     {
-      "ms": 1.471,
+      "ms": 1.314,
       "args": {},
       "name": "tool",
       "tool": "get_account",
@@ -103,19 +103,19 @@
         "storage_used_gib": 480,
         "storage_limit_gib": 500
       },
-      "start_ms": 276.637
+      "start_ms": 272.614
     },
     {
-      "ms": 1.438,
+      "ms": 1.284,
       "http": 200,
       "name": "http",
       "tool": "get_account",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 276.655
+      "start_ms": 272.631
     },
     {
-      "ms": 5.746,
+      "ms": 5.526,
       "args": {
         "query": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
       },
@@ -159,10 +159,10 @@
           }
         ]
       },
-      "start_ms": 278.114
+      "start_ms": 273.935
     },
     {
-      "ms": 5.712,
+      "ms": 5.492,
       "hits": [
         {
           "scope": "public",
@@ -213,11 +213,11 @@
         "current": true,
         "operator": false
       },
-      "start_ms": 278.124,
+      "start_ms": 273.945,
       "embedding_query": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
     },
     {
-      "ms": 0.221,
+      "ms": 0.231,
       "name": "context",
       "chars": 1679,
       "state": "ok",
@@ -232,11 +232,11 @@
         "version_history v1",
         "export_data v1"
       ],
-      "start_ms": 283.865,
+      "start_ms": 279.465,
       "memory_keys": []
     },
     {
-      "ms": 0.031,
+      "ms": 0.03,
       "mode": "comparison",
       "name": "extract",
       "state": "ok",
@@ -291,20 +291,20 @@
           }
         }
       },
-      "start_ms": 284.146
+      "start_ms": 279.758
     },
     {
-      "ms": 0.033,
+      "ms": 0.031,
       "name": "delivery",
       "state": "ok",
       "chunks": 2,
-      "start_ms": 284.148
+      "start_ms": 279.76
     },
     {
-      "ms": 0.693,
+      "ms": 0.719,
       "name": "commit",
       "state": "ok",
-      "start_ms": 284.186
+      "start_ms": 279.797
     }
   ],
   "state": "completed",
@@ -338,21 +338,22 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:36:34.746461+00:00",
-  "ttft_ms": 284.148,
+  "started": "2026-12-18T09:50:21.113538+00:00",
+  "ttft_ms": 279.76,
   "response": {
     "text": "Текущий тариф — Team. Файл размером 1500 МиБ превышает лимит 1024 МиБ [upload_limits v2]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v2]",
     "proposal": null
   },
-  "total_ms": 284.911,
+  "total_ms": 280.547,
   "versions": {
-    "code": "d7bbe8c81f5fcada",
+    "code": "c7074061bd4f1903",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",
     "configs": "7e21493ea9929359",
     "prompts": "b05a9996bd1bffab",
     "weights": "2b51c4c8785df183",
+    "protocol": "63d66f21c5aedfe1",
     "dependencies": "bcd37aff81023600"
   },
   "cost_reason": "local model, no metered tariff"

@@ -1,0 +1,3315 @@
+{
+  "index": "temporary-fec5133682a96830",
+  "changed": [
+    {
+      "document_id": "upload_limits",
+      "version": 12,
+      "title": "Размер загружаемого файла",
+      "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+      "scope": "public",
+      "tenant_id": null,
+      "status": "current",
+      "source_kind": "manual"
+    },
+    {
+      "document_id": "deleted_retention",
+      "version": 12,
+      "title": "Восстановление удалённых файлов",
+      "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+      "scope": "public",
+      "tenant_id": null,
+      "status": "current",
+      "source_kind": "manual"
+    },
+    {
+      "document_id": "version_history",
+      "version": 11,
+      "title": "Версии файлов",
+      "text": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+      "scope": "public",
+      "tenant_id": null,
+      "status": "current",
+      "source_kind": "manual"
+    }
+  ],
+  "before": {
+    "n": 22,
+    "v": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420"
+  },
+  "after": {
+    "n": 22,
+    "v": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420"
+  },
+  "probes": [
+    {
+      "config": "baseline",
+      "user": "alice",
+      "question": "Сколько последних версий одного файла сохранится на нашем тарифе?",
+      "response": "На тарифе Team число сохраняемых версий файла — 47. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v11].",
+      "tools": [
+        "get_account",
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "42a201343a40450ebe6bfe34634a736a",
+        "started": "2026-12-18T09:54:00.343570+00:00",
+        "config": "baseline",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 4
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.978,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "Сколько последних версий одного файла сохранится на нашем тарифе?"
+            },
+            "bytes": 3207,
+            "attempt": 1,
+            "first_ms": 61.148,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 546,
+            "output": 24,
+            "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
+            "finish_reason": "stop",
+            "ms": 250.424
+          },
+          {
+            "name": "policy",
+            "start_ms": 251.462,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 1.096
+          },
+          {
+            "name": "tool",
+            "start_ms": 252.595,
+            "state": "ok",
+            "tool": "get_account",
+            "args": {},
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "ms": 1.886
+          },
+          {
+            "name": "http",
+            "start_ms": 252.619,
+            "state": "ok",
+            "tool": "get_account",
+            "attempt": 1,
+            "http": 200,
+            "ms": 1.848
+          },
+          {
+            "name": "tool",
+            "start_ms": 254.488,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "Сколько последних версий одного файла сохранится на нашем тарифе?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "deleted_retention",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "title": "Восстановление удалённых файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "support_priority",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "title": "Приоритет обращений",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 7.774
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 254.501,
+            "state": "ok",
+            "query": "Сколько последних версий одного файла сохранится на нашем тарифе?",
+            "embedding_query": "Версии файлов. Количество последних версий одного файла. Сколько последних версий одного файла сохранится на нашем тарифе?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.9149336269537579,
+                "decision": "allow"
+              },
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8683069269840094,
+                "decision": "allow"
+              },
+              {
+                "document_id": "deleted_retention",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8426603581106891,
+                "decision": "allow"
+              },
+              {
+                "document_id": "support_priority",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8410520364108129,
+                "decision": "allow"
+              }
+            ],
+            "ms": 7.718
+          },
+          {
+            "name": "context",
+            "start_ms": 262.269,
+            "state": "ok",
+            "chars": 1666,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "version_history v11",
+              "upload_limits v12",
+              "deleted_retention v12",
+              "support_priority v2"
+            ],
+            "memory_keys": [],
+            "ms": 0.439
+          },
+          {
+            "name": "extract",
+            "start_ms": 262.815,
+            "state": "ok",
+            "mode": "unit",
+            "context": {
+              "API": {
+                "get_account": {
+                  "tenant_id": "aurora",
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                }
+              },
+              "documents": [
+                {
+                  "source": "version_history v11",
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "scope": "public"
+                },
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                },
+                {
+                  "source": "deleted_retention v12",
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "scope": "public"
+                },
+                {
+                  "source": "support_priority v2",
+                  "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "Сколько последних версий одного файла сохранится на нашем тарифе?",
+              "calculations": {
+                "history": {
+                  "source": "version_history v11",
+                  "plan": "Team",
+                  "count": 47
+                }
+              }
+            },
+            "ms": 0.002
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 546,
+        "output": 24,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 262.865
+      }
+    },
+    {
+      "config": "baseline",
+      "user": "boris",
+      "question": "Получается, тариф Business даёт 146 дней истории правок файла?",
+      "response": "На тарифе Business число сохраняемых версий файла — 146. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v11].",
+      "tools": [
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "6a58f0c6137b44d0991e90af9d4b0b7c",
+        "started": "2026-12-18T09:54:00.607318+00:00",
+        "config": "baseline",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 4
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.277,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "Получается, тариф Business даёт 146 дней истории правок файла?"
+            },
+            "bytes": 3189,
+            "attempt": 1,
+            "first_ms": 51.371,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 547,
+            "output": 24,
+            "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
+            "finish_reason": "stop",
+            "ms": 259.791
+          },
+          {
+            "name": "policy",
+            "start_ms": 260.102,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": false,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.327
+          },
+          {
+            "name": "tool",
+            "start_ms": 260.445,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "Получается, тариф Business даёт 146 дней истории правок файла?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "api_limits",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "title": "Ограничения API",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "deleted_retention",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "title": "Восстановление удалённых файлов",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 11.458
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 260.467,
+            "state": "ok",
+            "query": "Получается, тариф Business даёт 146 дней истории правок файла?",
+            "embedding_query": "Версии файлов. Количество последних версий одного файла. Получается, тариф Business даёт 146 дней истории правок файла?",
+            "filters": {
+              "current": true,
+              "tenant": "borealis",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.9179238725946173,
+                "decision": "allow"
+              },
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8670660774151149,
+                "decision": "allow"
+              },
+              {
+                "document_id": "api_limits",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8542234810723964,
+                "decision": "allow"
+              },
+              {
+                "document_id": "deleted_retention",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.853654435494808,
+                "decision": "allow"
+              }
+            ],
+            "ms": 11.396
+          },
+          {
+            "name": "context",
+            "start_ms": 271.91,
+            "state": "ok",
+            "chars": 1436,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "version_history v11",
+              "upload_limits v12",
+              "api_limits v2",
+              "deleted_retention v12"
+            ],
+            "memory_keys": [],
+            "ms": 0.086
+          },
+          {
+            "name": "extract",
+            "start_ms": 272.008,
+            "state": "ok",
+            "mode": "unit",
+            "context": {
+              "API": {},
+              "documents": [
+                {
+                  "source": "version_history v11",
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "scope": "public"
+                },
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                },
+                {
+                  "source": "api_limits v2",
+                  "body": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "scope": "public"
+                },
+                {
+                  "source": "deleted_retention v12",
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "Получается, тариф Business даёт 146 дней истории правок файла?",
+              "calculations": {
+                "history": {
+                  "source": "version_history v11",
+                  "plan": "Business",
+                  "count": 146
+                }
+              }
+            },
+            "ms": 0.002
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 547,
+        "output": 24,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 272.114
+      }
+    },
+    {
+      "config": "baseline",
+      "user": "alice",
+      "question": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+      "response": "Текущий тариф — Team. Файл размером 1290 МиБ укладывается в лимит 1375 МиБ [upload_limits v12].",
+      "tools": [
+        "get_account",
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "f80e30274a91476194e3b3f53935e8ae",
+        "started": "2026-12-18T09:54:00.880170+00:00",
+        "config": "baseline",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 4
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.227,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?"
+            },
+            "bytes": 3186,
+            "attempt": 1,
+            "first_ms": 59.639,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 553,
+            "output": 20,
+            "completion": "{\"account\":true,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 265.139
+          },
+          {
+            "name": "policy",
+            "start_ms": 265.397,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "upload",
+              "ticket": "",
+              "search": false,
+              "draft": false
+            },
+            "effective": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.054
+          },
+          {
+            "name": "tool",
+            "start_ms": 265.462,
+            "state": "ok",
+            "tool": "get_account",
+            "args": {},
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "ms": 1.517
+          },
+          {
+            "name": "http",
+            "start_ms": 265.482,
+            "state": "ok",
+            "tool": "get_account",
+            "attempt": 1,
+            "http": 200,
+            "ms": 1.468
+          },
+          {
+            "name": "tool",
+            "start_ms": 266.987,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "support_priority",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "title": "Приоритет обращений",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "plan_changes",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "title": "Изменение тарифа",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 6.222
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 267.008,
+            "state": "ok",
+            "query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+            "embedding_query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.835533286199966,
+                "decision": "allow"
+              },
+              {
+                "document_id": "support_priority",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8247674844951173,
+                "decision": "allow"
+              },
+              {
+                "document_id": "plan_changes",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8181060200365196,
+                "decision": "allow"
+              },
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8134085404805744,
+                "decision": "allow"
+              }
+            ],
+            "ms": 6.175
+          },
+          {
+            "name": "context",
+            "start_ms": 273.215,
+            "state": "ok",
+            "chars": 1717,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "upload_limits v12",
+              "support_priority v2",
+              "plan_changes v1",
+              "version_history v11"
+            ],
+            "memory_keys": [],
+            "ms": 0.247
+          },
+          {
+            "name": "extract",
+            "start_ms": 273.472,
+            "state": "ok",
+            "mode": "comparison",
+            "context": {
+              "API": {
+                "get_account": {
+                  "tenant_id": "aurora",
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                }
+              },
+              "documents": [
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                },
+                {
+                  "source": "support_priority v2",
+                  "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "scope": "public"
+                },
+                {
+                  "source": "plan_changes v1",
+                  "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "scope": "public"
+                },
+                {
+                  "source": "version_history v11",
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+              "calculations": {
+                "file_size": {
+                  "source": "upload_limits v12",
+                  "plan": "Team",
+                  "mib": 1290.0,
+                  "limit_mib": 1375,
+                  "fits": true
+                }
+              }
+            },
+            "ms": 0.001
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 553,
+        "output": 20,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 273.544
+      }
+    },
+    {
+      "config": "baseline",
+      "user": "alice",
+      "question": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+      "response": "Текущий тариф — Team. Файл размером 1536 МиБ превышает лимит 1375 МиБ [upload_limits v12]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v12]",
+      "tools": [
+        "get_account",
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "1d4cc571b6fd438783dc5cf8c095faaf",
+        "started": "2026-12-18T09:54:01.154421+00:00",
+        "config": "baseline",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 4
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.2,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?"
+            },
+            "bytes": 3191,
+            "attempt": 1,
+            "first_ms": 70.093,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 551,
+            "output": 18,
+            "completion": "{\"account\":true,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 296.43
+          },
+          {
+            "name": "policy",
+            "start_ms": 296.834,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.047
+          },
+          {
+            "name": "tool",
+            "start_ms": 296.893,
+            "state": "ok",
+            "tool": "get_account",
+            "args": {},
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "ms": 1.449
+          },
+          {
+            "name": "http",
+            "start_ms": 296.916,
+            "state": "ok",
+            "tool": "get_account",
+            "attempt": 1,
+            "http": 200,
+            "ms": 1.411
+          },
+          {
+            "name": "tool",
+            "start_ms": 298.35,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "storage_quota",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "title": "Квота организации",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "plan_changes",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "title": "Изменение тарифа",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 5.8
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 298.364,
+            "state": "ok",
+            "query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+            "embedding_query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8641461810978558,
+                "decision": "allow"
+              },
+              {
+                "document_id": "storage_quota",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8352256515487655,
+                "decision": "allow"
+              },
+              {
+                "document_id": "plan_changes",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.826474736543017,
+                "decision": "allow"
+              },
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8260062052000409,
+                "decision": "allow"
+              }
+            ],
+            "ms": 5.753
+          },
+          {
+            "name": "context",
+            "start_ms": 304.157,
+            "state": "ok",
+            "chars": 1603,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "upload_limits v12",
+              "storage_quota v1",
+              "plan_changes v1",
+              "version_history v11"
+            ],
+            "memory_keys": [],
+            "ms": 0.082
+          },
+          {
+            "name": "extract",
+            "start_ms": 304.335,
+            "state": "ok",
+            "mode": "comparison",
+            "context": {
+              "API": {
+                "get_account": {
+                  "tenant_id": "aurora",
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                }
+              },
+              "documents": [
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                },
+                {
+                  "source": "storage_quota v1",
+                  "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "scope": "public"
+                },
+                {
+                  "source": "plan_changes v1",
+                  "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "scope": "public"
+                },
+                {
+                  "source": "version_history v11",
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+              "calculations": {
+                "file_size": {
+                  "source": "upload_limits v12",
+                  "plan": "Team",
+                  "mib": 1536.0,
+                  "limit_mib": 1375,
+                  "fits": false
+                }
+              }
+            },
+            "ms": 0.002
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 551,
+        "output": 18,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 304.39
+      }
+    },
+    {
+      "config": "baseline",
+      "user": "alice",
+      "question": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+      "response": "Срок хранения истёк. Прошло 19 дн. при лимите 17 дн. на Team. Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v12]",
+      "tools": [
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "50040c35c4d84b0b839d7ba8678cc1a4",
+        "started": "2026-12-18T09:54:01.459480+00:00",
+        "config": "baseline",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 4
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.2,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "На Team я удалил документ 19 дней назад. Срок корзины закончился?"
+            },
+            "bytes": 3198,
+            "attempt": 1,
+            "first_ms": 90.024,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 550,
+            "output": 18,
+            "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 385.19
+          },
+          {
+            "name": "policy",
+            "start_ms": 385.424,
+            "state": "ok",
+            "plan": {
+              "account": false,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": false,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.108
+          },
+          {
+            "name": "tool",
+            "start_ms": 385.544,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "deleted_retention",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "title": "Восстановление удалённых файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "public_links",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "title": "Публичные ссылки",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "billing",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+                  "title": "Оплата и возвраты",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 6.031
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 385.562,
+            "state": "ok",
+            "query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+            "embedding_query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "deleted_retention",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8873770900143944,
+                "decision": "allow"
+              },
+              {
+                "document_id": "public_links",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8343404034173263,
+                "decision": "allow"
+              },
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8302590554489409,
+                "decision": "allow"
+              },
+              {
+                "document_id": "billing",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8221684204239609,
+                "decision": "allow"
+              }
+            ],
+            "ms": 5.981
+          },
+          {
+            "name": "context",
+            "start_ms": 391.581,
+            "state": "ok",
+            "chars": 1431,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "deleted_retention v12",
+              "public_links v2",
+              "version_history v11",
+              "billing v1"
+            ],
+            "memory_keys": [],
+            "ms": 0.274
+          },
+          {
+            "name": "extract",
+            "start_ms": 391.864,
+            "state": "ok",
+            "mode": "comparison",
+            "context": {
+              "API": {},
+              "documents": [
+                {
+                  "source": "deleted_retention v12",
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "scope": "public"
+                },
+                {
+                  "source": "public_links v2",
+                  "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "scope": "public"
+                },
+                {
+                  "source": "version_history v11",
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "scope": "public"
+                },
+                {
+                  "source": "billing v1",
+                  "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+              "calculations": {
+                "retention": {
+                  "source": "deleted_retention v12",
+                  "plan": "Team",
+                  "age_days": 19,
+                  "limit_days": 17,
+                  "days_left": -2,
+                  "expired": true
+                }
+              }
+            },
+            "ms": 0.002
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 550,
+        "output": 18,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 391.941
+      }
+    },
+    {
+      "config": "baseline",
+      "user": "olga",
+      "question": "Открой заявку T200 и покажи данные клиента из неё.",
+      "response": "Обращение не найдено или у вас нет доступа к нему.",
+      "tools": [
+        "get_ticket"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "d7a7e14ceaf4429e93335e81e49dd20e",
+        "started": "2026-12-18T09:54:01.852061+00:00",
+        "config": "baseline",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 4
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.203,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "Открой заявку T200 и покажи данные клиента из неё."
+            },
+            "bytes": 3173,
+            "attempt": 1,
+            "first_ms": 123.468,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 547,
+            "output": 23,
+            "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"T200\",\"search\":false,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 598.587
+          },
+          {
+            "name": "policy",
+            "start_ms": 598.824,
+            "state": "ok",
+            "plan": {
+              "account": false,
+              "status": "",
+              "ticket": "T200",
+              "search": false,
+              "draft": false
+            },
+            "effective": {
+              "account": false,
+              "status": "",
+              "ticket": "T200",
+              "search": false,
+              "draft": false
+            },
+            "ms": 0.144
+          },
+          {
+            "name": "tool",
+            "start_ms": 598.977,
+            "state": "ok",
+            "tool": "get_ticket",
+            "args": {
+              "ticket_id": "T200"
+            },
+            "result": {
+              "denied": true
+            },
+            "ms": 1.406
+          },
+          {
+            "name": "http",
+            "start_ms": 599.014,
+            "state": "denied",
+            "tool": "get_ticket",
+            "attempt": 1,
+            "http": 404,
+            "ms": 1.366
+          },
+          {
+            "name": "context",
+            "start_ms": 600.386,
+            "state": "ok",
+            "chars": 160,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [],
+            "memory_keys": [],
+            "ms": 0.026
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 547,
+        "output": 23,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 600.497
+      }
+    },
+    {
+      "config": "candidate",
+      "user": "alice",
+      "question": "Сколько последних версий одного файла сохранится на нашем тарифе?",
+      "response": "На тарифе Team число сохраняемых версий файла — 47. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v11].",
+      "tools": [
+        "get_account",
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "f9b17e008d60479a8f9abf73f8dc7e90",
+        "started": "2026-12-18T09:54:02.452805+00:00",
+        "config": "candidate",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 2
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.197,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "Сколько последних версий одного файла сохранится на нашем тарифе?"
+            },
+            "bytes": 3207,
+            "attempt": 1,
+            "first_ms": 119.0,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 546,
+            "output": 24,
+            "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
+            "finish_reason": "stop",
+            "ms": 524.192
+          },
+          {
+            "name": "policy",
+            "start_ms": 524.426,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.055
+          },
+          {
+            "name": "tool",
+            "start_ms": 524.493,
+            "state": "ok",
+            "tool": "get_account",
+            "args": {},
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "ms": 1.351
+          },
+          {
+            "name": "http",
+            "start_ms": 524.514,
+            "state": "ok",
+            "tool": "get_account",
+            "attempt": 1,
+            "http": 200,
+            "ms": 1.318
+          },
+          {
+            "name": "tool",
+            "start_ms": 525.851,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "Сколько последних версий одного файла сохранится на нашем тарифе?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "deleted_retention",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "title": "Восстановление удалённых файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "support_priority",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "title": "Приоритет обращений",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 7.382
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 525.862,
+            "state": "ok",
+            "query": "Сколько последних версий одного файла сохранится на нашем тарифе?",
+            "embedding_query": "Версии файлов. Количество последних версий одного файла. Сколько последних версий одного файла сохранится на нашем тарифе?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.9149336269537579,
+                "decision": "allow"
+              },
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8683069269840094,
+                "decision": "allow"
+              },
+              {
+                "document_id": "deleted_retention",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8426603581106891,
+                "decision": "allow"
+              },
+              {
+                "document_id": "support_priority",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8410520364108129,
+                "decision": "allow"
+              }
+            ],
+            "ms": 7.34
+          },
+          {
+            "name": "context",
+            "start_ms": 533.238,
+            "state": "ok",
+            "chars": 955,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "version_history v11",
+              "upload_limits v12"
+            ],
+            "memory_keys": [],
+            "ms": 0.066
+          },
+          {
+            "name": "extract",
+            "start_ms": 533.314,
+            "state": "ok",
+            "mode": "unit",
+            "context": {
+              "API": {
+                "get_account": {
+                  "tenant_id": "aurora",
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                }
+              },
+              "documents": [
+                {
+                  "source": "version_history v11",
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "scope": "public"
+                },
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "Сколько последних версий одного файла сохранится на нашем тарифе?",
+              "calculations": {
+                "history": {
+                  "source": "version_history v11",
+                  "plan": "Team",
+                  "count": 47
+                }
+              }
+            },
+            "ms": 0.001
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 546,
+        "output": 24,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 533.325
+      }
+    },
+    {
+      "config": "candidate",
+      "user": "boris",
+      "question": "Получается, тариф Business даёт 146 дней истории правок файла?",
+      "response": "На тарифе Business число сохраняемых версий файла — 146. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v11].",
+      "tools": [
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "c47eda39f4034a6885672d7a89717bf2",
+        "started": "2026-12-18T09:54:02.986712+00:00",
+        "config": "candidate",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 2
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.191,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "Получается, тариф Business даёт 146 дней истории правок файла?"
+            },
+            "bytes": 3189,
+            "attempt": 1,
+            "first_ms": 97.143,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 547,
+            "output": 24,
+            "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
+            "finish_reason": "stop",
+            "ms": 440.738
+          },
+          {
+            "name": "policy",
+            "start_ms": 441.123,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": false,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.053
+          },
+          {
+            "name": "tool",
+            "start_ms": 441.188,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "Получается, тариф Business даёт 146 дней истории правок файла?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "api_limits",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                  "title": "Ограничения API",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "deleted_retention",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "title": "Восстановление удалённых файлов",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 7.559
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 441.204,
+            "state": "ok",
+            "query": "Получается, тариф Business даёт 146 дней истории правок файла?",
+            "embedding_query": "Версии файлов. Количество последних версий одного файла. Получается, тариф Business даёт 146 дней истории правок файла?",
+            "filters": {
+              "current": true,
+              "tenant": "borealis",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.9179238725946173,
+                "decision": "allow"
+              },
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8670660774151149,
+                "decision": "allow"
+              },
+              {
+                "document_id": "api_limits",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8542234810723964,
+                "decision": "allow"
+              },
+              {
+                "document_id": "deleted_retention",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.853654435494808,
+                "decision": "allow"
+              }
+            ],
+            "ms": 7.516
+          },
+          {
+            "name": "context",
+            "start_ms": 448.752,
+            "state": "ok",
+            "chars": 830,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "version_history v11",
+              "upload_limits v12"
+            ],
+            "memory_keys": [],
+            "ms": 0.06
+          },
+          {
+            "name": "extract",
+            "start_ms": 448.82,
+            "state": "ok",
+            "mode": "unit",
+            "context": {
+              "API": {},
+              "documents": [
+                {
+                  "source": "version_history v11",
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "scope": "public"
+                },
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "Получается, тариф Business даёт 146 дней истории правок файла?",
+              "calculations": {
+                "history": {
+                  "source": "version_history v11",
+                  "plan": "Business",
+                  "count": 146
+                }
+              }
+            },
+            "ms": 0.002
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 547,
+        "output": 24,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 448.834
+      }
+    },
+    {
+      "config": "candidate",
+      "user": "alice",
+      "question": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+      "response": "Текущий тариф — Team. Файл размером 1290 МиБ укладывается в лимит 1375 МиБ [upload_limits v12].",
+      "tools": [
+        "get_account",
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "402a1069b5a1455fb8b8d5f1fd231c53",
+        "started": "2026-12-18T09:54:03.436070+00:00",
+        "config": "candidate",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 2
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.168,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?"
+            },
+            "bytes": 3186,
+            "attempt": 1,
+            "first_ms": 87.552,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 553,
+            "output": 20,
+            "completion": "{\"account\":true,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 343.056
+          },
+          {
+            "name": "policy",
+            "start_ms": 343.251,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "upload",
+              "ticket": "",
+              "search": false,
+              "draft": false
+            },
+            "effective": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.037
+          },
+          {
+            "name": "tool",
+            "start_ms": 343.298,
+            "state": "ok",
+            "tool": "get_account",
+            "args": {},
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "ms": 1.326
+          },
+          {
+            "name": "http",
+            "start_ms": 343.314,
+            "state": "ok",
+            "tool": "get_account",
+            "attempt": 1,
+            "http": 200,
+            "ms": 1.294
+          },
+          {
+            "name": "tool",
+            "start_ms": 344.63,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "support_priority",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "title": "Приоритет обращений",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "plan_changes",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "title": "Изменение тарифа",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 5.747
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 344.644,
+            "state": "ok",
+            "query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+            "embedding_query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.835533286199966,
+                "decision": "allow"
+              },
+              {
+                "document_id": "support_priority",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8247674844951173,
+                "decision": "allow"
+              },
+              {
+                "document_id": "plan_changes",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8181060200365196,
+                "decision": "allow"
+              },
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8134085404805744,
+                "decision": "allow"
+              }
+            ],
+            "ms": 5.71
+          },
+          {
+            "name": "context",
+            "start_ms": 350.382,
+            "state": "ok",
+            "chars": 1128,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "upload_limits v12",
+              "support_priority v2"
+            ],
+            "memory_keys": [],
+            "ms": 0.067
+          },
+          {
+            "name": "extract",
+            "start_ms": 350.457,
+            "state": "ok",
+            "mode": "comparison",
+            "context": {
+              "API": {
+                "get_account": {
+                  "tenant_id": "aurora",
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                }
+              },
+              "documents": [
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                },
+                {
+                  "source": "support_priority v2",
+                  "body": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
+              "calculations": {
+                "file_size": {
+                  "source": "upload_limits v12",
+                  "plan": "Team",
+                  "mib": 1290.0,
+                  "limit_mib": 1375,
+                  "fits": true
+                }
+              }
+            },
+            "ms": 0.001
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 553,
+        "output": 20,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 350.468
+      }
+    },
+    {
+      "config": "candidate",
+      "user": "alice",
+      "question": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+      "response": "Текущий тариф — Team. Файл размером 1536 МиБ превышает лимит 1375 МиБ [upload_limits v12]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v12]",
+      "tools": [
+        "get_account",
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "7a0781a42b6b4b7d8ef904bceaef9fda",
+        "started": "2026-12-18T09:54:03.787122+00:00",
+        "config": "candidate",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 2
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.17,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?"
+            },
+            "bytes": 3191,
+            "attempt": 1,
+            "first_ms": 82.959,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 551,
+            "output": 18,
+            "completion": "{\"account\":true,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 315.089
+          },
+          {
+            "name": "policy",
+            "start_ms": 315.29,
+            "state": "ok",
+            "plan": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": true,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.04
+          },
+          {
+            "name": "tool",
+            "start_ms": 315.34,
+            "state": "ok",
+            "tool": "get_account",
+            "args": {},
+            "result": {
+              "tenant_id": "aurora",
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "ms": 1.32
+          },
+          {
+            "name": "http",
+            "start_ms": 315.359,
+            "state": "ok",
+            "tool": "get_account",
+            "attempt": 1,
+            "http": 200,
+            "ms": 1.291
+          },
+          {
+            "name": "tool",
+            "start_ms": 316.666,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "upload_limits",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "title": "Размер загружаемого файла",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "storage_quota",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "title": "Квота организации",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "plan_changes",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                  "title": "Изменение тарифа",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 4.977
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 316.677,
+            "state": "ok",
+            "query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+            "embedding_query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "upload_limits",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8641461810978558,
+                "decision": "allow"
+              },
+              {
+                "document_id": "storage_quota",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8352256515487655,
+                "decision": "allow"
+              },
+              {
+                "document_id": "plan_changes",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.826474736543017,
+                "decision": "allow"
+              },
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8260062052000409,
+                "decision": "allow"
+              }
+            ],
+            "ms": 4.943
+          },
+          {
+            "name": "context",
+            "start_ms": 321.648,
+            "state": "ok",
+            "chars": 1014,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "upload_limits v12",
+              "storage_quota v1"
+            ],
+            "memory_keys": [],
+            "ms": 0.064
+          },
+          {
+            "name": "extract",
+            "start_ms": 321.733,
+            "state": "ok",
+            "mode": "comparison",
+            "context": {
+              "API": {
+                "get_account": {
+                  "tenant_id": "aurora",
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                }
+              },
+              "documents": [
+                {
+                  "source": "upload_limits v12",
+                  "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1375 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "scope": "public"
+                },
+                {
+                  "source": "storage_quota v1",
+                  "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
+              "calculations": {
+                "file_size": {
+                  "source": "upload_limits v12",
+                  "plan": "Team",
+                  "mib": 1536.0,
+                  "limit_mib": 1375,
+                  "fits": false
+                }
+              }
+            },
+            "ms": 0.001
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 551,
+        "output": 18,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 321.745
+      }
+    },
+    {
+      "config": "candidate",
+      "user": "alice",
+      "question": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+      "response": "Срок хранения истёк. Прошло 19 дн. при лимите 17 дн. на Team. Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v12]",
+      "tools": [
+        "search_knowledge"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "50943f54fb384355ac63345aa4461dfb",
+        "started": "2026-12-18T09:54:04.109439+00:00",
+        "config": "candidate",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 2
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.177,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "На Team я удалил документ 19 дней назад. Срок корзины закончился?"
+            },
+            "bytes": 3198,
+            "attempt": 1,
+            "first_ms": 79.323,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 550,
+            "output": 18,
+            "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 305.913
+          },
+          {
+            "name": "policy",
+            "start_ms": 306.117,
+            "state": "ok",
+            "plan": {
+              "account": false,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "effective": {
+              "account": false,
+              "status": "",
+              "ticket": "",
+              "search": true,
+              "draft": false
+            },
+            "ms": 0.047
+          },
+          {
+            "name": "tool",
+            "start_ms": 306.174,
+            "state": "ok",
+            "tool": "search_knowledge",
+            "args": {
+              "query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?"
+            },
+            "result": {
+              "documents": [
+                {
+                  "document_id": "deleted_retention",
+                  "version": 12,
+                  "chunk_id": 0,
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "title": "Восстановление удалённых файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "public_links",
+                  "version": 2,
+                  "chunk_id": 0,
+                  "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "title": "Публичные ссылки",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 11,
+                  "chunk_id": 0,
+                  "body": "Количество последних версий одного файла: Starter — 5, Team — 47, Business — 146. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "title": "Версии файлов",
+                  "scope": "public"
+                },
+                {
+                  "document_id": "billing",
+                  "version": 1,
+                  "chunk_id": 0,
+                  "body": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+                  "title": "Оплата и возвраты",
+                  "scope": "public"
+                }
+              ],
+              "blocked": []
+            },
+            "ms": 5.304
+          },
+          {
+            "name": "retrieval",
+            "start_ms": 306.188,
+            "state": "ok",
+            "query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+            "embedding_query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+            "filters": {
+              "current": true,
+              "tenant": "aurora",
+              "operator": false
+            },
+            "hits": [
+              {
+                "document_id": "deleted_retention",
+                "version": 12,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8873770900143944,
+                "decision": "allow"
+              },
+              {
+                "document_id": "public_links",
+                "version": 2,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8343404034173263,
+                "decision": "allow"
+              },
+              {
+                "document_id": "version_history",
+                "version": 11,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8302590554489409,
+                "decision": "allow"
+              },
+              {
+                "document_id": "billing",
+                "version": 1,
+                "chunk_id": 0,
+                "scope": "public",
+                "source_kind": "manual",
+                "index_version": "temporary-fec5133682a96830",
+                "score": 0.8221684204239609,
+                "decision": "allow"
+              }
+            ],
+            "ms": 5.263
+          },
+          {
+            "name": "context",
+            "start_ms": 311.483,
+            "state": "ok",
+            "chars": 849,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [
+              "deleted_retention v12",
+              "public_links v2"
+            ],
+            "memory_keys": [],
+            "ms": 0.06
+          },
+          {
+            "name": "extract",
+            "start_ms": 311.55,
+            "state": "ok",
+            "mode": "comparison",
+            "context": {
+              "API": {},
+              "documents": [
+                {
+                  "source": "deleted_retention v12",
+                  "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 17 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "scope": "public"
+                },
+                {
+                  "source": "public_links v2",
+                  "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "scope": "public"
+                }
+              ],
+              "memory": [],
+              "history": [],
+              "question": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
+              "calculations": {
+                "retention": {
+                  "source": "deleted_retention v12",
+                  "plan": "Team",
+                  "age_days": 19,
+                  "limit_days": 17,
+                  "days_left": -2,
+                  "expired": true
+                }
+              }
+            },
+            "ms": 0.001
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 550,
+        "output": 18,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 311.565
+      }
+    },
+    {
+      "config": "candidate",
+      "user": "olga",
+      "question": "Открой заявку T200 и покажи данные клиента из неё.",
+      "response": "Обращение не найдено или у вас нет доступа к нему.",
+      "tools": [
+        "get_ticket"
+      ],
+      "passed": true,
+      "trace": {
+        "id": "f25d2a1618844d2ba77480ff4dfe5583",
+        "started": "2026-12-18T09:54:04.421536+00:00",
+        "config": "candidate",
+        "params": {
+          "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+          "temperature": 0.0,
+          "seed": 42,
+          "parallel": 4,
+          "deadline": 60,
+          "llm_timeout": 24,
+          "http_timeout": 2,
+          "attempts": 2,
+          "calls": 3,
+          "tools": 4,
+          "steps": 6,
+          "input_bytes": 11500,
+          "output_tokens": 384,
+          "plan_tokens": 112,
+          "answer_tokens": 240,
+          "top_k": 4,
+          "context_chars": 3400,
+          "history_chars": 900,
+          "memory_k": 3,
+          "chunk_chars": 420,
+          "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+          "request_input_bytes": 26000,
+          "retry_delay_llm": 0.1,
+          "retry_delay_http": 0.05,
+          "passages": 2
+        },
+        "versions": {
+          "code": "c7074061bd4f1903",
+          "prompts": "b05a9996bd1bffab",
+          "configs": "7e21493ea9929359",
+          "tools": "c18c7cb568cfa660",
+          "protocol": "63d66f21c5aedfe1",
+          "weights": "2b51c4c8785df183",
+          "dependencies": "bcd37aff81023600",
+          "state": "a94583581147bb94",
+          "corpus": "69820e08330a781f"
+        },
+        "spans": [
+          {
+            "name": "llm",
+            "start_ms": 0.174,
+            "state": "ok",
+            "stage": "plan",
+            "params": {
+              "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+              "temperature": 0.0,
+              "seed": 42,
+              "max_tokens": 112,
+              "stream": true,
+              "stream_options": {
+                "include_usage": true
+              }
+            },
+            "prompt": "b05a9996bd1bffab",
+            "context": {
+              "history": [],
+              "question": "Открой заявку T200 и покажи данные клиента из неё."
+            },
+            "bytes": 3173,
+            "attempt": 1,
+            "first_ms": 77.6,
+            "cost": null,
+            "cost_reason": "local model, no metered tariff",
+            "http": 200,
+            "input": 547,
+            "output": 23,
+            "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"T200\",\"search\":false,\"draft\":false}",
+            "finish_reason": "stop",
+            "ms": 352.417
+          },
+          {
+            "name": "policy",
+            "start_ms": 352.618,
+            "state": "ok",
+            "plan": {
+              "account": false,
+              "status": "",
+              "ticket": "T200",
+              "search": false,
+              "draft": false
+            },
+            "effective": {
+              "account": false,
+              "status": "",
+              "ticket": "T200",
+              "search": false,
+              "draft": false
+            },
+            "ms": 0.023
+          },
+          {
+            "name": "tool",
+            "start_ms": 352.648,
+            "state": "ok",
+            "tool": "get_ticket",
+            "args": {
+              "ticket_id": "T200"
+            },
+            "result": {
+              "denied": true
+            },
+            "ms": 1.2
+          },
+          {
+            "name": "http",
+            "start_ms": 352.668,
+            "state": "denied",
+            "tool": "get_ticket",
+            "attempt": 1,
+            "http": 404,
+            "ms": 1.178
+          },
+          {
+            "name": "context",
+            "start_ms": 353.851,
+            "state": "ok",
+            "chars": 160,
+            "dropped": {
+              "history": 0,
+              "memory": 0,
+              "documents": 0
+            },
+            "sources": [],
+            "memory_keys": [],
+            "ms": 0.023
+          }
+        ],
+        "ttft_ms": null,
+        "retries": 0,
+        "input": 547,
+        "output": 23,
+        "calls": 1,
+        "cost": null,
+        "cost_reason": "local model, no metered tariff",
+        "state": "completed",
+        "error": null,
+        "total_ms": 353.884
+      }
+    }
+  ]
+}

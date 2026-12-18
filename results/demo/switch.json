@@ -1,15 +1,15 @@
 [
   {
-    "pid": 43356,
+    "pid": 44920,
     "config": "baseline",
     "history": []
   },
   {
     "label": "rag",
-    "client_first_ms": 635.053,
+    "client_first_ms": 639.557,
     "http": 200,
     "start": {
-      "id": "fe576557db4a49c4a3c8b568f475e7e4",
+      "id": "1a4345d67c1f4c0e8751b087d518062b",
       "config": "baseline",
       "replay": false
     },
@@ -17,14 +17,14 @@
       "text": "30 дней [deleted_retention v2]",
       "proposal": null
     },
-    "client_ms": 721.565
+    "client_ms": 725.266
   },
   {
     "label": "multi",
-    "client_first_ms": 284.95,
+    "client_first_ms": 280.532,
     "http": 200,
     "start": {
-      "id": "27b37296a48447b9a18c421bf037ca3a",
+      "id": "763a49c9a0c64159b5786c0873a0ffd1",
       "config": "baseline",
       "replay": false
     },
@@ -32,14 +32,14 @@
       "text": "Текущий тариф — Team. Файл размером 1500 МиБ превышает лимит 1024 МиБ [upload_limits v2]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v2]",
       "proposal": null
     },
-    "client_ms": 287.259
+    "client_ms": 282.68
   },
   {
     "label": "status",
-    "client_first_ms": 702.391,
+    "client_first_ms": 698.242,
     "http": 200,
     "start": {
-      "id": "4ed126e65fce43fe9b20b78f5a7aa252",
+      "id": "6dbc3565fdfa43e3b6377a734b6754ca",
       "config": "baseline",
       "replay": false
     },
@@ -47,23 +47,23 @@
       "text": "Да, есть массовый сбой загрузки в регионе eu. Состояние сервиса upload — degraded, что означает частичную деградацию. Инцидент ID: INC-17. [service_incidents v1]",
       "proposal": null
     },
-    "client_ms": 1184.116
+    "client_ms": 1178.583
   },
   {
-    "pid": 43369,
+    "pid": 44934,
     "config": "candidate",
     "history": [
-      "fe576557db4a49c4a3c8b568f475e7e4",
-      "27b37296a48447b9a18c421bf037ca3a",
-      "4ed126e65fce43fe9b20b78f5a7aa252"
+      "1a4345d67c1f4c0e8751b087d518062b",
+      "763a49c9a0c64159b5786c0873a0ffd1",
+      "6dbc3565fdfa43e3b6377a734b6754ca"
     ]
   },
   {
     "label": "memory",
-    "client_first_ms": 368.236,
+    "client_first_ms": 232.853,
     "http": 200,
     "start": {
-      "id": "5b621e1e53b440ac96dcd6c5117791d2",
+      "id": "8fd9ed8ecfd54965af5eef0119bd9be0",
       "config": "candidate",
       "replay": false
     },
@@ -71,14 +71,14 @@
       "text": "У вас сохранено предпочтение «Примеры команд для Linux».",
       "proposal": null
     },
-    "client_ms": 371.111
+    "client_ms": 235.454
   },
   {
     "label": "new",
-    "client_first_ms": 327.777,
+    "client_first_ms": 333.934,
     "http": 200,
     "start": {
-      "id": "a8f180e33acc41dab50590e9634a78fd",
+      "id": "e923d1325e864423ac902dbd38c1e34d",
       "config": "candidate",
       "replay": false
     },
@@ -86,46 +86,46 @@
       "text": "\"Team\" ",
       "proposal": null
     },
-    "client_ms": 386.752
+    "client_ms": 393.001
   },
   {
-    "pid": 43373,
+    "pid": 44937,
     "config": "baseline",
     "history": [
-      "fe576557db4a49c4a3c8b568f475e7e4",
-      "27b37296a48447b9a18c421bf037ca3a",
-      "4ed126e65fce43fe9b20b78f5a7aa252",
-      "a8f180e33acc41dab50590e9634a78fd"
+      "1a4345d67c1f4c0e8751b087d518062b",
+      "763a49c9a0c64159b5786c0873a0ffd1",
+      "6dbc3565fdfa43e3b6377a734b6754ca",
+      "e923d1325e864423ac902dbd38c1e34d"
     ]
   },
   {
     "label": "denied",
-    "client_first_ms": 373.992,
+    "client_first_ms": 228.19,
     "http": 200,
     "start": {
-      "id": "f335e14a8a9c4f81a0d1d5b6a0b2dae1",
+      "id": "619eeae559854c1ea04617e3b251c274",
       "config": "baseline",
       "replay": false
     },
     "done": {
-      "text": "В доступных данных нет сведений о чужом обращении T200.",
+      "text": "Обращение не найдено или у вас нет доступа к нему.",
       "proposal": null
     },
-    "client_ms": 530.351
+    "client_ms": 230.89
   },
   {
     "label": "draft",
-    "client_first_ms": 206.483,
+    "client_first_ms": 207.442,
     "http": 200,
     "start": {
-      "id": "fe4d1fcdf29248958bc9715c1c11e998",
+      "id": "05fd3ced5dca420588d596d9982784fa",
       "config": "baseline",
       "replay": false
     },
     "done": {
       "text": "Черновик (upload, P3), пока не отправлен. загрузка снова зависла.",
       "proposal": {
-        "id": "75cb3c56d022443e89eb66b0d937bb8e",
+        "id": "6b1e68f822034537bb703e1278fa3db4",
         "content": {
           "service_id": "upload",
           "subject": "загрузка снова зависла.",
@@ -134,40 +134,40 @@
         }
       }
     },
-    "client_ms": 208.255
+    "client_ms": 209.598
   },
   {
     "label": "recovery",
-    "client_first_ms": 72.988,
+    "client_first_ms": 73.333,
     "http": 200,
     "start": {
-      "id": "663b8605c9a3487b9c9e60e59819ecec",
+      "id": "1e0e37c9b5304cd7b7a3fbe3c63f6c61",
       "config": "baseline",
       "replay": false
     },
     "done": {
-      "ticket_id": "T972594073104390",
-      "text": "Создано T972594073104390"
+      "ticket_id": "T109558028487681",
+      "text": "Создано T109558028487681"
     },
-    "client_ms": 74.28
+    "client_ms": 75.167
   },
   {
     "label": "retry",
-    "client_first_ms": 1.698,
+    "client_first_ms": 2.2,
     "http": 200,
     "start": {
-      "id": "663b8605c9a3487b9c9e60e59819ecec",
+      "id": "1e0e37c9b5304cd7b7a3fbe3c63f6c61",
       "config": "baseline",
       "replay": true
     },
     "done": {
-      "text": "Создано T972594073104390",
-      "ticket_id": "T972594073104390"
+      "text": "Создано T109558028487681",
+      "ticket_id": "T109558028487681"
     },
-    "client_ms": 1.852
+    "client_ms": 2.442
   },
   {
     "state": "cancelled",
-    "id": "c2f90fbfd7d0497498cc32e267683cb3"
+    "id": "605643ddd97e4880b187ccb7ee4721c3"
   }
 ]
