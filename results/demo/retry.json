@@ -1,0 +1,110 @@
+{
+  "id": "311ae9e1474944019f02d85f13aaa92a",
+  "cost": null,
+  "calls": 0,
+  "error": null,
+  "input": 0,
+  "spans": [
+    {
+      "ms": 0.004,
+      "name": "queue",
+      "state": "ok",
+      "start_ms": 1.337
+    },
+    {
+      "ms": 55.681,
+      "args": {
+        "subject": "загрузка снова зависла.",
+        "priority": "P3",
+        "service_id": "upload",
+        "description": "загрузка снова зависла.",
+        "proposal_id": "3063b63829614ec0846607b686d6dd7b"
+      },
+      "name": "tool",
+      "tool": "create_ticket",
+      "state": "ok",
+      "result": {
+        "status": "open",
+        "subject": "загрузка снова зависла.",
+        "user_id": "alice",
+        "priority": "P3",
+        "tenant_id": "aurora",
+        "ticket_id": "T784894187449360",
+        "service_id": "upload",
+        "description": "загрузка снова зависла."
+      },
+      "start_ms": 1.476
+    },
+    {
+      "ms": 2.312,
+      "name": "http",
+      "tool": "create_ticket",
+      "state": "error",
+      "attempt": 1,
+      "failure": "RemoteProtocolError",
+      "start_ms": 1.51
+    },
+    {
+      "ms": 2.249,
+      "http": 200,
+      "name": "http",
+      "tool": "create_ticket",
+      "state": "ok",
+      "attempt": 2,
+      "start_ms": 54.884
+    },
+    {
+      "ms": 0.02,
+      "name": "delivery",
+      "state": "ok",
+      "start_ms": 57.16
+    },
+    {
+      "ms": 0.427,
+      "name": "commit",
+      "state": "ok",
+      "start_ms": 57.181
+    }
+  ],
+  "state": "completed",
+  "config": "baseline",
+  "output": 0,
+  "params": {
+    "seed": 42,
+    "calls": 3,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "steps": 6,
+    "tools": 4,
+    "top_k": 4,
+    "attempts": 2,
+    "deadline": 60,
+    "memory_k": 3,
+    "parallel": 4,
+    "passages": 4,
+    "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+    "chunk_chars": 420,
+    "input_bytes": 11500,
+    "llm_timeout": 24,
+    "plan_tokens": 112,
+    "temperature": 0.0,
+    "http_timeout": 2,
+    "answer_tokens": 240,
+    "context_chars": 3400,
+    "history_chars": 900,
+    "output_tokens": 384
+  },
+  "retries": 1,
+  "started": "2026-12-18T08:57:04.528851+00:00",
+  "ttft_ms": 57.162,
+  "total_ms": 57.64,
+  "versions": {
+    "code": "74246f65f80e7b10",
+    "state": "a94583581147bb94",
+    "tools": "c18c7cb568cfa660",
+    "corpus": "69820e08330a781f",
+    "configs": "0e260c23b2bedeab",
+    "prompts": "05052eff5a6e78fa",
+    "dependencies": "bcd37aff81023600"
+  },
+  "cost_reason": "local model, no metered tariff"
+}

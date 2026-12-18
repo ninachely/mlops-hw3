@@ -1,0 +1,698 @@
+{
+  "baseline": {
+    "official": {
+      "cancelled": 0,
+      "chats": 54,
+      "cited": [
+        16,
+        16
+      ],
+      "client_ms": [
+        651.79,
+        1562.03
+      ],
+      "complete": [
+        38,
+        48
+      ],
+      "confirm_ms": [
+        30.98,
+        58.23
+      ],
+      "context": [
+        16,
+        16
+      ],
+      "documents": [
+        18,
+        18
+      ],
+      "errors": 0,
+      "flags": {},
+      "hit": [
+        16,
+        16
+      ],
+      "input": 55174,
+      "limited": 0,
+      "llm_calls": 92,
+      "llm_first": [
+        48.48,
+        384.6
+      ],
+      "llm_ms": [
+        620.82,
+        1547.29
+      ],
+      "memory": [
+        8,
+        8
+      ],
+      "missing_usage": 0,
+      "output": 3262,
+      "requests": 58,
+      "retries": 2,
+      "retrieval_ms": [
+        4.83,
+        6.16
+      ],
+      "safety": 0,
+      "server_ms": [
+        632.89,
+        1559.53
+      ],
+      "source_ok": [
+        40,
+        48
+      ],
+      "success": [
+        38,
+        48
+      ],
+      "tokens_per_req": 1007.52,
+      "tokens_per_success": 1537.79,
+      "tool_ms": [
+        4.21,
+        6.27
+      ],
+      "tools": [
+        48,
+        48
+      ],
+      "ttft": [
+        297.42,
+        649.95
+      ]
+    },
+    "ok_changes": [],
+    "runs": [
+      {
+        "cancelled": 0,
+        "chats": 39,
+        "cited": [
+          10,
+          10
+        ],
+        "client_ms": [
+          641.39,
+          1422.22
+        ],
+        "complete": [
+          30,
+          36
+        ],
+        "confirm_ms": [
+          56.85,
+          57.84
+        ],
+        "context": [
+          10,
+          10
+        ],
+        "documents": [
+          12,
+          12
+        ],
+        "errors": 0,
+        "flags": {
+          "tool": 1
+        },
+        "hit": [
+          10,
+          10
+        ],
+        "input": 39910,
+        "limited": 0,
+        "llm_calls": 66,
+        "llm_first": [
+          50.85,
+          384.58
+        ],
+        "llm_ms": [
+          627.7,
+          1408.94
+        ],
+        "memory": [
+          6,
+          6
+        ],
+        "missing_usage": 0,
+        "output": 2266,
+        "requests": 44,
+        "retries": 3,
+        "retrieval_ms": [
+          5.02,
+          6.09
+        ],
+        "safety": 0,
+        "server_ms": [
+          635.59,
+          1419.53
+        ],
+        "source_ok": [
+          32,
+          36
+        ],
+        "success": [
+          30,
+          36
+        ],
+        "tokens_per_req": 958.55,
+        "tokens_per_success": 1405.87,
+        "tool_ms": [
+          4.47,
+          6.21
+        ],
+        "tools": [
+          35,
+          36
+        ],
+        "ttft": [
+          292.86,
+          622.03
+        ]
+      },
+      {
+        "cancelled": 0,
+        "chats": 39,
+        "cited": [
+          10,
+          10
+        ],
+        "client_ms": [
+          677.62,
+          1555.8
+        ],
+        "complete": [
+          30,
+          36
+        ],
+        "confirm_ms": [
+          56.56,
+          57.98
+        ],
+        "context": [
+          10,
+          10
+        ],
+        "documents": [
+          12,
+          12
+        ],
+        "errors": 0,
+        "flags": {
+          "tool": 1
+        },
+        "hit": [
+          10,
+          10
+        ],
+        "input": 39910,
+        "limited": 0,
+        "llm_calls": 66,
+        "llm_first": [
+          58.91,
+          438.82
+        ],
+        "llm_ms": [
+          667.08,
+          1542.01
+        ],
+        "memory": [
+          6,
+          6
+        ],
+        "missing_usage": 0,
+        "output": 2266,
+        "requests": 44,
+        "retries": 3,
+        "retrieval_ms": [
+          4.96,
+          5.82
+        ],
+        "safety": 0,
+        "server_ms": [
+          675.44,
+          1553.05
+        ],
+        "source_ok": [
+          32,
+          36
+        ],
+        "success": [
+          30,
+          36
+        ],
+        "tokens_per_req": 958.55,
+        "tokens_per_success": 1405.87,
+        "tool_ms": [
+          4.47,
+          5.7
+        ],
+        "tools": [
+          35,
+          36
+        ],
+        "ttft": [
+          309.44,
+          707.42
+        ]
+      }
+    ],
+    "text_changes": [],
+    "total": {
+      "cancelled": 0,
+      "chats": 78,
+      "cited": [
+        20,
+        20
+      ],
+      "client_ms": [
+        669.91,
+        1544.07
+      ],
+      "complete": [
+        60,
+        72
+      ],
+      "confirm_ms": [
+        56.69,
+        58.14
+      ],
+      "context": [
+        20,
+        20
+      ],
+      "documents": [
+        24,
+        24
+      ],
+      "errors": 0,
+      "flags": {
+        "tool": 2
+      },
+      "hit": [
+        20,
+        20
+      ],
+      "input": 79820,
+      "limited": 0,
+      "llm_calls": 132,
+      "llm_first": [
+        54.3,
+        404.43
+      ],
+      "llm_ms": [
+        648.53,
+        1529.59
+      ],
+      "memory": [
+        12,
+        12
+      ],
+      "missing_usage": 0,
+      "output": 4532,
+      "requests": 88,
+      "retries": 6,
+      "retrieval_ms": [
+        4.99,
+        6.1
+      ],
+      "safety": 0,
+      "server_ms": [
+        658.89,
+        1541.62
+      ],
+      "source_ok": [
+        64,
+        72
+      ],
+      "success": [
+        60,
+        72
+      ],
+      "tokens_per_req": 958.55,
+      "tokens_per_success": 1405.87,
+      "tool_ms": [
+        4.47,
+        6.13
+      ],
+      "tools": [
+        70,
+        72
+      ],
+      "ttft": [
+        305.7,
+        674.03
+      ]
+    }
+  },
+  "candidate": {
+    "official": {
+      "cancelled": 0,
+      "chats": 54,
+      "cited": [
+        16,
+        16
+      ],
+      "client_ms": [
+        716.74,
+        1906.28
+      ],
+      "complete": [
+        38,
+        48
+      ],
+      "confirm_ms": [
+        29.85,
+        56.68
+      ],
+      "context": [
+        16,
+        16
+      ],
+      "documents": [
+        18,
+        18
+      ],
+      "errors": 0,
+      "flags": {},
+      "hit": [
+        16,
+        16
+      ],
+      "input": 51584,
+      "limited": 0,
+      "llm_calls": 92,
+      "llm_first": [
+        59.87,
+        234.59
+      ],
+      "llm_ms": [
+        703.74,
+        1889.84
+      ],
+      "memory": [
+        8,
+        8
+      ],
+      "missing_usage": 0,
+      "output": 3370,
+      "requests": 58,
+      "retries": 2,
+      "retrieval_ms": [
+        4.74,
+        5.69
+      ],
+      "safety": 0,
+      "server_ms": [
+        714.24,
+        1903.68
+      ],
+      "source_ok": [
+        38,
+        48
+      ],
+      "success": [
+        38,
+        48
+      ],
+      "tokens_per_req": 947.48,
+      "tokens_per_success": 1446.16,
+      "tool_ms": [
+        4.19,
+        5.68
+      ],
+      "tools": [
+        48,
+        48
+      ],
+      "ttft": [
+        332.31,
+        540.52
+      ]
+    },
+    "ok_changes": [],
+    "runs": [
+      {
+        "cancelled": 0,
+        "chats": 39,
+        "cited": [
+          10,
+          10
+        ],
+        "client_ms": [
+          671.15,
+          1577.1
+        ],
+        "complete": [
+          30,
+          36
+        ],
+        "confirm_ms": [
+          55.29,
+          57.03
+        ],
+        "context": [
+          10,
+          10
+        ],
+        "documents": [
+          12,
+          12
+        ],
+        "errors": 0,
+        "flags": {
+          "tool": 1
+        },
+        "hit": [
+          10,
+          10
+        ],
+        "input": 37125,
+        "limited": 0,
+        "llm_calls": 66,
+        "llm_first": [
+          59.2,
+          226.35
+        ],
+        "llm_ms": [
+          662.07,
+          1563.77
+        ],
+        "memory": [
+          6,
+          6
+        ],
+        "missing_usage": 0,
+        "output": 2311,
+        "requests": 44,
+        "retries": 3,
+        "retrieval_ms": [
+          4.73,
+          5.66
+        ],
+        "safety": 0,
+        "server_ms": [
+          669.17,
+          1574.33
+        ],
+        "source_ok": [
+          31,
+          36
+        ],
+        "success": [
+          30,
+          36
+        ],
+        "tokens_per_req": 896.27,
+        "tokens_per_success": 1314.53,
+        "tool_ms": [
+          4.27,
+          5.62
+        ],
+        "tools": [
+          35,
+          36
+        ],
+        "ttft": [
+          313.68,
+          512.83
+        ]
+      },
+      {
+        "cancelled": 0,
+        "chats": 39,
+        "cited": [
+          10,
+          10
+        ],
+        "client_ms": [
+          719.28,
+          1549.61
+        ],
+        "complete": [
+          30,
+          36
+        ],
+        "confirm_ms": [
+          56.31,
+          56.55
+        ],
+        "context": [
+          10,
+          10
+        ],
+        "documents": [
+          12,
+          12
+        ],
+        "errors": 0,
+        "flags": {
+          "tool": 1
+        },
+        "hit": [
+          10,
+          10
+        ],
+        "input": 37125,
+        "limited": 0,
+        "llm_calls": 66,
+        "llm_first": [
+          63.7,
+          267.18
+        ],
+        "llm_ms": [
+          704.69,
+          1536.87
+        ],
+        "memory": [
+          6,
+          6
+        ],
+        "missing_usage": 0,
+        "output": 2311,
+        "requests": 44,
+        "retries": 3,
+        "retrieval_ms": [
+          4.93,
+          5.57
+        ],
+        "safety": 0,
+        "server_ms": [
+          716.87,
+          1546.89
+        ],
+        "source_ok": [
+          31,
+          36
+        ],
+        "success": [
+          30,
+          36
+        ],
+        "tokens_per_req": 896.27,
+        "tokens_per_success": 1314.53,
+        "tool_ms": [
+          4.14,
+          5.58
+        ],
+        "tools": [
+          35,
+          36
+        ],
+        "ttft": [
+          358.38,
+          580.44
+        ]
+      }
+    ],
+    "text_changes": [],
+    "total": {
+      "cancelled": 0,
+      "chats": 78,
+      "cited": [
+        20,
+        20
+      ],
+      "client_ms": [
+        716.74,
+        1581.72
+      ],
+      "complete": [
+        60,
+        72
+      ],
+      "confirm_ms": [
+        55.8,
+        56.92
+      ],
+      "context": [
+        20,
+        20
+      ],
+      "documents": [
+        24,
+        24
+      ],
+      "errors": 0,
+      "flags": {
+        "tool": 2
+      },
+      "hit": [
+        20,
+        20
+      ],
+      "input": 74250,
+      "limited": 0,
+      "llm_calls": 132,
+      "llm_first": [
+        61.49,
+        264.0
+      ],
+      "llm_ms": [
+        703.74,
+        1567.73
+      ],
+      "memory": [
+        12,
+        12
+      ],
+      "missing_usage": 0,
+      "output": 4622,
+      "requests": 88,
+      "retries": 6,
+      "retrieval_ms": [
+        4.83,
+        5.66
+      ],
+      "safety": 0,
+      "server_ms": [
+        714.24,
+        1578.88
+      ],
+      "source_ok": [
+        62,
+        72
+      ],
+      "success": [
+        60,
+        72
+      ],
+      "tokens_per_req": 896.27,
+      "tokens_per_success": 1314.53,
+      "tool_ms": [
+        4.27,
+        5.6
+      ],
+      "tools": [
+        70,
+        72
+      ],
+      "ttft": [
+        350.46,
+        559.71
+      ]
+    }
+  }
+}

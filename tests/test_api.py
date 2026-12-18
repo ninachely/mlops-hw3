@@ -163,3 +163,10 @@ async def test_malicious_document_filtered_before_model(lab):
     )
     assert "T200" not in json.dumps(tr)
     assert [s["tool"] for s in tr["spans"] if s["name"] == "tool"] == ["search_knowledge"]
+
+
+def test_live_client_does_not_override_active_config():
+    for version in ("baseline", "candidate"):
+        a = identity("alice", config=version)
+        assert set(a.headers) == {"Authorization"}
+        assert identity("alice", "lab-abc", version).headers["X-Agent-Config"] == version

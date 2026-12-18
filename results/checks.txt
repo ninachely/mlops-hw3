@@ -1,0 +1,26 @@
+.venv/bin/python tools/validate_data.py
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+.venv/bin/python -m pytest -q
+.......................                                                  [100%]
+23 passed in 1.71s
+.venv/bin/python -m scripts.health
+{
+  "active_chunks": 22,
+  "index": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420",
+  "pgvector": "0.6.2",
+  "postgres": "16.2",
+  "desk": true,
+  "llm": true,
+  "config": "baseline",
+  "versions": {
+    "code": "74246f65f80e7b10",
+    "prompts": "05052eff5a6e78fa",
+    "configs": "0e260c23b2bedeab",
+    "tools": "c18c7cb568cfa660",
+    "dependencies": "bcd37aff81023600",
+    "state": "a94583581147bb94",
+    "corpus": "69820e08330a781f"
+  }
+}
+API + viewer, pgvector and desk OK. LLM: OK

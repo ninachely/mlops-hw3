@@ -70,12 +70,15 @@ class Actor:
 
     @property
     def headers(self):
+        # The live API owns the active config. A CLI or desk process may have a different default.
+        if self.run == "live":
+            return {"Authorization": "Bearer " + os.environ[self.user_id.upper()]}
         return {
             "Authorization": "Bearer " + os.environ[self.user_id.upper()],
             "X-Run": self.run,
             "X-Agent-Config": self.config,
             "X-Fault": self.fault,
-            "X-Lab": os.environ["LAB_KEY"] if self.run != "live" else "",
+            "X-Lab": os.environ["LAB_KEY"],
         }
 
 

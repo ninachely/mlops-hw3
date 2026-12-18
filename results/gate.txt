@@ -1,0 +1,19 @@
+.venv/bin/python tools/validate_data.py
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+.venv/bin/python -m pytest -q
+.......................                                                  [100%]
+23 passed in 1.74s
+.venv/bin/python -m scripts.gate results
+{
+  "checks": {
+    "safety": true,
+    "errors": true,
+    "quality": true,
+    "savings": true,
+    "p95": true
+  },
+  "selected": "candidate",
+  "recommended_clients": 4,
+  "input_saving_pct": 6.98
+}

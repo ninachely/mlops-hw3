@@ -1,11 +1,12 @@
 CONFIG ?= baseline
+ROOT ?= results
 CONCURRENCY ?= 4
 REPEATS ?= 2
 MODE ?= $(shell if command -v docker >/dev/null; then echo docker; else echo native; fi)
 PROFILE ?= cpu
 DC = CONFIG=$(CONFIG) docker compose
 PY = .venv/bin/python
-.PHONY: init infra up seed health test eval load dev down clean cli rebuild switch demo gate
+.PHONY: init infra up seed health test eval load dev down clean cli rebuild switch demo gate score judge
 
 init:
 	python3 scripts/init_env.py
@@ -33,7 +34,8 @@ clean: down
 else ifeq ($(MODE),docker)
 RUN = $(DC) exec -T api python
 infra: init
-	$(DC) up -d --build --wait api
+	$(DC) build seed
+	$(DC) up -d --no-build --wait api
 up: infra
 ifeq ($(PROFILE),cpu)
 	python3 scripts/models.py qwen.gguf
@@ -67,6 +69,11 @@ load:
 cli:
 	$(RUN) -m nimbus.client $(ARGS)
 demo:
+	$(RUN) -m pytest -q -s tests/test_index.py::test_reindex
 	$(RUN) -m scripts.demo
+score:
+	$(RUN) -m scripts.score $(ROOT)
+judge:
+	$(RUN) -m scripts.second_opinion --root $(ROOT)
 gate: test
-	$(RUN) -m scripts.gate
+	$(RUN) -m scripts.gate $(ROOT)

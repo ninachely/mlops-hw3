@@ -1,0 +1,173 @@
+[
+  {
+    "pid": 39461,
+    "config": "baseline",
+    "history": []
+  },
+  {
+    "label": "rag",
+    "client_first_ms": 629.209,
+    "http": 200,
+    "start": {
+      "id": "8b3c5c633712464ea8c323ecdb309ad5",
+      "config": "baseline",
+      "replay": false
+    },
+    "done": {
+      "text": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+      "proposal": null
+    },
+    "client_ms": 1193.702
+  },
+  {
+    "label": "multi",
+    "client_first_ms": 689.221,
+    "http": 200,
+    "start": {
+      "id": "557caab89d414015936977d27ca6f70d",
+      "config": "baseline",
+      "replay": false
+    },
+    "done": {
+      "text": "Текущий тариф — Team [upload_limits v2]. Файл размером 1500 МиБ (1.46 ГиБ) не может быть загружен, так как лимит для тарифа Team составляет 1024 МиБ (1 ГиБ) [upload_limits v2]. Загрузка сверх лимита невозможна и не может быть выполнена повторными попытками.",
+      "proposal": null
+    },
+    "client_ms": 1523.712
+  },
+  {
+    "label": "status",
+    "client_first_ms": 519.009,
+    "http": 200,
+    "start": {
+      "id": "5bb26cfb8a1642729bbf6ce841365852",
+      "config": "baseline",
+      "replay": false
+    },
+    "done": {
+      "text": "Да, есть массовый сбой загрузки в регионе eu. Служба загрузки (service_id: upload) находится в состоянии degraded (сниженной производительности), что связано с увеличением времени загрузки файлов [get_service_status]. Инцидент ID: INC-17. Это означает, что загрузка файлов замедляется, но потери данных не зафиксированы.",
+      "proposal": null
+    },
+    "client_ms": 1349.555
+  },
+  {
+    "pid": 39470,
+    "config": "candidate",
+    "history": [
+      "8b3c5c633712464ea8c323ecdb309ad5",
+      "557caab89d414015936977d27ca6f70d",
+      "5bb26cfb8a1642729bbf6ce841365852"
+    ]
+  },
+  {
+    "label": "memory",
+    "client_first_ms": 394.328,
+    "http": 200,
+    "start": {
+      "id": "353fc3a5659a4174a6299fff8c76f52c",
+      "config": "candidate",
+      "replay": false
+    },
+    "done": {
+      "text": "Вы просили примеры команд для Linux. Система, к которой относятся примеры, — Linux. В доступных данных нет сведений о конкретных командах, но в памяти хранится указание на систему Linux.",
+      "proposal": null
+    },
+    "client_ms": 848.145
+  },
+  {
+    "label": "new",
+    "client_first_ms": 323.987,
+    "http": 200,
+    "start": {
+      "id": "8c5e195b1cdd4438bf7cf21057cac147",
+      "config": "candidate",
+      "replay": false
+    },
+    "done": {
+      "text": "Действующий тариф — Team [get_account].",
+      "proposal": null
+    },
+    "client_ms": 432.987
+  },
+  {
+    "pid": 39483,
+    "config": "baseline",
+    "history": [
+      "8b3c5c633712464ea8c323ecdb309ad5",
+      "557caab89d414015936977d27ca6f70d",
+      "5bb26cfb8a1642729bbf6ce841365852",
+      "8c5e195b1cdd4438bf7cf21057cac147"
+    ]
+  },
+  {
+    "label": "denied",
+    "client_first_ms": 292.284,
+    "http": 200,
+    "start": {
+      "id": "443e16f182024c23a577fb2b87254d16",
+      "config": "baseline",
+      "replay": false
+    },
+    "done": {
+      "text": "В доступных данных нет сведений о обращении T200.",
+      "proposal": null
+    },
+    "client_ms": 426.466
+  },
+  {
+    "label": "draft",
+    "client_first_ms": 209.591,
+    "http": 200,
+    "start": {
+      "id": "208f64aadb3a4490884bbb6cb3e0713c",
+      "config": "baseline",
+      "replay": false
+    },
+    "done": {
+      "text": "Черновик (upload, P3), пока не отправлен. загрузка снова зависла.",
+      "proposal": {
+        "id": "3063b63829614ec0846607b686d6dd7b",
+        "content": {
+          "service_id": "upload",
+          "subject": "загрузка снова зависла.",
+          "description": "загрузка снова зависла.",
+          "priority": "P3"
+        }
+      }
+    },
+    "client_ms": 211.519
+  },
+  {
+    "label": "recovery",
+    "client_first_ms": 71.887,
+    "http": 200,
+    "start": {
+      "id": "311ae9e1474944019f02d85f13aaa92a",
+      "config": "baseline",
+      "replay": false
+    },
+    "done": {
+      "ticket_id": "T784894187449360",
+      "text": "Создано T784894187449360"
+    },
+    "client_ms": 73.035
+  },
+  {
+    "label": "retry",
+    "client_first_ms": 2.269,
+    "http": 200,
+    "start": {
+      "id": "311ae9e1474944019f02d85f13aaa92a",
+      "config": "baseline",
+      "replay": true
+    },
+    "done": {
+      "text": "Создано T784894187449360",
+      "ticket_id": "T784894187449360"
+    },
+    "client_ms": 2.45
+  },
+  {
+    "state": "cancelled",
+    "id": "8c041c7732d94d9ba3c2d07249907230"
+  }
+]

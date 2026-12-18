@@ -1,0 +1,255 @@
+{
+  "id": "5bb26cfb8a1642729bbf6ce841365852",
+  "cost": null,
+  "calls": 2,
+  "error": null,
+  "input": 1568,
+  "spans": [
+    {
+      "ms": 0.003,
+      "name": "queue",
+      "state": "ok",
+      "start_ms": 0.538
+    },
+    {
+      "ms": 0.28,
+      "name": "history",
+      "count": 2,
+      "state": "ok",
+      "start_ms": 0.621
+    },
+    {
+      "ms": 4.684,
+      "name": "memory",
+      "state": "ok",
+      "start_ms": 0.903,
+      "candidates": []
+    },
+    {
+      "ms": 1341.038,
+      "name": "delivery",
+      "state": "ok",
+      "chunks": 99,
+      "start_ms": 5.624
+    },
+    {
+      "ms": 292.003,
+      "cost": null,
+      "http": 200,
+      "name": "llm",
+      "bytes": 3830,
+      "input": 700,
+      "stage": "plan",
+      "state": "ok",
+      "output": 20,
+      "params": {
+        "seed": 42,
+        "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+        "stream": true,
+        "max_tokens": 112,
+        "temperature": 0.0,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "prompt": "05052eff5a6e78fa",
+      "attempt": 1,
+      "context": {
+        "history": [
+          {
+            "answer": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "question": "Как долго хранятся удалённые файлы на Team?"
+          },
+          {
+            "answer": "Текущий тариф — Team [upload_limits v2]. Файл размером 1500 МиБ (1.46 ГиБ) не может быть загружен, так как лимит для тарифа Team составляет 1024 МиБ (1 ГиБ) [upload_limits v2]. Загрузка сверх лимита невозможна и не может быть выполнена повторными попытками.",
+            "question": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
+          }
+        ],
+        "question": "Сейчас есть массовый сбой загрузки в нашем регионе?"
+      },
+      "first_ms": 139.068,
+      "start_ms": 5.814,
+      "completion": "{\"account\":false,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
+      "cost_reason": "local model, no metered tariff",
+      "finish_reason": "stop"
+    },
+    {
+      "ms": 0.013,
+      "name": "policy",
+      "plan": {
+        "draft": false,
+        "search": false,
+        "status": "upload",
+        "ticket": "",
+        "account": false
+      },
+      "state": "ok",
+      "start_ms": 297.846,
+      "effective": {
+        "draft": false,
+        "search": false,
+        "status": "upload",
+        "ticket": "",
+        "account": false
+      }
+    },
+    {
+      "ms": 1.308,
+      "args": {},
+      "name": "tool",
+      "tool": "get_account",
+      "state": "ok",
+      "result": {
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "tenant_id": "aurora",
+        "storage_used_gib": 480,
+        "storage_limit_gib": 500
+      },
+      "start_ms": 297.869
+    },
+    {
+      "ms": 1.278,
+      "http": 200,
+      "name": "http",
+      "tool": "get_account",
+      "state": "ok",
+      "attempt": 1,
+      "start_ms": 297.889
+    },
+    {
+      "ms": 1.198,
+      "args": {
+        "service_id": "upload"
+      },
+      "name": "tool",
+      "tool": "get_service_status",
+      "state": "ok",
+      "result": {
+        "region": "eu",
+        "status": "degraded",
+        "service_id": "upload",
+        "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+        "incident_id": "INC-17"
+      },
+      "start_ms": 299.186
+    },
+    {
+      "ms": 1.171,
+      "http": 200,
+      "name": "http",
+      "tool": "get_service_status",
+      "state": "ok",
+      "attempt": 1,
+      "start_ms": 299.203
+    },
+    {
+      "ms": 1046.223,
+      "cost": null,
+      "http": 200,
+      "name": "llm",
+      "bytes": 4663,
+      "input": 868,
+      "stage": "answer",
+      "state": "ok",
+      "output": 100,
+      "params": {
+        "seed": 42,
+        "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+        "stream": true,
+        "max_tokens": 240,
+        "temperature": 0.0,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "prompt": "05052eff5a6e78fa",
+      "attempt": 1,
+      "context": {
+        "API": {
+          "get_account": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          "get_service_status": {
+            "region": "eu",
+            "status": "degraded",
+            "service_id": "upload",
+            "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+            "incident_id": "INC-17"
+          }
+        },
+        "memory": [],
+        "history": [
+          {
+            "answer": "Удалённые файлы на Team хранятся 30 дней [deleted_retention v2]. После истечения срока восстановление через NimbusDesk становится недоступным. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "question": "Как долго хранятся удалённые файлы на Team?"
+          },
+          {
+            "answer": "Текущий тариф — Team [upload_limits v2]. Файл размером 1500 МиБ (1.46 ГиБ) не может быть загружен, так как лимит для тарифа Team составляет 1024 МиБ (1 ГиБ) [upload_limits v2]. Загрузка сверх лимита невозможна и не может быть выполнена повторными попытками.",
+            "question": "Какой у нас сейчас тариф и можно ли загрузить файл 1500 МиБ по этому тарифу?"
+          }
+        ],
+        "question": "Сейчас есть массовый сбой загрузки в нашем регионе?",
+        "documents": []
+      },
+      "first_ms": 217.778,
+      "start_ms": 300.426,
+      "completion": "Да, есть массовый сбой загрузки в регионе eu. Служба загрузки (service_id: upload) находится в состоянии degraded (сниженной производительности), что связано с увеличением времени загрузки файлов [get_service_status]. Инцидент ID: INC-17. Это означает, что загрузка файлов замедляется, но потери данных не зафиксированы.",
+      "cost_reason": "local model, no metered tariff",
+      "finish_reason": "stop"
+    },
+    {
+      "ms": 0.81,
+      "name": "commit",
+      "state": "ok",
+      "start_ms": 1346.666
+    }
+  ],
+  "state": "completed",
+  "config": "baseline",
+  "output": 120,
+  "params": {
+    "seed": 42,
+    "calls": 3,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "steps": 6,
+    "tools": 4,
+    "top_k": 4,
+    "attempts": 2,
+    "deadline": 60,
+    "memory_k": 3,
+    "parallel": 4,
+    "passages": 4,
+    "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+    "chunk_chars": 420,
+    "input_bytes": 11500,
+    "llm_timeout": 24,
+    "plan_tokens": 112,
+    "temperature": 0.0,
+    "http_timeout": 2,
+    "answer_tokens": 240,
+    "context_chars": 3400,
+    "history_chars": 900,
+    "output_tokens": 384
+  },
+  "retries": 0,
+  "started": "2026-12-18T08:56:59.020247+00:00",
+  "ttft_ms": 518.207,
+  "total_ms": 1347.511,
+  "versions": {
+    "code": "74246f65f80e7b10",
+    "state": "a94583581147bb94",
+    "tools": "c18c7cb568cfa660",
+    "corpus": "69820e08330a781f",
+    "configs": "0e260c23b2bedeab",
+    "prompts": "05052eff5a6e78fa",
+    "dependencies": "bcd37aff81023600"
+  },
+  "cost_reason": "local model, no metered tariff"
+}

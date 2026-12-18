@@ -1,0 +1,126 @@
+AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
+api 8180 ok
+.venv/bin/python -m nimbus.client ask "Какой у моей организации сейчас тариф?" --session release-demo
+У вашей организации сейчас тариф "Team" [get_account].
+{
+  "client_first_ms": 438.512,
+  "http": 200,
+  "start": {
+    "id": "7ffa20ea25574eb986580ae5c888578c",
+    "config": "baseline",
+    "replay": false
+  },
+  "done": {
+    "proposal": null
+  },
+  "client_ms": 566.812
+}
+AGENT_CONFIG=candidate .venv/bin/python scripts/native.py restart api
+api 8180 ok
+.venv/bin/python -m nimbus.client ask "Сколько версий файла доступно на Team?" --session release-demo
+На тарифе Team доступно 30 версий одного файла [version_history v1]. Это количество версий, а не срок хранения. Восстановление версий возможно только для редактора или администратора.
+{
+  "client_first_ms": 553.282,
+  "http": 200,
+  "start": {
+    "id": "a9e3028c093145c39efc2a0a5de987b1",
+    "config": "candidate",
+    "replay": false
+  },
+  "done": {
+    "proposal": null
+  },
+  "client_ms": 1017.898
+}
+AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
+api 8180 ok
+.venv/bin/python -m nimbus.client history --session release-demo
+[
+  {
+    "rid": "7ffa20ea25574eb986580ae5c888578c",
+    "question": "Какой у моей организации сейчас тариф?",
+    "answer": "У вашей организации сейчас тариф \"Team\" [get_account].",
+    "config": "baseline"
+  },
+  {
+    "rid": "a9e3028c093145c39efc2a0a5de987b1",
+    "question": "Сколько версий файла доступно на Team?",
+    "answer": "На тарифе Team доступно 30 версий одного файла [version_history v1]. Это количество версий, а не срок хранения. Восстановление версий возможно только для редактора или администратора.",
+    "config": "candidate"
+  }
+]
+.venv/bin/python scripts/native.py down
+.venv/bin/python scripts/postgres.py down
+waiting for server to shut down.... done
+server stopped
+python3 scripts/init_env.py
+mkdir -p runs .local/models
+python3 scripts/models.py tokenizer.json e5.onnx
+tokenizer.json OK
+e5.onnx OK
+uv sync --frozen --extra native
+Audited 47 packages in 6ms
+.venv/bin/python scripts/postgres.py up
+pg_ctl: no server running
+waiting for server to start.... done
+server started
+.venv/bin/python -m nimbus.seed
+Index 69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420
+AGENT_CONFIG=candidate .venv/bin/python scripts/native.py restart desk api
+desk 8181 ok
+api 8180 ok
+sh scripts/mac_llama.sh
+.venv/bin/python scripts/models.py qwen.gguf
+qwen.gguf OK
+.venv/bin/python scripts/native.py up llm
+llm 8182 ok
+.venv/bin/python -m nimbus.client history --session release-demo
+[
+  {
+    "rid": "7ffa20ea25574eb986580ae5c888578c",
+    "question": "Какой у моей организации сейчас тариф?",
+    "answer": "У вашей организации сейчас тариф \"Team\" [get_account].",
+    "config": "baseline"
+  },
+  {
+    "rid": "a9e3028c093145c39efc2a0a5de987b1",
+    "question": "Сколько версий файла доступно на Team?",
+    "answer": "На тарифе Team доступно 30 версий одного файла [version_history v1]. Это количество версий, а не срок хранения. Восстановление версий возможно только для редактора или администратора.",
+    "config": "candidate"
+  }
+]
+.venv/bin/python -m nimbus.client ask "Есть ли сейчас сбой загрузки в нашем регионе?" --session release-demo
+Да, есть сбой загрузки в регионе eu. Статус сервиса upload: degraded, incident_id: INC-17. Описание: увеличено время загрузки файлов; потери данных не обнаружено [get_service_status].
+{
+  "client_first_ms": 1230.573,
+  "http": 200,
+  "start": {
+    "id": "6934040a76c5444bae2dec68edd53056",
+    "config": "candidate",
+    "replay": false
+  },
+  "done": {
+    "proposal": null
+  },
+  "client_ms": 1734.517
+}
+.venv/bin/python -m scripts.health
+{
+  "active_chunks": 22,
+  "index": "69820e08330a781f:Xenova/multilingual-e5-small@761b726d/int8:420",
+  "pgvector": "0.6.2",
+  "postgres": "16.2",
+  "desk": true,
+  "llm": true,
+  "config": "candidate",
+  "versions": {
+    "code": "addbe03be2e5b833",
+    "prompts": "05052eff5a6e78fa",
+    "configs": "0e260c23b2bedeab",
+    "tools": "c18c7cb568cfa660",
+    "dependencies": "bcd37aff81023600",
+    "state": "a94583581147bb94",
+    "corpus": "69820e08330a781f"
+  }
+}
+API + viewer, pgvector and desk OK. LLM: OK

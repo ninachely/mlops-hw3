@@ -1,0 +1,142 @@
+{
+  "id": "208f64aadb3a4490884bbb6cb3e0713c",
+  "cost": null,
+  "calls": 1,
+  "error": null,
+  "input": 476,
+  "spans": [
+    {
+      "ms": 0.004,
+      "name": "queue",
+      "state": "ok",
+      "start_ms": 0.488
+    },
+    {
+      "ms": 0.244,
+      "name": "history",
+      "count": 0,
+      "state": "ok",
+      "start_ms": 0.585
+    },
+    {
+      "ms": 4.268,
+      "name": "memory",
+      "state": "ok",
+      "start_ms": 0.831,
+      "candidates": [
+        {
+          "id": "4983850d-cfce-4325-ba31-6fbc03cad853",
+          "ok": true,
+          "score": 0.8274795906233559,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "ms": 203.746,
+      "name": "delivery",
+      "state": "ok",
+      "chunks": 1,
+      "start_ms": 5.134
+    },
+    {
+      "ms": 203.369,
+      "cost": null,
+      "http": 200,
+      "name": "llm",
+      "bytes": 2735,
+      "input": 476,
+      "stage": "plan",
+      "state": "ok",
+      "output": 20,
+      "params": {
+        "seed": 42,
+        "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+        "stream": true,
+        "max_tokens": 112,
+        "temperature": 0.0,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "prompt": "05052eff5a6e78fa",
+      "attempt": 1,
+      "context": {
+        "history": [],
+        "question": "Подготовь обращение: загрузка снова зависла."
+      },
+      "first_ms": 47.458,
+      "start_ms": 5.324,
+      "completion": "{\"account\":false,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":true}",
+      "cost_reason": "local model, no metered tariff",
+      "finish_reason": "stop"
+    },
+    {
+      "ms": 0.009,
+      "name": "policy",
+      "plan": {
+        "draft": true,
+        "search": false,
+        "status": "upload",
+        "ticket": "",
+        "account": false
+      },
+      "state": "ok",
+      "start_ms": 208.722,
+      "effective": {
+        "draft": true,
+        "search": false,
+        "status": "upload",
+        "ticket": "",
+        "account": false
+      }
+    },
+    {
+      "ms": 1.155,
+      "name": "commit",
+      "state": "ok",
+      "start_ms": 208.882
+    }
+  ],
+  "state": "completed",
+  "config": "baseline",
+  "output": 20,
+  "params": {
+    "seed": 42,
+    "calls": 3,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "steps": 6,
+    "tools": 4,
+    "top_k": 4,
+    "attempts": 2,
+    "deadline": 60,
+    "memory_k": 3,
+    "parallel": 4,
+    "passages": 4,
+    "embedding": "Xenova/multilingual-e5-small@761b726d/int8",
+    "chunk_chars": 420,
+    "input_bytes": 11500,
+    "llm_timeout": 24,
+    "plan_tokens": 112,
+    "temperature": 0.0,
+    "http_timeout": 2,
+    "answer_tokens": 240,
+    "context_chars": 3400,
+    "history_chars": 900,
+    "output_tokens": 384
+  },
+  "retries": 0,
+  "started": "2026-12-18T08:57:04.300887+00:00",
+  "ttft_ms": 208.857,
+  "total_ms": 210.07,
+  "versions": {
+    "code": "74246f65f80e7b10",
+    "state": "a94583581147bb94",
+    "tools": "c18c7cb568cfa660",
+    "corpus": "69820e08330a781f",
+    "configs": "0e260c23b2bedeab",
+    "prompts": "05052eff5a6e78fa",
+    "dependencies": "bcd37aff81023600"
+  },
+  "cost_reason": "local model, no metered tariff"
+}
