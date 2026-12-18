@@ -107,6 +107,33 @@ def calculations(question, account, documents):
     values = {}
     if account and usage_question(question):
         values["free_gib"] = account["storage_limit_gib"] - account["storage_used_gib"]
+    # Compare one file with the plan limit. Ambiguous units / multiple files stay with Qwen.
+    sizes = re.findall(r"(?<![\d.,])(\d{1,8}(?:[.,]\d{1,4})?)\s*(МиБ|ГиБ)\b", question, re.I)
+    if len(sizes) == 1 and re.search(r"файл|загруз", question, re.I):
+        amount, unit = sizes[0]
+        mib = float(amount.replace(",", ".")) * (1024 if unit.casefold() == "гиб" else 1)
+        for d in documents:
+            if not re.search(r"размер.+файл", d["body"], re.I):
+                continue
+            limits = re.findall(r"([\w+.-]+)\s*[—–:-]\s*(\d+)\s*МиБ", d["body"], re.I)
+            for name, limit in limits:
+                match = (
+                    (account["plan"].casefold() == name.casefold())
+                    if account
+                    else re.search(rf"\b{re.escape(name)}\b", question, re.I)
+                )
+                if match and (
+                    mib != int(limit)
+                    or re.search(r"граница включается|включительно", d["body"], re.I)
+                ):
+                    values["file_size"] = {
+                        "source": d["source"],
+                        "plan": name,
+                        "mib": mib,
+                        "limit_mib": int(limit),
+                        "fits": mib <= int(limit),
+                    }
+                    return values
     age = re.search(r"\b(\d{1,6})\s*(?:день|дня|дней|суток)\s+назад", question, re.I)
     if age and re.search(r"удал|корзин", question, re.I):
         for d in documents:
@@ -147,6 +174,30 @@ def exact_answer(evidence):
                 [f"Правило организации [{d['source']}] — {d['body']}" for d in local]
                 + [f"\nОбщие условия [{d['source']}] — {d['body']}" for d in general],
             )
+    if (r := evidence["calculations"].get("file_size")) and not (
+        set(evidence["API"]) - {"get_account"}
+    ):
+        label = "Текущий тариф" if evidence["API"].get("get_account") else "Тариф"
+        relation = "укладывается в лимит" if r["fits"] else "превышает лимит"
+        chunks = [
+            f"{label} — {r['plan']}. Файл размером {r['mib']:g} МиБ {relation} {r['limit_mib']} МиБ [{r['source']}]."
+        ]
+        if not r["fits"]:
+            body = next(d["body"] for d in docs if d["source"] == r["source"])
+            for c in re.split(r"(?<=\.)\s+", body):
+                if re.search(r"уменьшить|сжатие|разделить", c, re.I):
+                    chunks.append(f" {c} [{r['source']}]")
+        return "comparison", chunks
+    if (
+        "free_gib" in evidence["calculations"]
+        and not docs
+        and set(evidence["API"]) == {"get_account"}
+    ):
+        account = evidence["API"]["get_account"]
+        return "comparison", [
+            f"Свободно {evidence['calculations']['free_gib']} ГиБ. ",
+            f"По данным аккаунта занято {account['storage_used_gib']} из {account['storage_limit_gib']} ГиБ.",
+        ]
     if r := evidence["calculations"].get("retention"):
         summary = "Срок хранения истёк" if r["expired"] else "Срок хранения ещё не истёк"
         body = next(d["body"] for d in docs if d["source"] == r["source"])

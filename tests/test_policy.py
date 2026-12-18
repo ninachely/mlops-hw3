@@ -74,10 +74,31 @@ async def test_citation_filter():
     from nimbus.agent import cited_stream
 
     async def pieces():
-        for text in ["Общее [do", "cs v", "3]", ". [docs v1]", "[missing v11]"]:
+        for text in ["Общее [do", "cs v", "3]", ". [docs v1]", '[missing v11]["docs v3"]']:
             yield text
 
     assert (
         "".join([x async for x in cited_stream(pieces(), {"documents": [{"source": "docs v3"}]})])
-        == "Общее [docs v3]. "
+        == "Общее [docs v3]. [docs v3]"
     )
+
+
+def test_changed_file_limit_and_units():
+    from nimbus.policy import exact_answer
+
+    doc = dict(source="new v8", body="Размер файла. Plus — 1536 МиБ. Граница включается.")
+    account = {"plan": "Plus"}
+    for size, ok in [("1,5 ГиБ", True), ("1537 МиБ", False)]:
+        question = "На нашем тарифе смогу загрузить " + size + "?"
+        values = calculations(question, account, [doc])
+        assert values["file_size"]["fits"] is ok
+        mode, reply = exact_answer(
+            dict(
+                question=question,
+                documents=[doc],
+                API={"get_account": account},
+                calculations=values,
+            )
+        )
+        assert mode == "comparison" and "1536 МиБ [new v8]" in reply[0]
+    assert not calculations("Загрузить 1 ГиБ и 5 ГиБ", account, [doc])

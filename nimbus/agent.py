@@ -372,6 +372,7 @@ async def cited_stream(stream, evidence):
                 if bracket:
                     if c == "]":
                         source = re.sub(r"^source\s*:\s*", "", bracket[1:].strip(), flags=re.I)
+                        source = source.strip(' "«»')
                         if source in allowed:
                             out += "[" + source + "]"
                         bracket = ""
