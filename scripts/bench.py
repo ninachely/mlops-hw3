@@ -61,6 +61,7 @@ class Replica:
                     status = r.json()
                     assert status["desk"] and status["llm"] and status["active_chunks"], status
                     assert status["index"].startswith(VERSIONS["corpus"])
+                    assert status["versions"] == VERSIONS and status["config"] == config
                     return dict(pid=self.proc.pid, **status)
                 except httpx.ConnectError:
                     await asyncio.sleep(0.2)
@@ -77,7 +78,9 @@ async def snapshot(db, run):
             db, "SELECT id,uid,session,state,content,ticket_id FROM proposals WHERE run=%s", (run,)
         ),
         requests=await rows(
-            db, "SELECT rid,state,uid,config FROM requests WHERE run=%s ORDER BY created", (run,)
+            db,
+            "SELECT rid,state,uid,config,session,idem FROM requests WHERE run=%s ORDER BY created",
+            (run,),
         ),
     )
 
@@ -163,7 +166,9 @@ async def evaluate(args):
                 ) as db:
                     for case in cases:
                         result = await attempt(case, replica, config, rep, db)
-                        result.update(dataset=checksum(*files), index=status["index"])
+                        result.update(
+                            dataset=checksum(*files), index=status["index"], versions=VERSIONS
+                        )
                         print(dumps(result), file=f, flush=True)
                         print(
                             config,
@@ -246,7 +251,15 @@ async def load(args):
     path = args.out / "load"
     path.mkdir(exist_ok=True, parents=True)
     (path / f"{cfg}-{n}.json").write_text(
-        dumps(dict(summary=summary, run=run, rows=[*warm, *batch]))
+        dumps(
+            dict(
+                summary=summary,
+                versions=VERSIONS,
+                index=status["index"],
+                run=run,
+                rows=[*warm, *batch],
+            )
+        )
     )
     print(summary, flush=True)
 

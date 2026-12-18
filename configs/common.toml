@@ -19,3 +19,6 @@ history_chars = 900
 memory_k = 3
 chunk_chars = 420
 embedding = "Xenova/multilingual-e5-small@761b726d/int8"
+request_input_bytes = 26000
+retry_delay_llm = 0.1
+retry_delay_http = 0.05

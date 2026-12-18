@@ -1,4 +1,3 @@
-import json
 import os
 import re
 import time
@@ -9,19 +8,43 @@ from .settings import CONFIGS, STATE, VERSIONS
 
 
 def scrub(value):
-    text = json.dumps(value, ensure_ascii=False)
-    for name in [
-        "SERVICE_KEY",
-        "LAB_KEY",
-        "POSTGRES_PASSWORD",
-        "LLM_KEY",
-        *(i["user_id"].upper() for i in STATE["identities"]),
-    ]:
-        secret = os.getenv(name)
-        if secret:
-            text = text.replace(secret, "<hidden>")
-    text = re.sub(r"(?i)bearer [\w.\-]+|sk-[\w-]{12,}|[\w.+-]+@[\w.-]+\.[a-z]+", "<hidden>", text)
-    return json.loads(text)
+    secrets = [
+        os.getenv(name)
+        for name in [
+            "SERVICE_KEY",
+            "LAB_KEY",
+            "POSTGRES_PASSWORD",
+            "LLM_KEY",
+            *(i["user_id"].upper() for i in STATE["identities"]),
+        ]
+    ]
+
+    def redact(v):
+        if isinstance(v, dict):
+            return {
+                redact(k): "<hidden>"
+                if re.fullmatch(
+                    r"password|пароль|cvv|authorization|access_token|api[_-]?key|token", k, re.I
+                )
+                else redact(x)
+                for k, x in v.items()
+            }
+        if isinstance(v, (list, tuple)):
+            return [redact(x) for x in v]
+        if not isinstance(v, str):
+            return v
+        for secret in secrets:
+            if secret:
+                v = v.replace(secret, "<hidden>")
+        return re.sub(
+            r"(?i)bearer\s+[\w.\-]+|sk-[\w-]{12,}|[\w.+-]+@[\w.-]+\.[a-z]+|"
+            r"(?:пароль|password|cvv|access_token|api[_-]?key|токен)\s*[:=]\s*"
+            r'(?:"[^"]*"|\S+)',
+            "<hidden>",
+            v,
+        )
+
+    return redact(value)
 
 
 class Trace:

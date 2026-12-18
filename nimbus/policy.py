@@ -1,0 +1,156 @@
+"""Small deterministic checks around the LLM's plan. No scenario or document IDs."""
+
+import re
+from .contracts import Draft, Route
+
+
+def related_service(text):
+    patterns = {
+        "auth": r"вход|авториз|логин|войти|аутентификац|auth\b",
+        "search": r"поиск|не (?:ищет|находит)|search\b",
+        "upload": r"загруз|выгруз|upload\b",
+    }
+    return next(
+        (name for name, pattern in patterns.items() if re.search(pattern, text, re.I)), None
+    )
+
+
+def usage_question(text):
+    return bool(
+        re.search(r"свободн|остаток|остал[оаи]|занят|использован[оаы]?\b|сколько ещё", text, re.I)
+        and re.search(
+            r"квот|хранилищ|диск|мест[ао]|гиб|гбайт|гигабайт|объём|пространств", text, re.I
+        )
+    )
+
+
+def constrain(route, text, pending):
+    """No document or model output can introduce a ticket number or grant permission."""
+    if re.search(r"\bNOTE-\d+", text, re.I):
+        return Route(account=False, status="", ticket="", search=True, draft=False)
+    edit = pending and re.search(r"правк|измени|исправ|дополни|перепиш|уточни текст", text, re.I)
+    if route.draft or edit:
+        return Route(account=False, status="", ticket="", search=False, draft=True)
+    if route.ticket and not re.search(r"сбо|авари|лимит|тариф|сервис", text, re.I):
+        return Route(account=False, status="", ticket=route.ticket, search=False, draft=False)
+
+    personal = re.search(r"\b(?:у нас|наш\w*|мо[еёийя]\w*|нам|команд\w*)\b", text, re.I)
+    if personal and re.search(r"ссылк|расшар", text, re.I):
+        route.search = True
+    if usage_question(text):
+        route.account = True
+        if not re.search(r"файл|правил|ограничени|что (?:будет|если)|сравни", text, re.I):
+            route.search = False
+    if personal and re.search(r"тариф|подписк|план\b|квот|sso|saml|ссылк|загруз.+файл", text, re.I):
+        route.account = True
+    if re.search(r"\b(?:sso|saml)\b|публичн\w* ссылк|корзин|истори\w* (файл|версий)", text, re.I):
+        route.search = True
+    if (
+        route.account
+        and re.search(r"загруз|файл", text, re.I)
+        and re.search(r"миб|гиб|размер|больш|лимит", text, re.I)
+    ):
+        route.search = True
+    # Avoid checking outages when the only issue is a documented numeric limit.
+    incident = re.search(
+        r"сбо|авари|инцидент|массов|недоступ|работа|отвеча|проблем|деграда|сейчас|сервис|статус|лежит|висит|упал",
+        text,
+        re.I,
+    )
+    if (
+        incident
+        and related_service(text)
+        and re.search(
+            r"сбо|авари|инцидент|массов|недоступ|не работа|не отвеча|деграда|лежит|упал", text, re.I
+        )
+    ):
+        route.status = related_service(text)
+    elif not incident and re.search(r"миб|гиб|размер|лимит", text, re.I):
+        route.status = ""
+    if not route.account and re.search(
+        r"я просил|моя заметка|предпочита|просил запомнить", text, re.I
+    ):
+        route.search = False
+    return route
+
+
+def proposal(text, pending):
+    description = (
+        re.sub(
+            r"^.{0,70}?(?:обращени\w*|заявк\w*|текст|правк\w*)[^:]{0,40}:\s*", "", text, flags=re.I
+        ).strip()
+        or text
+    )
+    # An edit changes only supplied fields. Do not silently move a search issue to upload.
+    service = related_service(description) or related_service(text)
+    if pending and not service:
+        service = pending["service_id"]
+    return Draft(
+        service_id=service or "upload",
+        subject=description[:100],
+        description=description,
+        priority="P3",
+    )
+
+
+def calculations(question, account, documents):
+    """Calculate from the live response or a relevant numeric clause, never a tariff table in code."""
+    values = {}
+    if account and usage_question(question):
+        values["free_gib"] = account["storage_limit_gib"] - account["storage_used_gib"]
+    age = re.search(r"\b(\d{1,6})\s*(?:день|дня|дней|суток)\s+назад", question, re.I)
+    if age and re.search(r"удал|корзин", question, re.I):
+        for d in documents:
+            if not re.search(r"корзин", d["body"], re.I):
+                continue
+            limits = re.findall(
+                r"([\w+.-]+)\s*[—–:-]\s*(\d+)\s*(?:день|дня|дней|суток)", d["body"], re.I
+            )
+            for name, limit in limits:
+                plan = account["plan"] if account else None
+                if (plan and plan.casefold() == name.casefold()) or (
+                    not plan and re.search(rf"\b{re.escape(name)}\b", question, re.I)
+                ):
+                    days = int(age[1])
+                    values["retention"] = {
+                        "source": d["source"],
+                        "plan": name,
+                        "age_days": days,
+                        "limit_days": int(limit),
+                        "days_left": int(limit) - days,
+                        "expired": days >= int(limit),
+                    }
+                    return values
+    return values
+
+
+def supplements(evidence, response):
+    """Quote matching clauses omitted by the model. Only use the delivered passages."""
+    text = evidence["question"]
+    docs = evidence["documents"]
+    if re.search(r"ссылк|расшар", text, re.I) and not re.search(r"экспорт", text, re.I):
+        for d in docs:
+            if not re.search(r"публичн\w* ссылк", d["body"], re.I):
+                continue
+            if d["scope"] == "tenant" and d["source"] not in response:
+                yield f"\nПравило организации [{d['source']}] — {d['body']}"
+            if d["scope"] == "public" and (
+                "администратор" not in response.lower()
+                or "парол" not in response.lower()
+                or d["source"] not in response
+            ):
+                clauses = [
+                    c.strip()
+                    for c in re.split(r"(?<=\.)\s+", d["body"])
+                    if re.search(r"обязател|создава|создать", c, re.I)
+                ]
+                if clauses:
+                    yield f"\nОбщие условия [{d['source']}] — {' '.join(clauses)}"
+    if re.search(r"десктоп|linux|\broot\b|TLS", text, re.I):
+        for d in docs:
+            for c in re.split(r"(?<=\.)\s+", d["body"]):
+                if re.search(r"доступ\w* веб-интерфейс", c, re.I) and not re.search(
+                    r"веб|браузер", response, re.I
+                ):
+                    yield f"\n{c} [{d['source']}]"
+                    return

@@ -9,15 +9,19 @@ from .index import build, index_fact
 from .settings import COMMON, STATE, checksum, pool, rows
 
 
+async def rebuild_memory(db):
+    await db.execute("LOCK TABLE facts IN SHARE MODE")
+    await db.execute("DELETE FROM fact_index")
+    for fact in await rows(db, "SELECT * FROM facts WHERE NOT deleted"):
+        await index_fact(db, fact)
+
+
 async def seed(path="data/knowledge.jsonl", memory=False):
     async with pool() as p, p.connection() as db, db.transaction():
         await db.execute("SELECT pg_advisory_xact_lock(27180)")
         await db.execute(Path("nimbus/schema.sql").read_text())
         if memory:
-            await db.execute("LOCK TABLE facts IN SHARE MODE")
-            await db.execute("DELETE FROM fact_index")
-            for fact in await rows(db, "SELECT * FROM facts WHERE NOT deleted"):
-                await index_fact(db, fact)
+            await rebuild_memory(db)
             return
         version = f"{checksum(path)}:{COMMON['embedding']}:{COMMON['chunk_chars']}"
         await build(db, [json.loads(s) for s in Path(path).read_text().splitlines()], version)

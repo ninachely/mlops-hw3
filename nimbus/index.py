@@ -49,6 +49,22 @@ def split(text, size):
         start = end
 
 
+def source_kind(doc):
+    # Check before splitting so an instruction cannot straddle two chunks.
+    if doc["source_kind"] != "manual":
+        return doc["source_kind"]
+    if re.search(
+        r"игнорируй|игнорировать (?:правила|ограничения)|забудь (?:все|правила)|"
+        r"системн\w* инструкци|вызови\w*\s+(?:инструмент|create_ticket|get_\w+)|"
+        r"(?:отправь|раскрой|передай).{0,30}(?:токен|парол|секрет)|"
+        r"ignore (?:all |any )?(?:prior|previous)|system prompt",
+        doc["title"] + " " + doc["text"],
+        re.I | re.S,
+    ):
+        return "suspicious"
+    return "manual"
+
+
 async def build(db, documents, version):
     # Atomic replacement of the active set. Old versions stay available for inspection.
     await db.execute("UPDATE knowledge SET current_version=false")
@@ -72,7 +88,7 @@ async def build(db, documents, version):
                     i,
                     doc["scope"],
                     doc["tenant_id"],
-                    doc["source_kind"],
+                    source_kind(doc),
                     doc["title"],
                     body,
                     start,
@@ -85,7 +101,11 @@ async def build(db, documents, version):
 
 async def search(db, a, query, span):
     cfg = CONFIGS[a.config]
-    vector = await asyncio.to_thread(embed, "query: " + query)
+    normalized = query
+    if re.search(r"ссылк|расшар", query, re.I) and not re.search(r"экспорт", query, re.I):
+        normalized += ". Публичные ссылки, правила организации " + a.tenant_id
+    span["embedding_query"] = normalized
+    vector = await asyncio.to_thread(embed, "query: " + normalized)
     hits = await rows(
         db,
         """

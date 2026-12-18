@@ -2,7 +2,7 @@ import asyncio
 import logging
 import os
 import time
-from contextlib import asynccontextmanager
+from contextlib import aclosing, asynccontextmanager
 from uuid import uuid4
 
 import anyio
@@ -50,10 +50,18 @@ async def health():
         )
     for name, url in [("desk", DOMAIN + "/health"), ("llm", LLM + "/models")]:
         try:
-            r = await app.state.http.get(url, timeout=3)
+            headers = {}
+            if name == "llm" and os.getenv("LLM_KEY"):
+                headers["Authorization"] = "Bearer " + os.environ["LLM_KEY"]
+            r = await app.state.http.get(url, timeout=3, headers=headers)
             data[name] = r.is_success and bool(
                 r.json().get("accounts" if name == "desk" else "data")
             )
+            if name == "llm" and data[name]:
+                data["model"] = next(
+                    (m["id"] for m in r.json()["data"] if m.get("id") == COMMON["model"]), None
+                )
+                data[name] = bool(data["model"])
         except (httpx.HTTPError, ValueError):
             data[name] = False
     return dict(**data, config=ACTIVE, versions=VERSIONS)
@@ -170,7 +178,15 @@ async def context(db, a, body, tr):
             s["count"] = len(history)
         with tr.span("memory") as s:
             memory = await recall(db, a, body.text, s)
-    return rev, history, memory
+        with tr.span("draft_lookup") as s:
+            draft = await one(
+                db,
+                """SELECT id,content FROM proposals
+                WHERE run=%s AND uid=%s AND session=%s AND state='pending'""",
+                (*a.owner, body.session),
+            )
+            s["id"] = draft["id"] if draft else None
+    return rev, history, memory, draft["content"] if draft else None
 
 
 async def save_success(db, a, body, rid, result, rev):
@@ -184,7 +200,7 @@ async def save_success(db, a, body, rid, result, rev):
             if prop := result.get("proposal"):
                 await db.execute(
                     """UPDATE proposals SET state='superseded'
-                    WHERE run=%s AND uid=%s AND session=%s AND state='pending'""",
+                    WHERE run=%s AND uid=%s AND session=%s AND state IN ('pending','sending')""",
                     (*a.owner, body.session),
                 )
                 await db.execute(
@@ -241,18 +257,34 @@ async def stream(body, a, tr):
                             tr.data["ttft_ms"] = tr.elapsed()
                             yield event("token", result["text"])
                     else:
-                        rev, h, mem = await context(db, a, body, tr)
+                        rev, h, mem, pending = await context(db, a, body, tr)
                         tokens = []
-                        with tr.span("delivery") as delivery:
-                            async for token in agent.answer(body.text, h, mem):
-                                if tr.data["ttft_ms"] is None and token.strip():
-                                    tr.data["ttft_ms"] = tr.elapsed()
-                                tokens.append(token)
-                                yield event("token", token)
-                            delivery.update(chunks=len(tokens))
+                        delivery = None
+                        try:
+                            async with aclosing(agent.answer(body.text, h, mem, pending)) as answer:
+                                async for token in answer:
+                                    if tr.data["ttft_ms"] is None and token.strip():
+                                        tr.data["ttft_ms"] = tr.elapsed()
+                                        delivery = dict(
+                                            name="delivery",
+                                            start_ms=tr.data["ttft_ms"],
+                                            state="partial",
+                                        )
+                                        tr.spans.append(delivery)
+                                    tokens.append(token)
+                                    yield event("token", token)
+                            if delivery:
+                                delivery["state"] = "ok"
+                        finally:
+                            if delivery:
+                                delivery.update(
+                                    chunks=len(tokens),
+                                    ms=round(tr.elapsed() - delivery["start_ms"], 3),
+                                )
                         result = dict(text="".join(tokens), proposal=agent.proposal)
                     with tr.span("commit"):
                         await save_success(db, a, body, rid, result, rev)
+                    tr.data["response"] = result
                     state = "completed"
             finally:
                 app.state.limit.release()
@@ -284,7 +316,11 @@ async def stream(body, a, tr):
 async def dispatch(body, a):
     start = time.perf_counter()
     rid = uuid4().hex
-    old = await reserve(a, body, rid)
+    try:
+        async with asyncio.timeout(COMMON["deadline"]):
+            old = await reserve(a, body, rid)
+    except (TimeoutError, psycopg.Error) as e:
+        raise HTTPException(503, "storage_unavailable") from e
     gen = replay(old) if old else stream(body, a, Trace(rid, a, start))
     return StreamingResponse(
         gen,

@@ -6,7 +6,7 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from nimbus.agent import Agent, Stop
+from nimbus.agent import Agent, Stop, PROMPTS
 from nimbus.client import identity
 from nimbus.contracts import Command, Route
 from nimbus.trace import Trace, scrub
@@ -98,3 +98,32 @@ def test_no_secrets():
     assert token.split()[1] not in json.dumps(scrub({"text": token}))
     with pytest.raises(ValidationError):
         Route.model_validate({"tenant_id": "x"})
+
+
+async def test_misrouted_desk_response_is_not_logged():
+    wrong = dict(
+        tenant_id="wrong",
+        name="private",
+        plan="Plus",
+        region="a",
+        storage_used_gib=1,
+        storage_limit_gib=10,
+    )
+    g = agent(lambda _: httpx.Response(200, json=wrong))
+    with pytest.raises(Stop, match="scope_denied"):
+        await g.tool(Command(name="get_account", args={}))
+    assert "private" not in json.dumps(g.trace.spans)
+
+
+async def test_budget_includes_retries():
+    g = agent(lambda _: httpx.Response(429))
+    g.input_left = len(PROMPTS["answer"].encode()) + 200
+    with pytest.raises(Stop, match="input_limit"):
+        await anext(g.generate("answer", {}))
+    assert g.trace.data["calls"] == 1
+
+
+def test_redaction_special_characters(monkeypatch):
+    monkeypatch.setenv("LAB_KEY", 'a"b\\c')
+    obj = scrub({"secret": 'a"b\\c', "token": "private", "text": 'CVV=555 password: "my phrase"'})
+    assert obj == {"secret": "<hidden>", "token": "<hidden>", "text": "<hidden> <hidden>"}
