@@ -282,7 +282,8 @@ async def stream(body, a, tr):
                                     ms=round(tr.elapsed() - delivery["start_ms"], 3),
                                 )
                         result = dict(text="".join(tokens), proposal=agent.proposal)
-                    with tr.span("commit"):
+                    # Only a complete response reaches this short transaction.
+                    with anyio.CancelScope(shield=True), tr.span("commit"):
                         await save_success(db, a, body, rid, result, rev)
                     tr.data["response"] = result
                     state = "completed"
@@ -303,9 +304,15 @@ async def stream(body, a, tr):
     finally:
         with anyio.CancelScope(shield=True):
             async with app.state.pool.connection() as db:
+                # A disconnect can race with the acknowledgement of COMMIT.
+                if state != "completed":
+                    saved = await one(db, "SELECT state,result FROM requests WHERE rid=%s", (rid,))
+                    if saved and saved["state"] == "completed":
+                        tr.data["late_event"] = error
+                        state, error, result = "completed", None, saved["result"]
+                        tr.data["response"] = result
                 await db.execute(
-                    """UPDATE requests SET state=CASE WHEN state='completed' THEN state ELSE %s END,
-                  trace=%s WHERE rid=%s""",
+                    """UPDATE requests SET state=%s,trace=%s WHERE rid=%s""",
                     (state, Jsonb(tr.finish(state, error)), rid),
                 )
     yield event(

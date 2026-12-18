@@ -75,7 +75,7 @@ async def demo():
                 headers=a.headers,
                 json={
                     "session": "disconnect",
-                    "text": "Подробно объясни, как пользоваться публичными ссылками.",
+                    "text": "Подробно объясни процедуру экспорта и форматы данных в архиве.",
                     "idempotency_key": "cut",
                 },
             ) as res:

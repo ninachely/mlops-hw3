@@ -170,3 +170,27 @@ def test_live_client_does_not_override_active_config():
         a = identity("alice", config=version)
         assert set(a.headers) == {"Authorization"}
         assert identity("alice", "lab-abc", version).headers["X-Agent-Config"] == version
+
+
+async def test_disconnect_after_commit_stays_complete(lab, monkeypatch):
+    c, a = lab
+    original = api.save_success
+
+    async def lost_ack(*args):
+        await original(*args)
+        raise asyncio.CancelledError
+
+    monkeypatch.setattr(api, "save_success", lost_ack)
+    response = await api.dispatch(
+        api.Chat(session="saved", text="Привет", idempotency_key="late"), a
+    )
+    gen = response.body_iterator
+    rid = json.loads((await anext(gen)).split("data: ")[1])["id"]
+    assert "event: token" in await anext(gen)
+    with pytest.raises(asyncio.CancelledError):
+        await anext(gen)
+    out = (await c.get("/requests/" + rid, headers=a.headers)).json()
+    assert out["state"] == out["trace"]["state"] == "completed"
+    assert out["trace"]["late_event"] == "disconnect"
+    assert (await send(c, a, "saved", "Привет", key="late"))["start"]["replay"]
+    assert len((await c.get("/history/saved", headers=a.headers)).json()) == 1
