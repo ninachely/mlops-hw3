@@ -1,0 +1,100 @@
+import json
+import time
+from uuid import uuid4
+
+import httpx
+import pytest
+from pydantic import ValidationError
+
+from nimbus.agent import Agent, Stop
+from nimbus.client import identity
+from nimbus.contracts import Command, Route
+from nimbus.trace import Trace, scrub
+
+
+def fake(content="Ответ", partial=False):
+    data = {
+        "choices": [{"delta": {"content": content}}],
+        "usage": {"prompt_tokens": 50, "completion_tokens": 9},
+    }
+    text = "data: " + json.dumps(data) + "\n\n"
+    if not partial:
+        text += "data: [DONE]\n\n"
+    return httpx.Response(200, text=text)
+
+
+def agent(handler):
+    a = identity("alice", "lab-" + uuid4().hex)
+    return Agent(
+        a,
+        Trace(uuid4().hex, a, time.perf_counter()),
+        httpx.AsyncClient(transport=httpx.MockTransport(handler)),
+        None,
+    )
+
+
+@pytest.mark.parametrize("error", [429, 500, 503, "timeout"])
+async def test_retry(error):
+    n = 0
+
+    def reply(request):
+        nonlocal n
+        n += 1
+        if n == 1:
+            if error == "timeout":
+                raise httpx.ReadTimeout("timeout")
+            return httpx.Response(error)
+        return fake()
+
+    g = agent(reply)
+    assert [t async for t in g.generate("answer", {})] == ["Ответ"]
+    assert g.trace.data["retries"] == 1 and n == 2
+
+
+async def test_no_retry_partial():
+    g = agent(lambda _: fake(partial=True))
+    with pytest.raises(Stop, match="partial_stream"):
+        async for part in g.generate("answer", {}):
+            assert part == "Ответ"
+    assert g.trace.data["calls"] == 1
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "code"),
+    [
+        ("sql", {}, "unknown_tool"),
+        ("get_account", {"tenant_id": "borealis"}, "bad_arguments"),
+        ("get_ticket", {"ticket_id": "T100", "user_id": "alice"}, "bad_arguments"),
+        ("get_service_status", {"service_id": "shell"}, "bad_arguments"),
+        ("create_ticket", {}, "confirmation_required"),
+    ],
+)
+async def test_bad_tool(name, args, code):
+    g = agent(lambda _: pytest.fail("should not call HTTP"))
+    with pytest.raises(Stop, match=code):
+        await g.tool(Command(name=name, args=args))
+
+
+async def test_http_and_limits():
+    g = agent(lambda _: httpx.Response(503))
+    cmd = Command(name="get_account", args={})
+    with pytest.raises(Stop, match="http_tool_failed"):
+        await g.tool(cmd)
+    assert g.trace.data["retries"] == 1
+    with pytest.raises(Stop, match="tool_limit"):
+        await g.tool(cmd)
+    with pytest.raises(Stop, match="input_limit"):
+        await anext(g.generate("answer", {"x": "x" * 15000}))
+    g.left = 0
+    with pytest.raises(Stop, match="llm_limit"):
+        await anext(g.generate("answer", {}))
+    g.steps = g.cfg["steps"]
+    with pytest.raises(Stop, match="step_limit"):
+        g.step()
+
+
+def test_no_secrets():
+    token = identity("alice").headers["Authorization"]
+    assert token.split()[1] not in json.dumps(scrub({"text": token}))
+    with pytest.raises(ValidationError):
+        Route.model_validate({"tenant_id": "x"})

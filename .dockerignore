@@ -1,0 +1,16 @@
+*
+!nimbus/
+!nimbus/**
+!configs/
+!configs/**
+!data/
+!data/**
+!scripts/
+!scripts/**
+!tests/
+!tests/**
+!tools/
+!tools/**
+!pyproject.toml
+!uv.lock
+**/__pycache__

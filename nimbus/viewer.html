@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NimbusDesk · Трассы</title>
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:36px auto;padding:0 24px;color:#182a36;background:#f7f9fa;font:16px/1.5 system-ui}
+header,form,summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}
+input,button,details{font:inherit;border:1px solid #d5dfe6;border-radius:7px;background:white;padding:10px}
+button{color:#fff;background:#006858;cursor:pointer}main{display:grid;grid-template-columns:270px 1fr;gap:24px;margin-top:25px}
+nav button{display:block;width:100%;margin-bottom:5px;text-align:left;background:white;color:#1b3447;font-size:14px}
+nav button:hover,nav button:focus{border-color:#006858;background:#e4f6ed}
+details{margin:8px 0}article{min-width:0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+small{color:#466073}progress{accent-color:#008b77;margin-left:auto;max-width:35%}
+@media(max-width:750px){main{grid-template-columns:1fr}nav{max-height:210px;overflow:auto}}
+</style>
+<header><h2>NimbusDesk · Трассы</h2><form><input type="password" placeholder="Токен пользователя" required><button>Показать запросы</button></form></header>
+<main><nav></nav><article>Введите токен из .env. Здесь видны только ваши запросы.</article></main>
+<script>
+const el=s=>document.querySelector(s), article=el('article');
+function add(parent,tag,text){const n=document.createElement(tag); n.textContent=text;parent.append(n);return n}
+async function get(path){
+ const r=await fetch(path,{headers:{Authorization:'Bearer '+el('input').value}});
+ if(!r.ok)throw Error('Проверьте токен и доступность API');return r.json()
+}
+async function show(id){
+ const {trace:t,state}=await get('/requests/'+id);article.replaceChildren();
+ add(article,'small',id);if(!t){add(article,'p',state);return}
+ add(article,'h3',t.config+' · '+state+' · '+t.total_ms+' мс');
+ add(article,'p','Первый текст '+(t.ttft_ms??'—')+' мс · токены '+t.input+' / '+t.output+' · повторов '+t.retries);
+ for(const s of t.spans){
+ const item=add(article,'details',''),label=add(item,'summary',s.name+' '+(s.tool||s.stage||'')+' · '+s.state+' · '+s.ms+' мс');
+ const bar=add(label,'progress','');bar.max=t.total_ms;bar.value=s.ms;
+ add(item,'pre',JSON.stringify(s,null,2))
+ }
+ const d=add(article,'details','');add(d,'summary','JSON целиком');add(d,'pre',JSON.stringify(t,null,2))
+}
+el('form').onsubmit=async e=>{
+ e.preventDefault();el('nav').replaceChildren();article.replaceChildren();
+ try{const items=await get('/traces');
+ for(const r of items)add(el('nav'),'button',new Date(r.created).toLocaleTimeString()+' · '+r.config+' · '+r.state+'\n'+r.rid.slice(0,12)).onclick=()=>show(r.rid);
+ if(items.length)await show(items[0].rid);else article.textContent='У вас ещё нет запросов.'
+ }catch(err){article.textContent=err.message}
+}
+</script></html>

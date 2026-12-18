@@ -1,0 +1,13 @@
+FROM python:3.11.14-slim-bookworm AS build
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ make curl
+WORKDIR /build
+RUN curl -fsSL --retry 4 https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/b6780 -o llama.tar.gz \
+ && echo "417b5de10b598174d9771a2f21fea36d69015ef776fd73bd905c23efcb04a9f1  llama.tar.gz" | sha256sum -c - \
+ && tar -xzf llama.tar.gz --strip-components=1 \
+ && cmake -B out -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF \
+ && cmake --build out -j 3 --target llama-server
+
+FROM python:3.11.14-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libstdc++6 && rm -rf /var/lib/apt/lists/*
+COPY --from=build /build/out/bin/llama-server /usr/local/bin/
+ENTRYPOINT ["llama-server","--host","0.0.0.0","--port","8182","--no-webui","-m","/models/qwen.gguf","--alias","Qwen3-4B-Instruct-2507-Q4_K_M","-c","24576","-np","4"]
