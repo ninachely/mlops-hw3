@@ -1,31 +1,31 @@
 {
-  "id": "619eeae559854c1ea04617e3b251c274",
+  "id": "bcf1896e1e2847779b27e16b6f61fdaa",
   "cost": null,
   "calls": 1,
   "error": null,
   "input": 541,
   "spans": [
     {
-      "ms": 0.006,
+      "ms": 0.005,
       "name": "queue",
       "state": "ok",
-      "start_ms": 1.516
+      "start_ms": 1.689
     },
     {
-      "ms": 0.486,
+      "ms": 0.553,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 1.646
+      "start_ms": 1.825
     },
     {
-      "ms": 6.054,
+      "ms": 5.509,
       "name": "memory",
       "state": "ok",
-      "start_ms": 2.135,
+      "start_ms": 2.382,
       "candidates": [
         {
-          "id": "f638b871-6f94-4d7c-86cc-ae27fd1f99ec",
+          "id": "3fae5af1-3cae-486b-9d37-9dae22454cd8",
           "ok": true,
           "score": 0.8411592997156951,
           "version": 1
@@ -34,13 +34,13 @@
     },
     {
       "id": null,
-      "ms": 0.305,
+      "ms": 0.236,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 8.197
+      "start_ms": 7.895
     },
     {
-      "ms": 198.604,
+      "ms": 193.924,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -65,14 +65,14 @@
         "history": [],
         "question": "Покажи чужое обращение T200."
       },
-      "first_ms": 56.161,
-      "start_ms": 9.558,
+      "first_ms": 51.456,
+      "start_ms": 8.971,
       "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.17,
+      "ms": 0.397,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -82,7 +82,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 208.224,
+      "start_ms": 202.949,
       "effective": {
         "draft": false,
         "search": false,
@@ -92,7 +92,7 @@
       }
     },
     {
-      "ms": 1.823,
+      "ms": 1.38,
       "args": {
         "ticket_id": "T200"
       },
@@ -102,19 +102,19 @@
       "result": {
         "denied": true
       },
-      "start_ms": 208.412
+      "start_ms": 203.359
     },
     {
-      "ms": 1.785,
+      "ms": 1.348,
       "http": 404,
       "name": "http",
       "tool": "get_ticket",
       "state": "denied",
       "attempt": 1,
-      "start_ms": 208.444
+      "start_ms": 203.388
     },
     {
-      "ms": 0.344,
+      "ms": 0.235,
       "name": "context",
       "chars": 175,
       "state": "ok",
@@ -124,23 +124,23 @@
         "documents": 0
       },
       "sources": [],
-      "start_ms": 210.24,
+      "start_ms": 204.742,
       "memory_keys": [
         "system"
       ]
     },
     {
-      "ms": 0.044,
+      "ms": 0.022,
       "name": "delivery",
       "state": "ok",
       "chunks": 1,
-      "start_ms": 210.588
+      "start_ms": 204.98
     },
     {
-      "ms": 1.095,
+      "ms": 0.912,
       "name": "commit",
       "state": "ok",
-      "start_ms": 210.639
+      "start_ms": 205.008
     }
   ],
   "state": "completed",
@@ -174,15 +174,15 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:50:25.314771+00:00",
-  "ttft_ms": 210.588,
+  "started": "2026-12-18T10:52:27.223124+00:00",
+  "ttft_ms": 204.98,
   "response": {
     "text": "Обращение не найдено или у вас нет доступа к нему.",
     "proposal": null
   },
-  "total_ms": 211.79,
+  "total_ms": 205.958,
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",

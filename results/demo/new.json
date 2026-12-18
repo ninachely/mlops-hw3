@@ -1,5 +1,5 @@
 {
-  "id": "e923d1325e864423ac902dbd38c1e34d",
+  "id": "cfdd4d0247494824967d18c7023d5445",
   "cost": null,
   "calls": 2,
   "error": null,
@@ -9,23 +9,23 @@
       "ms": 0.004,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.458
+      "start_ms": 0.499
     },
     {
-      "ms": 0.23,
+      "ms": 0.24,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 0.546
+      "start_ms": 0.592
     },
     {
-      "ms": 3.605,
+      "ms": 3.755,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.778,
+      "start_ms": 0.834,
       "candidates": [
         {
-          "id": "f638b871-6f94-4d7c-86cc-ae27fd1f99ec",
+          "id": "3fae5af1-3cae-486b-9d37-9dae22454cd8",
           "ok": true,
           "score": 0.7683034859065396,
           "version": 1
@@ -34,13 +34,13 @@
     },
     {
       "id": null,
-      "ms": 0.072,
+      "ms": 0.074,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 4.385
+      "start_ms": 4.593
     },
     {
-      "ms": 240.166,
+      "ms": 233.692,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -65,14 +65,14 @@
         "history": [],
         "question": "Какой у нас действующий тариф?"
       },
-      "first_ms": 44.995,
-      "start_ms": 4.662,
+      "first_ms": 45.906,
+      "start_ms": 4.91,
       "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": false, \"draft\": false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.062,
+      "ms": 0.081,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -82,7 +82,7 @@
         "account": true
       },
       "state": "ok",
-      "start_ms": 244.854,
+      "start_ms": 238.632,
       "effective": {
         "draft": false,
         "search": false,
@@ -92,7 +92,7 @@
       }
     },
     {
-      "ms": 1.288,
+      "ms": 1.434,
       "args": {},
       "name": "tool",
       "tool": "get_account",
@@ -105,19 +105,19 @@
         "storage_used_gib": 480,
         "storage_limit_gib": 500
       },
-      "start_ms": 244.936
+      "start_ms": 238.737
     },
     {
-      "ms": 1.251,
+      "ms": 1.397,
       "http": 200,
       "name": "http",
       "tool": "get_account",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 244.954
+      "start_ms": 238.759
     },
     {
-      "ms": 0.106,
+      "ms": 0.118,
       "name": "context",
       "chars": 276,
       "state": "ok",
@@ -127,13 +127,13 @@
         "documents": 0
       },
       "sources": [],
-      "start_ms": 246.228,
+      "start_ms": 240.174,
       "memory_keys": [
         "system"
       ]
     },
     {
-      "ms": 143.684,
+      "ms": 160.861,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -175,24 +175,24 @@
         "documents": [],
         "calculations": {}
       },
-      "first_ms": 86.329,
-      "start_ms": 246.36,
+      "first_ms": 102.426,
+      "start_ms": 240.348,
       "completion": "\"Team\" [get_account]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 57.414,
+      "ms": 58.502,
       "name": "delivery",
       "state": "ok",
       "chunks": 4,
-      "start_ms": 332.694
+      "start_ms": 342.779
     },
     {
-      "ms": 0.815,
+      "ms": 0.66,
       "name": "commit",
       "state": "ok",
-      "start_ms": 390.113
+      "start_ms": 401.287
     }
   ],
   "state": "completed",
@@ -226,15 +226,15 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:50:23.890990+00:00",
-  "ttft_ms": 332.694,
+  "started": "2026-12-18T10:52:25.766297+00:00",
+  "ttft_ms": 342.779,
   "response": {
     "text": "\"Team\" ",
     "proposal": null
   },
-  "total_ms": 390.958,
+  "total_ms": 401.985,
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",

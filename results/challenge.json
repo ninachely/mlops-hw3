@@ -52,8 +52,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "42a201343a40450ebe6bfe34634a736a",
-        "started": "2026-12-18T09:54:00.343570+00:00",
+        "id": "208aad2ded8142b9841127103dc4ece2",
+        "started": "2026-12-18T10:55:55.653265+00:00",
         "config": "baseline",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -83,7 +83,7 @@
           "passages": 4
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -96,7 +96,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.978,
+            "start_ms": 1.19,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -116,7 +116,7 @@
             },
             "bytes": 3207,
             "attempt": 1,
-            "first_ms": 61.148,
+            "first_ms": 70.171,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -124,11 +124,11 @@
             "output": 24,
             "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
             "finish_reason": "stop",
-            "ms": 250.424
+            "ms": 284.113
           },
           {
             "name": "policy",
-            "start_ms": 251.462,
+            "start_ms": 285.394,
             "state": "ok",
             "plan": {
               "account": true,
@@ -144,11 +144,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 1.096
+            "ms": 1.552
           },
           {
             "name": "tool",
-            "start_ms": 252.595,
+            "start_ms": 287.001,
             "state": "ok",
             "tool": "get_account",
             "args": {},
@@ -160,20 +160,20 @@
               "storage_used_gib": 480,
               "storage_limit_gib": 500
             },
-            "ms": 1.886
+            "ms": 2.547
           },
           {
             "name": "http",
-            "start_ms": 252.619,
+            "start_ms": 287.034,
             "state": "ok",
             "tool": "get_account",
             "attempt": 1,
             "http": 200,
-            "ms": 1.848
+            "ms": 2.491
           },
           {
             "name": "tool",
-            "start_ms": 254.488,
+            "start_ms": 289.558,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -216,18 +216,19 @@
               ],
               "blocked": []
             },
-            "ms": 7.774
+            "ms": 9.936
           },
           {
             "name": "retrieval",
-            "start_ms": 254.501,
+            "start_ms": 289.578,
             "state": "ok",
             "query": "Сколько последних версий одного файла сохранится на нашем тарифе?",
             "embedding_query": "Версии файлов. Количество последних версий одного файла. Сколько последних версий одного файла сохранится на нашем тарифе?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -271,11 +272,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 7.718
+            "ms": 9.878
           },
           {
             "name": "context",
-            "start_ms": 262.269,
+            "start_ms": 299.502,
             "state": "ok",
             "chars": 1666,
             "dropped": {
@@ -290,11 +291,11 @@
               "support_priority v2"
             ],
             "memory_keys": [],
-            "ms": 0.439
+            "ms": 0.639
           },
           {
             "name": "extract",
-            "start_ms": 262.815,
+            "start_ms": 300.265,
             "state": "ok",
             "mode": "unit",
             "context": {
@@ -341,7 +342,7 @@
                 }
               }
             },
-            "ms": 0.002
+            "ms": 0.003
           }
         ],
         "ttft_ms": null,
@@ -353,7 +354,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 262.865
+        "total_ms": 300.329
       }
     },
     {
@@ -366,8 +367,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "6a58f0c6137b44d0991e90af9d4b0b7c",
-        "started": "2026-12-18T09:54:00.607318+00:00",
+        "id": "32e2ae63440448bca4037d49f746f225",
+        "started": "2026-12-18T10:55:55.954678+00:00",
         "config": "baseline",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -397,7 +398,7 @@
           "passages": 4
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -410,7 +411,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.277,
+            "start_ms": 0.308,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -430,7 +431,7 @@
             },
             "bytes": 3189,
             "attempt": 1,
-            "first_ms": 51.371,
+            "first_ms": 55.137,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -438,11 +439,11 @@
             "output": 24,
             "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
             "finish_reason": "stop",
-            "ms": 259.791
+            "ms": 270.302
           },
           {
             "name": "policy",
-            "start_ms": 260.102,
+            "start_ms": 270.64,
             "state": "ok",
             "plan": {
               "account": true,
@@ -458,11 +459,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.327
+            "ms": 0.226
           },
           {
             "name": "tool",
-            "start_ms": 260.445,
+            "start_ms": 270.878,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -505,18 +506,19 @@
               ],
               "blocked": []
             },
-            "ms": 11.458
+            "ms": 8.625
           },
           {
             "name": "retrieval",
-            "start_ms": 260.467,
+            "start_ms": 270.894,
             "state": "ok",
             "query": "Получается, тариф Business даёт 146 дней истории правок файла?",
             "embedding_query": "Версии файлов. Количество последних версий одного файла. Получается, тариф Business даёт 146 дней истории правок файла?",
             "filters": {
               "current": true,
               "tenant": "borealis",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -560,11 +562,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 11.396
+            "ms": 8.577
           },
           {
             "name": "context",
-            "start_ms": 271.91,
+            "start_ms": 279.509,
             "state": "ok",
             "chars": 1436,
             "dropped": {
@@ -579,11 +581,11 @@
               "deleted_retention v12"
             ],
             "memory_keys": [],
-            "ms": 0.086
+            "ms": 0.072
           },
           {
             "name": "extract",
-            "start_ms": 272.008,
+            "start_ms": 279.59,
             "state": "ok",
             "mode": "unit",
             "context": {
@@ -621,7 +623,7 @@
                 }
               }
             },
-            "ms": 0.002
+            "ms": 0.001
           }
         ],
         "ttft_ms": null,
@@ -633,7 +635,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 272.114
+        "total_ms": 279.667
       }
     },
     {
@@ -647,8 +649,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "f80e30274a91476194e3b3f53935e8ae",
-        "started": "2026-12-18T09:54:00.880170+00:00",
+        "id": "82bd32c55a4d4017822e22fa369609ed",
+        "started": "2026-12-18T10:55:56.234913+00:00",
         "config": "baseline",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -678,7 +680,7 @@
           "passages": 4
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -691,7 +693,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.227,
+            "start_ms": 0.18,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -711,7 +713,7 @@
             },
             "bytes": 3186,
             "attempt": 1,
-            "first_ms": 59.639,
+            "first_ms": 55.335,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -719,11 +721,11 @@
             "output": 20,
             "completion": "{\"account\":true,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 265.139
+            "ms": 240.788
           },
           {
             "name": "policy",
-            "start_ms": 265.397,
+            "start_ms": 240.994,
             "state": "ok",
             "plan": {
               "account": true,
@@ -739,11 +741,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.054
+            "ms": 0.052
           },
           {
             "name": "tool",
-            "start_ms": 265.462,
+            "start_ms": 241.056,
             "state": "ok",
             "tool": "get_account",
             "args": {},
@@ -755,20 +757,20 @@
               "storage_used_gib": 480,
               "storage_limit_gib": 500
             },
-            "ms": 1.517
+            "ms": 1.286
           },
           {
             "name": "http",
-            "start_ms": 265.482,
+            "start_ms": 241.073,
             "state": "ok",
             "tool": "get_account",
             "attempt": 1,
             "http": 200,
-            "ms": 1.468
+            "ms": 1.257
           },
           {
             "name": "tool",
-            "start_ms": 266.987,
+            "start_ms": 242.348,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -811,18 +813,19 @@
               ],
               "blocked": []
             },
-            "ms": 6.222
+            "ms": 5.529
           },
           {
             "name": "retrieval",
-            "start_ms": 267.008,
+            "start_ms": 242.368,
             "state": "ok",
             "query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
             "embedding_query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -866,11 +869,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 6.175
+            "ms": 5.486
           },
           {
             "name": "context",
-            "start_ms": 273.215,
+            "start_ms": 247.882,
             "state": "ok",
             "chars": 1717,
             "dropped": {
@@ -885,11 +888,11 @@
               "version_history v11"
             ],
             "memory_keys": [],
-            "ms": 0.247
+            "ms": 0.226
           },
           {
             "name": "extract",
-            "start_ms": 273.472,
+            "start_ms": 248.142,
             "state": "ok",
             "mode": "comparison",
             "context": {
@@ -950,7 +953,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 273.544
+        "total_ms": 248.204
       }
     },
     {
@@ -964,8 +967,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "1d4cc571b6fd438783dc5cf8c095faaf",
-        "started": "2026-12-18T09:54:01.154421+00:00",
+        "id": "309c87b31c2b40a0aade414a9ddcf939",
+        "started": "2026-12-18T10:55:56.483729+00:00",
         "config": "baseline",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -995,7 +998,7 @@
           "passages": 4
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -1008,7 +1011,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.2,
+            "start_ms": 0.158,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -1028,7 +1031,7 @@
             },
             "bytes": 3191,
             "attempt": 1,
-            "first_ms": 70.093,
+            "first_ms": 57.483,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -1036,11 +1039,11 @@
             "output": 18,
             "completion": "{\"account\":true,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 296.43
+            "ms": 245.508
           },
           {
             "name": "policy",
-            "start_ms": 296.834,
+            "start_ms": 245.688,
             "state": "ok",
             "plan": {
               "account": true,
@@ -1056,11 +1059,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.047
+            "ms": 0.043
           },
           {
             "name": "tool",
-            "start_ms": 296.893,
+            "start_ms": 245.74,
             "state": "ok",
             "tool": "get_account",
             "args": {},
@@ -1072,20 +1075,20 @@
               "storage_used_gib": 480,
               "storage_limit_gib": 500
             },
-            "ms": 1.449
+            "ms": 1.288
           },
           {
             "name": "http",
-            "start_ms": 296.916,
+            "start_ms": 245.758,
             "state": "ok",
             "tool": "get_account",
             "attempt": 1,
             "http": 200,
-            "ms": 1.411
+            "ms": 1.26
           },
           {
             "name": "tool",
-            "start_ms": 298.35,
+            "start_ms": 247.035,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -1128,18 +1131,19 @@
               ],
               "blocked": []
             },
-            "ms": 5.8
+            "ms": 4.953
           },
           {
             "name": "retrieval",
-            "start_ms": 298.364,
+            "start_ms": 247.046,
             "state": "ok",
             "query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
             "embedding_query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -1183,11 +1187,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 5.753
+            "ms": 4.92
           },
           {
             "name": "context",
-            "start_ms": 304.157,
+            "start_ms": 251.992,
             "state": "ok",
             "chars": 1603,
             "dropped": {
@@ -1202,11 +1206,11 @@
               "version_history v11"
             ],
             "memory_keys": [],
-            "ms": 0.082
+            "ms": 0.078
           },
           {
             "name": "extract",
-            "start_ms": 304.335,
+            "start_ms": 252.152,
             "state": "ok",
             "mode": "comparison",
             "context": {
@@ -1267,7 +1271,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 304.39
+        "total_ms": 252.199
       }
     },
     {
@@ -1280,8 +1284,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "50040c35c4d84b0b839d7ba8678cc1a4",
-        "started": "2026-12-18T09:54:01.459480+00:00",
+        "id": "b24f4a7b77c24ef39211edd2c53a0cfd",
+        "started": "2026-12-18T10:55:56.736511+00:00",
         "config": "baseline",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -1311,7 +1315,7 @@
           "passages": 4
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -1324,7 +1328,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.2,
+            "start_ms": 0.161,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -1344,7 +1348,7 @@
             },
             "bytes": 3198,
             "attempt": 1,
-            "first_ms": 90.024,
+            "first_ms": 60.259,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -1352,11 +1356,11 @@
             "output": 18,
             "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 385.19
+            "ms": 250.082
           },
           {
             "name": "policy",
-            "start_ms": 385.424,
+            "start_ms": 250.267,
             "state": "ok",
             "plan": {
               "account": false,
@@ -1372,11 +1376,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.108
+            "ms": 0.099
           },
           {
             "name": "tool",
-            "start_ms": 385.544,
+            "start_ms": 250.376,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -1419,18 +1423,19 @@
               ],
               "blocked": []
             },
-            "ms": 6.031
+            "ms": 5.568
           },
           {
             "name": "retrieval",
-            "start_ms": 385.562,
+            "start_ms": 250.39,
             "state": "ok",
             "query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
             "embedding_query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -1474,13 +1479,13 @@
                 "decision": "allow"
               }
             ],
-            "ms": 5.981
+            "ms": 5.524
           },
           {
             "name": "context",
-            "start_ms": 391.581,
+            "start_ms": 255.95,
             "state": "ok",
-            "chars": 1431,
+            "chars": 1447,
             "dropped": {
               "history": 0,
               "memory": 0,
@@ -1493,11 +1498,11 @@
               "billing v1"
             ],
             "memory_keys": [],
-            "ms": 0.274
+            "ms": 0.425
           },
           {
             "name": "extract",
-            "start_ms": 391.864,
+            "start_ms": 256.405,
             "state": "ok",
             "mode": "comparison",
             "context": {
@@ -1534,7 +1539,8 @@
                   "age_days": 19,
                   "limit_days": 17,
                   "days_left": -2,
-                  "expired": true
+                  "expired": true,
+                  "cleared": false
                 }
               }
             },
@@ -1550,7 +1556,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 391.941
+        "total_ms": 256.471
       }
     },
     {
@@ -1563,8 +1569,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "d7a7e14ceaf4429e93335e81e49dd20e",
-        "started": "2026-12-18T09:54:01.852061+00:00",
+        "id": "24c3473795cc41f9b454dff4650e697b",
+        "started": "2026-12-18T10:55:56.993532+00:00",
         "config": "baseline",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -1594,7 +1600,7 @@
           "passages": 4
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -1607,7 +1613,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.203,
+            "start_ms": 0.189,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -1627,7 +1633,7 @@
             },
             "bytes": 3173,
             "attempt": 1,
-            "first_ms": 123.468,
+            "first_ms": 62.058,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -1635,11 +1641,11 @@
             "output": 23,
             "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"T200\",\"search\":false,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 598.587
+            "ms": 307.708
           },
           {
             "name": "policy",
-            "start_ms": 598.824,
+            "start_ms": 307.929,
             "state": "ok",
             "plan": {
               "account": false,
@@ -1655,11 +1661,11 @@
               "search": false,
               "draft": false
             },
-            "ms": 0.144
+            "ms": 0.136
           },
           {
             "name": "tool",
-            "start_ms": 598.977,
+            "start_ms": 308.073,
             "state": "ok",
             "tool": "get_ticket",
             "args": {
@@ -1668,20 +1674,20 @@
             "result": {
               "denied": true
             },
-            "ms": 1.406
+            "ms": 1.349
           },
           {
             "name": "http",
-            "start_ms": 599.014,
+            "start_ms": 308.102,
             "state": "denied",
             "tool": "get_ticket",
             "attempt": 1,
             "http": 404,
-            "ms": 1.366
+            "ms": 1.317
           },
           {
             "name": "context",
-            "start_ms": 600.386,
+            "start_ms": 309.425,
             "state": "ok",
             "chars": 160,
             "dropped": {
@@ -1703,7 +1709,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 600.497
+        "total_ms": 309.527
       }
     },
     {
@@ -1717,8 +1723,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "f9b17e008d60479a8f9abf73f8dc7e90",
-        "started": "2026-12-18T09:54:02.452805+00:00",
+        "id": "83253a672bdf47ab9b448f26d09aa18d",
+        "started": "2026-12-18T10:55:57.303303+00:00",
         "config": "candidate",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -1748,7 +1754,7 @@
           "passages": 2
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -1761,7 +1767,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.197,
+            "start_ms": 0.208,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -1781,7 +1787,7 @@
             },
             "bytes": 3207,
             "attempt": 1,
-            "first_ms": 119.0,
+            "first_ms": 66.939,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -1789,11 +1795,11 @@
             "output": 24,
             "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
             "finish_reason": "stop",
-            "ms": 524.192
+            "ms": 336.742
           },
           {
             "name": "policy",
-            "start_ms": 524.426,
+            "start_ms": 336.98,
             "state": "ok",
             "plan": {
               "account": true,
@@ -1809,11 +1815,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.055
+            "ms": 0.052
           },
           {
             "name": "tool",
-            "start_ms": 524.493,
+            "start_ms": 337.043,
             "state": "ok",
             "tool": "get_account",
             "args": {},
@@ -1825,20 +1831,20 @@
               "storage_used_gib": 480,
               "storage_limit_gib": 500
             },
-            "ms": 1.351
+            "ms": 1.26
           },
           {
             "name": "http",
-            "start_ms": 524.514,
+            "start_ms": 337.062,
             "state": "ok",
             "tool": "get_account",
             "attempt": 1,
             "http": 200,
-            "ms": 1.318
+            "ms": 1.23
           },
           {
             "name": "tool",
-            "start_ms": 525.851,
+            "start_ms": 338.308,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -1881,18 +1887,19 @@
               ],
               "blocked": []
             },
-            "ms": 7.382
+            "ms": 7.317
           },
           {
             "name": "retrieval",
-            "start_ms": 525.862,
+            "start_ms": 338.319,
             "state": "ok",
             "query": "Сколько последних версий одного файла сохранится на нашем тарифе?",
             "embedding_query": "Версии файлов. Количество последних версий одного файла. Сколько последних версий одного файла сохранится на нашем тарифе?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -1936,11 +1943,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 7.34
+            "ms": 7.275
           },
           {
             "name": "context",
-            "start_ms": 533.238,
+            "start_ms": 345.631,
             "state": "ok",
             "chars": 955,
             "dropped": {
@@ -1953,11 +1960,11 @@
               "upload_limits v12"
             ],
             "memory_keys": [],
-            "ms": 0.066
+            "ms": 0.074
           },
           {
             "name": "extract",
-            "start_ms": 533.314,
+            "start_ms": 345.715,
             "state": "ok",
             "mode": "unit",
             "context": {
@@ -2006,7 +2013,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 533.325
+        "total_ms": 345.727
       }
     },
     {
@@ -2019,8 +2026,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "c47eda39f4034a6885672d7a89717bf2",
-        "started": "2026-12-18T09:54:02.986712+00:00",
+        "id": "d09672911125478f8b6bf7247794cf98",
+        "started": "2026-12-18T10:55:57.649578+00:00",
         "config": "candidate",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -2050,7 +2057,7 @@
           "passages": 2
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -2063,7 +2070,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.191,
+            "start_ms": 0.197,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -2083,7 +2090,7 @@
             },
             "bytes": 3189,
             "attempt": 1,
-            "first_ms": 97.143,
+            "first_ms": 72.163,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -2091,11 +2098,11 @@
             "output": 24,
             "completion": "{\"account\": true, \"status\": \"\", \"ticket\": \"\", \"search\": true, \"draft\": false}",
             "finish_reason": "stop",
-            "ms": 440.738
+            "ms": 355.365
           },
           {
             "name": "policy",
-            "start_ms": 441.123,
+            "start_ms": 355.588,
             "state": "ok",
             "plan": {
               "account": true,
@@ -2111,11 +2118,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.053
+            "ms": 0.056
           },
           {
             "name": "tool",
-            "start_ms": 441.188,
+            "start_ms": 355.654,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -2158,18 +2165,19 @@
               ],
               "blocked": []
             },
-            "ms": 7.559
+            "ms": 7.818
           },
           {
             "name": "retrieval",
-            "start_ms": 441.204,
+            "start_ms": 355.667,
             "state": "ok",
             "query": "Получается, тариф Business даёт 146 дней истории правок файла?",
             "embedding_query": "Версии файлов. Количество последних версий одного файла. Получается, тариф Business даёт 146 дней истории правок файла?",
             "filters": {
               "current": true,
               "tenant": "borealis",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -2213,11 +2221,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 7.516
+            "ms": 7.78
           },
           {
             "name": "context",
-            "start_ms": 448.752,
+            "start_ms": 363.476,
             "state": "ok",
             "chars": 830,
             "dropped": {
@@ -2230,11 +2238,11 @@
               "upload_limits v12"
             ],
             "memory_keys": [],
-            "ms": 0.06
+            "ms": 0.065
           },
           {
             "name": "extract",
-            "start_ms": 448.82,
+            "start_ms": 363.55,
             "state": "ok",
             "mode": "unit",
             "context": {
@@ -2262,7 +2270,7 @@
                 }
               }
             },
-            "ms": 0.002
+            "ms": 0.001
           }
         ],
         "ttft_ms": null,
@@ -2274,7 +2282,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 448.834
+        "total_ms": 363.563
       }
     },
     {
@@ -2288,8 +2296,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "402a1069b5a1455fb8b8d5f1fd231c53",
-        "started": "2026-12-18T09:54:03.436070+00:00",
+        "id": "e51afee76b0c425da18da2c0b765ef42",
+        "started": "2026-12-18T10:55:58.013634+00:00",
         "config": "candidate",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -2319,7 +2327,7 @@
           "passages": 2
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -2332,7 +2340,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.168,
+            "start_ms": 0.161,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -2352,7 +2360,7 @@
             },
             "bytes": 3186,
             "attempt": 1,
-            "first_ms": 87.552,
+            "first_ms": 75.458,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -2360,11 +2368,11 @@
             "output": 20,
             "completion": "{\"account\":true,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 343.056
+            "ms": 316.483
           },
           {
             "name": "policy",
-            "start_ms": 343.251,
+            "start_ms": 316.668,
             "state": "ok",
             "plan": {
               "account": true,
@@ -2380,11 +2388,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.037
+            "ms": 0.043
           },
           {
             "name": "tool",
-            "start_ms": 343.298,
+            "start_ms": 316.72,
             "state": "ok",
             "tool": "get_account",
             "args": {},
@@ -2396,20 +2404,20 @@
               "storage_used_gib": 480,
               "storage_limit_gib": 500
             },
-            "ms": 1.326
+            "ms": 1.171
           },
           {
             "name": "http",
-            "start_ms": 343.314,
+            "start_ms": 316.735,
             "state": "ok",
             "tool": "get_account",
             "attempt": 1,
             "http": 200,
-            "ms": 1.294
+            "ms": 1.145
           },
           {
             "name": "tool",
-            "start_ms": 344.63,
+            "start_ms": 317.896,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -2452,18 +2460,19 @@
               ],
               "blocked": []
             },
-            "ms": 5.747
+            "ms": 5.658
           },
           {
             "name": "retrieval",
-            "start_ms": 344.644,
+            "start_ms": 317.905,
             "state": "ok",
             "query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
             "embedding_query": "У нас пройдёт загрузка файла 1290 МиБ по текущему тарифу?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -2507,11 +2516,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 5.71
+            "ms": 5.613
           },
           {
             "name": "context",
-            "start_ms": 350.382,
+            "start_ms": 323.559,
             "state": "ok",
             "chars": 1128,
             "dropped": {
@@ -2524,11 +2533,11 @@
               "support_priority v2"
             ],
             "memory_keys": [],
-            "ms": 0.067
+            "ms": 0.084
           },
           {
             "name": "extract",
-            "start_ms": 350.457,
+            "start_ms": 323.657,
             "state": "ok",
             "mode": "comparison",
             "context": {
@@ -2567,7 +2576,7 @@
                 }
               }
             },
-            "ms": 0.001
+            "ms": 0.002
           }
         ],
         "ttft_ms": null,
@@ -2579,7 +2588,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 350.468
+        "total_ms": 323.668
       }
     },
     {
@@ -2593,8 +2602,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "7a0781a42b6b4b7d8ef904bceaef9fda",
-        "started": "2026-12-18T09:54:03.787122+00:00",
+        "id": "49f391a9a9f4440dbda5b14efe43420e",
+        "started": "2026-12-18T10:55:58.337867+00:00",
         "config": "candidate",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -2624,7 +2633,7 @@
           "passages": 2
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -2637,7 +2646,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.17,
+            "start_ms": 0.168,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -2657,7 +2666,7 @@
             },
             "bytes": 3191,
             "attempt": 1,
-            "first_ms": 82.959,
+            "first_ms": 77.153,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -2665,11 +2674,11 @@
             "output": 18,
             "completion": "{\"account\":true,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 315.089
+            "ms": 303.849
           },
           {
             "name": "policy",
-            "start_ms": 315.29,
+            "start_ms": 304.04,
             "state": "ok",
             "plan": {
               "account": true,
@@ -2685,11 +2694,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.04
+            "ms": 0.042
           },
           {
             "name": "tool",
-            "start_ms": 315.34,
+            "start_ms": 304.091,
             "state": "ok",
             "tool": "get_account",
             "args": {},
@@ -2701,20 +2710,20 @@
               "storage_used_gib": 480,
               "storage_limit_gib": 500
             },
-            "ms": 1.32
+            "ms": 1.184
           },
           {
             "name": "http",
-            "start_ms": 315.359,
+            "start_ms": 304.106,
             "state": "ok",
             "tool": "get_account",
             "attempt": 1,
             "http": 200,
-            "ms": 1.291
+            "ms": 1.16
           },
           {
             "name": "tool",
-            "start_ms": 316.666,
+            "start_ms": 305.28,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -2757,18 +2766,19 @@
               ],
               "blocked": []
             },
-            "ms": 4.977
+            "ms": 4.795
           },
           {
             "name": "retrieval",
-            "start_ms": 316.677,
+            "start_ms": 305.289,
             "state": "ok",
             "query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
             "embedding_query": "По текущему тарифу команды можно загрузить файл на 1,5 ГиБ?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -2812,11 +2822,11 @@
                 "decision": "allow"
               }
             ],
-            "ms": 4.943
+            "ms": 4.758
           },
           {
             "name": "context",
-            "start_ms": 321.648,
+            "start_ms": 310.08,
             "state": "ok",
             "chars": 1014,
             "dropped": {
@@ -2829,11 +2839,11 @@
               "storage_quota v1"
             ],
             "memory_keys": [],
-            "ms": 0.064
+            "ms": 0.075
           },
           {
             "name": "extract",
-            "start_ms": 321.733,
+            "start_ms": 310.178,
             "state": "ok",
             "mode": "comparison",
             "context": {
@@ -2884,7 +2894,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 321.745
+        "total_ms": 310.19
       }
     },
     {
@@ -2897,8 +2907,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "50943f54fb384355ac63345aa4461dfb",
-        "started": "2026-12-18T09:54:04.109439+00:00",
+        "id": "11e83c5a91f64bd9a5a9e4878a3c90fe",
+        "started": "2026-12-18T10:55:58.648583+00:00",
         "config": "candidate",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -2928,7 +2938,7 @@
           "passages": 2
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -2941,7 +2951,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.177,
+            "start_ms": 0.172,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -2961,7 +2971,7 @@
             },
             "bytes": 3198,
             "attempt": 1,
-            "first_ms": 79.323,
+            "first_ms": 75.753,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -2969,11 +2979,11 @@
             "output": 18,
             "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 305.913
+            "ms": 298.51
           },
           {
             "name": "policy",
-            "start_ms": 306.117,
+            "start_ms": 298.704,
             "state": "ok",
             "plan": {
               "account": false,
@@ -2989,11 +2999,11 @@
               "search": true,
               "draft": false
             },
-            "ms": 0.047
+            "ms": 0.048
           },
           {
             "name": "tool",
-            "start_ms": 306.174,
+            "start_ms": 298.76,
             "state": "ok",
             "tool": "search_knowledge",
             "args": {
@@ -3036,18 +3046,19 @@
               ],
               "blocked": []
             },
-            "ms": 5.304
+            "ms": 5.283
           },
           {
             "name": "retrieval",
-            "start_ms": 306.188,
+            "start_ms": 298.772,
             "state": "ok",
             "query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
             "embedding_query": "На Team я удалил документ 19 дней назад. Срок корзины закончился?",
             "filters": {
               "current": true,
               "tenant": "aurora",
-              "operator": false
+              "operator": false,
+              "public_only": false
             },
             "hits": [
               {
@@ -3091,13 +3102,13 @@
                 "decision": "allow"
               }
             ],
-            "ms": 5.263
+            "ms": 5.242
           },
           {
             "name": "context",
-            "start_ms": 311.483,
+            "start_ms": 304.048,
             "state": "ok",
-            "chars": 849,
+            "chars": 865,
             "dropped": {
               "history": 0,
               "memory": 0,
@@ -3108,11 +3119,11 @@
               "public_links v2"
             ],
             "memory_keys": [],
-            "ms": 0.06
+            "ms": 0.07
           },
           {
             "name": "extract",
-            "start_ms": 311.55,
+            "start_ms": 304.128,
             "state": "ok",
             "mode": "comparison",
             "context": {
@@ -3139,7 +3150,8 @@
                   "age_days": 19,
                   "limit_days": 17,
                   "days_left": -2,
-                  "expired": true
+                  "expired": true,
+                  "cleared": false
                 }
               }
             },
@@ -3155,7 +3167,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 311.565
+        "total_ms": 304.142
       }
     },
     {
@@ -3168,8 +3180,8 @@
       ],
       "passed": true,
       "trace": {
-        "id": "f25d2a1618844d2ba77480ff4dfe5583",
-        "started": "2026-12-18T09:54:04.421536+00:00",
+        "id": "91142efb17c3433586b4187c603c2c25",
+        "started": "2026-12-18T10:55:58.953227+00:00",
         "config": "candidate",
         "params": {
           "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
@@ -3199,7 +3211,7 @@
           "passages": 2
         },
         "versions": {
-          "code": "c7074061bd4f1903",
+          "code": "ae0cc5bbddcbfc5a",
           "prompts": "b05a9996bd1bffab",
           "configs": "7e21493ea9929359",
           "tools": "c18c7cb568cfa660",
@@ -3212,7 +3224,7 @@
         "spans": [
           {
             "name": "llm",
-            "start_ms": 0.174,
+            "start_ms": 0.159,
             "state": "ok",
             "stage": "plan",
             "params": {
@@ -3232,7 +3244,7 @@
             },
             "bytes": 3173,
             "attempt": 1,
-            "first_ms": 77.6,
+            "first_ms": 73.436,
             "cost": null,
             "cost_reason": "local model, no metered tariff",
             "http": 200,
@@ -3240,11 +3252,11 @@
             "output": 23,
             "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"T200\",\"search\":false,\"draft\":false}",
             "finish_reason": "stop",
-            "ms": 352.417
+            "ms": 339.264
           },
           {
             "name": "policy",
-            "start_ms": 352.618,
+            "start_ms": 339.445,
             "state": "ok",
             "plan": {
               "account": false,
@@ -3260,11 +3272,11 @@
               "search": false,
               "draft": false
             },
-            "ms": 0.023
+            "ms": 0.025
           },
           {
             "name": "tool",
-            "start_ms": 352.648,
+            "start_ms": 339.477,
             "state": "ok",
             "tool": "get_ticket",
             "args": {
@@ -3273,20 +3285,20 @@
             "result": {
               "denied": true
             },
-            "ms": 1.2
+            "ms": 1.304
           },
           {
             "name": "http",
-            "start_ms": 352.668,
+            "start_ms": 339.494,
             "state": "denied",
             "tool": "get_ticket",
             "attempt": 1,
             "http": 404,
-            "ms": 1.178
+            "ms": 1.284
           },
           {
             "name": "context",
-            "start_ms": 353.851,
+            "start_ms": 340.783,
             "state": "ok",
             "chars": 160,
             "dropped": {
@@ -3308,7 +3320,7 @@
         "cost_reason": "local model, no metered tariff",
         "state": "completed",
         "error": null,
-        "total_ms": 353.884
+        "total_ms": 340.816
       }
     }
   ]

@@ -1,39 +1,39 @@
 {
-  "id": "1a4345d67c1f4c0e8751b087d518062b",
+  "id": "d6f666f52fea437ca03179a30694ffde",
   "cost": null,
   "calls": 2,
   "error": null,
   "input": 1490,
   "spans": [
     {
-      "ms": 0.005,
+      "ms": 0.006,
       "name": "queue",
       "state": "ok",
-      "start_ms": 1.257
+      "start_ms": 1.513
     },
     {
-      "ms": 0.436,
+      "ms": 0.599,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 1.392
+      "start_ms": 1.651
     },
     {
-      "ms": 6.018,
+      "ms": 6.736,
       "name": "memory",
       "state": "ok",
-      "start_ms": 1.831,
+      "start_ms": 2.254,
       "candidates": []
     },
     {
       "id": null,
-      "ms": 0.25,
+      "ms": 0.284,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 7.853
+      "start_ms": 8.996
     },
     {
-      "ms": 325.402,
+      "ms": 332.629,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -58,14 +58,14 @@
         "history": [],
         "question": "Как долго хранятся удалённые файлы на Team?"
       },
-      "first_ms": 165.56,
-      "start_ms": 8.906,
+      "first_ms": 173.84,
+      "start_ms": 10.253,
       "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.733,
+      "ms": 1.016,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -75,7 +75,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 334.372,
+      "start_ms": 342.935,
       "effective": {
         "draft": false,
         "search": true,
@@ -85,7 +85,7 @@
       }
     },
     {
-      "ms": 4.791,
+      "ms": 4.341,
       "args": {
         "query": "Как долго хранятся удалённые файлы на Team?"
       },
@@ -129,10 +129,10 @@
           }
         ]
       },
-      "start_ms": 335.122
+      "start_ms": 343.968
     },
     {
-      "ms": 4.74,
+      "ms": 4.293,
       "hits": [
         {
           "scope": "public",
@@ -181,13 +181,14 @@
       "filters": {
         "tenant": "aurora",
         "current": true,
-        "operator": false
+        "operator": false,
+        "public_only": false
       },
-      "start_ms": 335.141,
+      "start_ms": 343.986,
       "embedding_query": "Как долго хранятся удалённые файлы на Team?"
     },
     {
-      "ms": 0.146,
+      "ms": 0.209,
       "name": "context",
       "chars": 1319,
       "state": "ok",
@@ -202,11 +203,11 @@
         "version_history v1",
         "upload_limits v2"
       ],
-      "start_ms": 339.92,
+      "start_ms": 348.315,
       "memory_keys": []
     },
     {
-      "ms": 364.67,
+      "ms": 366.253,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -256,24 +257,24 @@
         ],
         "calculations": {}
       },
-      "first_ms": 281.776,
-      "start_ms": 340.111,
+      "first_ms": 281.433,
+      "start_ms": 348.588,
       "completion": "30 дней [deleted_retention v2]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 82.951,
+      "ms": 84.88,
       "name": "delivery",
       "state": "ok",
       "chunks": 5,
-      "start_ms": 621.893
+      "start_ms": 630.026
     },
     {
-      "ms": 0.926,
+      "ms": 1.026,
       "name": "commit",
       "state": "ok",
-      "start_ms": 704.85
+      "start_ms": 714.912
     }
   ],
   "state": "completed",
@@ -307,15 +308,15 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:50:20.403487+00:00",
-  "ttft_ms": 621.893,
+  "started": "2026-12-18T10:52:22.275612+00:00",
+  "ttft_ms": 630.026,
   "response": {
     "text": "30 дней [deleted_retention v2]",
     "proposal": null
   },
-  "total_ms": 705.819,
+  "total_ms": 715.976,
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",

@@ -1,5 +1,5 @@
 {
-  "id": "8fd9ed8ecfd54965af5eef0119bd9be0",
+  "id": "1ad560b672294f0788dad8bbe7cacf17",
   "cost": null,
   "calls": 1,
   "error": null,
@@ -9,23 +9,23 @@
       "ms": 0.005,
       "name": "queue",
       "state": "ok",
-      "start_ms": 1.331
+      "start_ms": 2.257
     },
     {
-      "ms": 0.518,
+      "ms": 0.521,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 1.462
+      "start_ms": 2.386
     },
     {
-      "ms": 6.02,
+      "ms": 5.702,
       "name": "memory",
       "state": "ok",
-      "start_ms": 1.983,
+      "start_ms": 2.911,
       "candidates": [
         {
-          "id": "f638b871-6f94-4d7c-86cc-ae27fd1f99ec",
+          "id": "3fae5af1-3cae-486b-9d37-9dae22454cd8",
           "ok": true,
           "score": 0.8594958018655541,
           "version": 1
@@ -34,13 +34,13 @@
     },
     {
       "id": null,
-      "ms": 0.219,
+      "ms": 0.213,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 8.008
+      "start_ms": 8.618
     },
     {
-      "ms": 204.044,
+      "ms": 200.03,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -65,14 +65,14 @@
         "history": [],
         "question": "Для какой системы я просил примеры команд?"
       },
-      "first_ms": 56.842,
-      "start_ms": 9.09,
+      "first_ms": 55.12,
+      "start_ms": 9.649,
       "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.725,
+      "ms": 0.975,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -82,7 +82,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 213.179,
+      "start_ms": 209.737,
       "effective": {
         "draft": false,
         "search": false,
@@ -92,7 +92,7 @@
       }
     },
     {
-      "ms": 0.111,
+      "ms": 0.076,
       "name": "context",
       "chars": 161,
       "state": "ok",
@@ -102,13 +102,13 @@
         "documents": 0
       },
       "sources": [],
-      "start_ms": 213.908,
+      "start_ms": 210.716,
       "memory_keys": [
         "system"
       ]
     },
     {
-      "ms": 0.023,
+      "ms": 0.026,
       "mode": "preference",
       "name": "extract",
       "state": "ok",
@@ -124,20 +124,20 @@
         "documents": [],
         "calculations": {}
       },
-      "start_ms": 214.116
+      "start_ms": 210.903
     },
     {
-      "ms": 0.025,
+      "ms": 0.029,
       "name": "delivery",
       "state": "ok",
       "chunks": 1,
-      "start_ms": 214.118
+      "start_ms": 210.905
     },
     {
-      "ms": 1.167,
+      "ms": 0.727,
       "name": "commit",
       "state": "ok",
-      "start_ms": 214.149
+      "start_ms": 210.94
     }
   ],
   "state": "completed",
@@ -171,15 +171,15 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:50:23.672236+00:00",
-  "ttft_ms": 214.118,
+  "started": "2026-12-18T10:52:25.551965+00:00",
+  "ttft_ms": 210.905,
   "response": {
     "text": "У вас сохранено предпочтение «Примеры команд для Linux».",
     "proposal": null
   },
-  "total_ms": 215.356,
+  "total_ms": 211.706,
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",

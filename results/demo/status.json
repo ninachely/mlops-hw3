@@ -1,39 +1,39 @@
 {
-  "id": "6dbc3565fdfa43e3b6377a734b6754ca",
+  "id": "d16a9d2b628c45429d86ef5c6fc00f67",
   "cost": null,
   "calls": 2,
   "error": null,
   "input": 1820,
   "spans": [
     {
-      "ms": 0.004,
+      "ms": 0.003,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.462
+      "start_ms": 0.478
     },
     {
-      "ms": 0.233,
+      "ms": 0.301,
       "name": "history",
       "count": 2,
       "state": "ok",
-      "start_ms": 0.553
+      "start_ms": 0.584
     },
     {
-      "ms": 4.149,
+      "ms": 4.187,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.788,
+      "start_ms": 0.888,
       "candidates": []
     },
     {
       "id": null,
-      "ms": 0.067,
+      "ms": 0.07,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 4.94
+      "start_ms": 5.078
     },
     {
-      "ms": 273.085,
+      "ms": 277.298,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -67,14 +67,14 @@
         ],
         "question": "Сейчас есть массовый сбой загрузки в нашем регионе?"
       },
-      "first_ms": 117.439,
-      "start_ms": 5.201,
+      "first_ms": 117.794,
+      "start_ms": 5.357,
       "completion": "{\"account\":false,\"status\":\"upload\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.05,
+      "ms": 0.058,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -84,7 +84,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 278.315,
+      "start_ms": 282.678,
       "effective": {
         "draft": false,
         "search": true,
@@ -94,7 +94,7 @@
       }
     },
     {
-      "ms": 1.353,
+      "ms": 1.242,
       "args": {},
       "name": "tool",
       "tool": "get_account",
@@ -107,19 +107,19 @@
         "storage_used_gib": 480,
         "storage_limit_gib": 500
       },
-      "start_ms": 278.376
+      "start_ms": 282.746
     },
     {
-      "ms": 1.32,
+      "ms": 1.211,
       "http": 200,
       "name": "http",
       "tool": "get_account",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 278.396
+      "start_ms": 282.765
     },
     {
-      "ms": 1.266,
+      "ms": 1.352,
       "args": {
         "service_id": "upload"
       },
@@ -133,19 +133,19 @@
         "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
         "incident_id": "INC-17"
       },
-      "start_ms": 279.734
+      "start_ms": 283.994
     },
     {
-      "ms": 1.24,
+      "ms": 1.324,
       "http": 200,
       "name": "http",
       "tool": "get_service_status",
       "state": "ok",
       "attempt": 1,
-      "start_ms": 279.749
+      "start_ms": 284.01
     },
     {
-      "ms": 4.354,
+      "ms": 4.298,
       "args": {
         "query": "Сейчас есть массовый сбой загрузки в нашем регионе?"
       },
@@ -183,10 +183,10 @@
           }
         ]
       },
-      "start_ms": 281.008
+      "start_ms": 285.351
     },
     {
-      "ms": 4.315,
+      "ms": 4.268,
       "hits": [
         {
           "scope": "public",
@@ -235,13 +235,14 @@
       "filters": {
         "tenant": "aurora",
         "current": true,
-        "operator": false
+        "operator": false,
+        "public_only": false
       },
-      "start_ms": 281.021,
+      "start_ms": 285.361,
       "embedding_query": "Сейчас есть массовый сбой загрузки в нашем регионе?"
     },
     {
-      "ms": 0.041,
+      "ms": 0.045,
       "name": "context",
       "chars": 1967,
       "state": "ok",
@@ -255,11 +256,11 @@
         "support_priority v2",
         "billing v1"
       ],
-      "start_ms": 285.392,
+      "start_ms": 289.678,
       "memory_keys": []
     },
     {
-      "ms": 889.38,
+      "ms": 921.574,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -329,24 +330,24 @@
         ],
         "calculations": {}
       },
-      "first_ms": 412.023,
-      "start_ms": 285.477,
+      "first_ms": 435.894,
+      "start_ms": 289.764,
       "completion": "Да, есть массовый сбой загрузки в регионе eu. Состояние сервиса upload — degraded, что означает частичную деградацию. Инцидент ID: INC-17. [service_incidents v1]",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 477.373,
+      "ms": 485.697,
       "name": "delivery",
       "state": "ok",
       "chunks": 52,
-      "start_ms": 697.504
+      "start_ms": 725.662
     },
     {
-      "ms": 0.796,
+      "ms": 0.893,
       "name": "commit",
       "state": "ok",
-      "start_ms": 1174.882
+      "start_ms": 1211.365
     }
   ],
   "state": "completed",
@@ -380,15 +381,15 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:50:21.398162+00:00",
-  "ttft_ms": 697.504,
+  "started": "2026-12-18T10:52:23.287059+00:00",
+  "ttft_ms": 725.662,
   "response": {
     "text": "Да, есть массовый сбой загрузки в регионе eu. Состояние сервиса upload — degraded, что означает частичную деградацию. Инцидент ID: INC-17. [service_incidents v1]",
     "proposal": null
   },
-  "total_ms": 1175.712,
+  "total_ms": 1212.295,
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",

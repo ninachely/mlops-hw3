@@ -1,31 +1,31 @@
 {
-  "id": "605643ddd97e4880b187ccb7ee4721c3",
+  "id": "81ca61c1666748e98018ddfd02df8570",
   "cost": null,
   "calls": 2,
   "error": "disconnect",
   "input": 550,
   "spans": [
     {
-      "ms": 0.006,
+      "ms": 0.003,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.704
+      "start_ms": 0.464
     },
     {
-      "ms": 0.289,
+      "ms": 0.294,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 0.828
+      "start_ms": 0.568
     },
     {
-      "ms": 6.714,
+      "ms": 7.271,
       "name": "memory",
       "state": "ok",
-      "start_ms": 1.119,
+      "start_ms": 0.865,
       "candidates": [
         {
-          "id": "f638b871-6f94-4d7c-86cc-ae27fd1f99ec",
+          "id": "3fae5af1-3cae-486b-9d37-9dae22454cd8",
           "ok": true,
           "score": 0.8128483183889593,
           "version": 1
@@ -34,13 +34,13 @@
     },
     {
       "id": null,
-      "ms": 0.088,
+      "ms": 0.096,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 7.84
+      "start_ms": 8.139
     },
     {
-      "ms": 203.316,
+      "ms": 203.367,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -65,14 +65,14 @@
         "history": [],
         "question": "Подробно объясни процедуру экспорта и форматы данных в архиве."
       },
-      "first_ms": 47.657,
-      "start_ms": 8.169,
+      "first_ms": 47.04,
+      "start_ms": 8.53,
       "completion": "{\"account\":false,\"status\":\"\",\"ticket\":\"\",\"search\":true,\"draft\":false}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.554,
+      "ms": 0.563,
       "name": "policy",
       "plan": {
         "draft": false,
@@ -82,7 +82,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 211.513,
+      "start_ms": 211.925,
       "effective": {
         "draft": false,
         "search": true,
@@ -92,7 +92,7 @@
       }
     },
     {
-      "ms": 5.464,
+      "ms": 5.199,
       "args": {
         "query": "Подробно объясни процедуру экспорта и форматы данных в архиве."
       },
@@ -130,10 +130,10 @@
           }
         ]
       },
-      "start_ms": 212.08
+      "start_ms": 212.499
     },
     {
-      "ms": 5.414,
+      "ms": 5.155,
       "hits": [
         {
           "scope": "public",
@@ -182,13 +182,14 @@
       "filters": {
         "tenant": "aurora",
         "current": true,
-        "operator": false
+        "operator": false,
+        "public_only": false
       },
-      "start_ms": 212.097,
+      "start_ms": 212.516,
       "embedding_query": "Подробно объясни процедуру экспорта и форматы данных в архиве."
     },
     {
-      "ms": 0.032,
+      "ms": 0.027,
       "name": "context",
       "chars": 1120,
       "state": "ok",
@@ -202,13 +203,13 @@
         "account_security v1",
         "service_incidents v1"
       ],
-      "start_ms": 217.577,
+      "start_ms": 217.728,
       "memory_keys": [
         "system"
       ]
     },
     {
-      "ms": 238.508,
+      "ms": 242.698,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -258,18 +259,18 @@
         ],
         "calculations": {}
       },
-      "first_ms": 237.532,
-      "start_ms": 217.645,
+      "first_ms": 241.783,
+      "start_ms": 217.811,
       "completion": "Про",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": null
     },
     {
-      "ms": 0.979,
+      "ms": 0.916,
       "name": "delivery",
       "state": "partial",
       "chunks": 1,
-      "start_ms": 455.183
+      "start_ms": 459.601
     }
   ],
   "state": "cancelled",
@@ -303,11 +304,11 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:50:25.824409+00:00",
-  "ttft_ms": 455.183,
-  "total_ms": 456.485,
+  "started": "2026-12-18T10:52:27.723064+00:00",
+  "ttft_ms": 459.601,
+  "total_ms": 460.814,
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",

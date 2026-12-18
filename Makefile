@@ -103,3 +103,7 @@ strict-check:
 	$(RUN) -m scripts.strict probe --out $(ROOT)/strict-before --check
 	$(RUN) -m scripts.strict probe --out $(ROOT)/strict --check --require-pass
 	$(RUN) -m scripts.strict holdout --out $(ROOT)/strict --check --require-pass
+
+.PHONY: evidence
+evidence:
+	$(RUN) -m scripts.evidence $(ROOT)

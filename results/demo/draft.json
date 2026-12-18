@@ -1,31 +1,31 @@
 {
-  "id": "05fd3ced5dca420588d596d9982784fa",
+  "id": "2a4c06d4d69043bcb33ad4d3fe0be033",
   "cost": null,
   "calls": 1,
   "error": null,
   "input": 540,
   "spans": [
     {
-      "ms": 0.004,
+      "ms": 0.003,
       "name": "queue",
       "state": "ok",
-      "start_ms": 0.556
+      "start_ms": 0.46
     },
     {
-      "ms": 0.269,
+      "ms": 0.244,
       "name": "history",
       "count": 0,
       "state": "ok",
-      "start_ms": 0.661
+      "start_ms": 0.548
     },
     {
-      "ms": 4.779,
+      "ms": 4.237,
       "name": "memory",
       "state": "ok",
-      "start_ms": 0.932,
+      "start_ms": 0.794,
       "candidates": [
         {
-          "id": "f638b871-6f94-4d7c-86cc-ae27fd1f99ec",
+          "id": "3fae5af1-3cae-486b-9d37-9dae22454cd8",
           "ok": true,
           "score": 0.8274795906233559,
           "version": 1
@@ -34,13 +34,13 @@
     },
     {
       "id": null,
-      "ms": 0.103,
+      "ms": 0.069,
       "name": "draft_lookup",
       "state": "ok",
-      "start_ms": 5.718
+      "start_ms": 5.033
     },
     {
-      "ms": 200.281,
+      "ms": 199.767,
       "cost": null,
       "http": 200,
       "name": "llm",
@@ -65,14 +65,14 @@
         "history": [],
         "question": "Подготовь обращение: загрузка снова зависла."
       },
-      "first_ms": 46.181,
-      "start_ms": 6.102,
+      "first_ms": 45.525,
+      "start_ms": 5.318,
       "completion": "{\"account\":false,\"status\":\"upload\",\"ticket\":\"\",\"search\":false,\"draft\":true}",
       "cost_reason": "local model, no metered tariff",
       "finish_reason": "stop"
     },
     {
-      "ms": 0.015,
+      "ms": 0.016,
       "name": "policy",
       "plan": {
         "draft": true,
@@ -82,7 +82,7 @@
         "account": false
       },
       "state": "ok",
-      "start_ms": 206.417,
+      "start_ms": 205.113,
       "effective": {
         "draft": true,
         "search": false,
@@ -92,17 +92,17 @@
       }
     },
     {
-      "ms": 0.034,
+      "ms": 0.027,
       "name": "delivery",
       "state": "ok",
       "chunks": 1,
-      "start_ms": 206.63
+      "start_ms": 205.329
     },
     {
-      "ms": 1.444,
+      "ms": 1.678,
       "name": "commit",
       "state": "ok",
-      "start_ms": 206.671
+      "start_ms": 205.362
     }
   ],
   "state": "completed",
@@ -136,12 +136,12 @@
     "request_input_bytes": 26000
   },
   "retries": 0,
-  "started": "2026-12-18T09:50:25.530147+00:00",
-  "ttft_ms": 206.63,
+  "started": "2026-12-18T10:52:27.431826+00:00",
+  "ttft_ms": 205.329,
   "response": {
     "text": "Черновик (upload, P3), пока не отправлен. загрузка снова зависла.",
     "proposal": {
-      "id": "6b1e68f822034537bb703e1278fa3db4",
+      "id": "3a8f21bcff4e446e8a7fe55600a17195",
       "content": {
         "subject": "загрузка снова зависла.",
         "priority": "P3",
@@ -150,9 +150,9 @@
       }
     }
   },
-  "total_ms": 208.149,
+  "total_ms": 207.078,
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "state": "a94583581147bb94",
     "tools": "c18c7cb568cfa660",
     "corpus": "69820e08330a781f",

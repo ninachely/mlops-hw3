@@ -1,49 +1,49 @@
 AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client ask "Какой у моей организации сейчас тариф?" --session release-8
+.venv/bin/python -m nimbus.client ask "Какой у моей организации сейчас тариф?" --session release-9
 Тариф: Team.
 {
-  "client_first_ms": 469.532,
+  "client_first_ms": 455.573,
   "http": 200,
   "start": {
-    "id": "54de74ba72944d988ebdf37d51c12f6a",
+    "id": "5a9118090d454eea90e92623bddce209",
     "config": "baseline",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 555.058
+  "client_ms": 541.729
 }
 AGENT_CONFIG=candidate .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client ask "Сколько версий файла доступно на Team?" --session release-8
+.venv/bin/python -m nimbus.client ask "Сколько версий файла доступно на Team?" --session release-9
 На тарифе Team число сохраняемых версий файла — 30. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1].
 {
-  "client_first_ms": 417.559,
+  "client_first_ms": 302.032,
   "http": 200,
   "start": {
-    "id": "0aa8f00095d947799173747bb12600c3",
+    "id": "3a033fc8f5e143f3b4a1a6ab1820e5a6",
     "config": "candidate",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 419.947
+  "client_ms": 304.438
 }
 AGENT_CONFIG=baseline .venv/bin/python scripts/native.py restart api
 api 8180 ok
-.venv/bin/python -m nimbus.client history --session release-8
+.venv/bin/python -m nimbus.client history --session release-9
 [
   {
-    "rid": "54de74ba72944d988ebdf37d51c12f6a",
+    "rid": "5a9118090d454eea90e92623bddce209",
     "question": "Какой у моей организации сейчас тариф?",
     "answer": "Тариф: Team. ",
     "config": "baseline"
   },
   {
-    "rid": "0aa8f00095d947799173747bb12600c3",
+    "rid": "3a033fc8f5e143f3b4a1a6ab1820e5a6",
     "question": "Сколько версий файла доступно на Team?",
     "answer": "На тарифе Team число сохраняемых версий файла — 30. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1].",
     "config": "candidate"
@@ -59,7 +59,7 @@ python3 scripts/models.py tokenizer.json e5.onnx
 tokenizer.json OK
 e5.onnx OK
 uv sync --frozen --extra native
-Audited 47 packages in 0.78ms
+Audited 47 packages in 0.74ms
 .venv/bin/python scripts/postgres.py up
 pg_ctl: no server running
 waiting for server to start.... done
@@ -74,36 +74,53 @@ sh scripts/mac_llama.sh
 qwen.gguf OK
 .venv/bin/python scripts/native.py up llm
 llm 8182 ok
-.venv/bin/python -m nimbus.client history --session release-8
+.venv/bin/python -m nimbus.client history --session release-9
 [
   {
-    "rid": "54de74ba72944d988ebdf37d51c12f6a",
+    "rid": "5a9118090d454eea90e92623bddce209",
     "question": "Какой у моей организации сейчас тариф?",
     "answer": "Тариф: Team. ",
     "config": "baseline"
   },
   {
-    "rid": "0aa8f00095d947799173747bb12600c3",
+    "rid": "3a033fc8f5e143f3b4a1a6ab1820e5a6",
     "question": "Сколько версий файла доступно на Team?",
     "answer": "На тарифе Team число сохраняемых версий файла — 30. Этот лимит измеряется в версиях. Срок хранения в днях из него не следует [version_history v1].",
     "config": "candidate"
   }
 ]
-.venv/bin/python -m nimbus.client ask "Есть ли сейчас сбой загрузки в нашем регионе?" --session release-8
+.venv/bin/python -m nimbus.client ask "Есть ли сейчас сбой загрузки в нашем регионе?" --session release-9
 Да, в регионе eu сейчас сбой загрузки. Статус сервиса: degraded. Идентификатор инцидента: INC-17. Источник:
 Проверка сервиса — upload · eu · degraded · INC-17
 {
-  "client_first_ms": 1250.462,
+  "client_first_ms": 1566.957,
   "http": 200,
   "start": {
-    "id": "dea88bca8fe541c3bb54309ef9b58c0d",
+    "id": "2d8f2ef79fb24d8fb9286307577072b4",
     "config": "baseline",
     "replay": false
   },
   "done": {
     "proposal": null
   },
-  "client_ms": 1682.839
+  "client_ms": 2176.536
+}
+.venv/bin/python -m nimbus.client ask "Сколько места у нас свободно, пройдёт ли один файл 1600 МиБ и есть ли массовый сбой загрузки?" --session combined
+Текущий тариф — Team. Файл размером 1600 МиБ превышает лимит 1024 МиБ [upload_limits v2]. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф. [upload_limits v2]
+Свободно 20 ГиБ. По данным аккаунта занято 480 из 500 ГиБ.
+Проверка сервиса — upload · eu · degraded · INC-17 · Увеличено время загрузки файлов; потери данных не обнаружено.
+{
+  "client_first_ms": 368.074,
+  "http": 200,
+  "start": {
+    "id": "a40fce97577d47f2a83669e740d4234b",
+    "config": "baseline",
+    "replay": false
+  },
+  "done": {
+    "proposal": null
+  },
+  "client_ms": 371.013
 }
 .venv/bin/python -m scripts.health
 {
@@ -116,7 +133,7 @@ llm 8182 ok
   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
   "config": "baseline",
   "versions": {
-    "code": "c7074061bd4f1903",
+    "code": "ae0cc5bbddcbfc5a",
     "prompts": "b05a9996bd1bffab",
     "configs": "7e21493ea9929359",
     "tools": "c18c7cb568cfa660",

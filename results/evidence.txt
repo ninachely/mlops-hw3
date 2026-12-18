@@ -1,0 +1,12 @@
+.venv/bin/python -m scripts.evidence runs
+checked demo, recovery, cancellation and rollback
+checked 12 transfer probes on 3 changed documents
+.venv/bin/python -m scripts.strict probe --out runs/strict-before --check
+baseline 11 / 18
+candidate 13 / 18
+.venv/bin/python -m scripts.strict probe --out runs/strict --check --require-pass
+baseline 18 / 18
+candidate 18 / 18
+.venv/bin/python -m scripts.strict holdout --out runs/strict --check --require-pass
+baseline 10 / 10
+candidate 10 / 10
